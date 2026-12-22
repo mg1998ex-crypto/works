@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="灵感 App，从三个熟悉的词开始，给自己五分钟发现新的连接。">
+  <title>灵感 App · 在平凡中发现特别</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="../shared/site.css">
+  <script src="../shared/site.js" defer></script>
+</head>
+<body class="linggan">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast" inert>
+    <a class="wordmark" href="#top"><img src="assets/icon.png" alt="">灵感 App</a>
+    <a class="mast-action" href="#try">抽三个词 <span aria-hidden="true">↗</span></a>
+  </header>
+  <a class="toall" href="../archive/index.html">←　项目目录</a><main id="main">
+    <section class="cover" id="top" aria-labelledby="cover-title">
+      <div class="stage" aria-hidden="true">
+        <div class="plane plane-far"><img src="assets/scene.webp" alt="" fetchpriority="high"></div>
+        <div class="stage-shade"></div>
+        <div class="plane plane-mid"><img src="assets/mid.webp" alt=""></div>
+        <div class="plane plane-near"><img src="assets/near.webp" alt=""></div>
+      </div>
+      <div class="shell cover-content">
+        <h1 id="cover-title">在平凡中<span>发现特别。</span></h1>
+        <p class="cover-lead">让每个人都有一双发现惊喜的眼睛。</p>
+        <p class="cover-body">从三个熟悉的词开始，给自己五分钟，看看它们能连成什么。</p>
+        <a class="primary" href="#try">现在试一次 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="section try-section" id="try" aria-labelledby="try-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="try-title">三个词，<br>你会想到什么？</h2>
+          <p>把三个词放进同一个场景。它们能帮谁解决什么小麻烦？也可以从一个故事开始。</p>
+        </div>
+        <div class="experiment">
+          <div class="draw-area">
+            <div class="word-draw" aria-live="polite" aria-atomic="true">
+              <span>雨伞</span><span>公交站</span><span>留言</span>
+            </div>
+            <button class="secondary" id="redraw" type="button">换一组词 <span aria-hidden="true">↻</span></button>
+          </div>
+          <form class="idea-form">
+            <label for="idea-input">把闪过的念头记下来</label>
+            <textarea id="idea-input" rows="3" maxlength="400" placeholder="我想到……" required></textarea>
+            <div class="save-row">
+              <button class="primary" type="submit">保存这个想法</button>
+              <span id="idea-status" role="status"></span>
+            </div>
+          </form>
+          <details class="saved" hidden>
+            <summary>已保存的想法 <span id="saved-count"></span></summary>
+            <ul id="saved-ideas"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section product-section" id="product" aria-labelledby="product-title">
+      <div class="shell product-grid">
+        <div>
+          <h2 id="product-title">把这双眼睛，<br>装进口袋。</h2>
+          <dl class="features">
+            <div><dt>抽一个起点</dt><dd>从分类词库中抽取三个词，开始五分钟联想。</dd></div>
+            <div><dt>把念头留下</dt><dd>保存、整理和回看想法，给之后的自己留一条线索。</dd></div>
+            <div><dt>继续追问</dt><dd>把想法交给你自己的 AI，看看它还能往哪里走。</dd></div>
+          </dl>
+        </div>
+        <figure class="app-shot">
+          <div class="phone"><img src="assets/app-ui.png" alt="灵感 App 的实际界面截图，展示三词联想入口。"></div>
+          <figcaption>灵感 App 实际界面</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="shell movie"><div><small>ANDROID　 /　 1.0.0</small><h2>回到灵感档案</h2><p>双语测试版整理了 2,350 个中文词和 620 个英文词。可以按类别建词库，归档想法，再导出用于分析的提示词。</p><a class="primary" href="../project/bookplans/index.html">产品构想　↗</a></div><div class="phones"><a href="../media/linggan-1.webp"><img src="../media/linggan-1.webp" alt="灵感应用实录 1"></a><a href="../media/linggan-2.webp"><img src="../media/linggan-2.webp" alt="灵感应用实录 2"></a><a href="../media/linggan-3.webp"><img src="../media/linggan-3.webp" alt="灵感应用实录 3"></a></div></section><section class="finale" aria-labelledby="idea-finale">
+      <img class="finale-art" src="assets/chapter.webp" alt="">
+      <div class="shell finale-content">
+        <h2 id="idea-finale">发现了，<br>就先记下来。</h2>
+        <p>一条想法可以先留在这里。过几天再看，也许你会发现另一种连法。</p>
+        <a class="secondary" href="#try">再抽三个词 <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+  <div class="shell onward"><a href="../index.html">← 返回首页</a><a href="../archive/index.html">所有项目　↗</a></div><footer class="site-foot"><div class="shell"><span>灵感 App</span><a href="../personal-ai/index.html">个人 AI 系统 <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

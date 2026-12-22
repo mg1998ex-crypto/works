@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="把个人背景、做事标准和反馈变成可持续协作的个人 AI 系统。">
+  <title>个人 AI 系统</title>
+  <link rel="stylesheet" href="../shared/site.css">
+  <script src="../shared/site.js" defer></script>
+</head>
+<body class="system">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast" inert>
+    <a class="wordmark" href="#top">个人 AI 系统</a>
+    <a class="mast-action" href="#roles">探索岗位 <span aria-hidden="true">↗</span></a>
+  </header>
+  <a class="toall" href="../archive/index.html">←　项目目录</a><main id="main">
+    <section class="cover" id="top" aria-labelledby="cover-title">
+      <div class="stage" aria-hidden="true">
+        <div class="plane plane-far"><img src="assets/scene.webp" alt="" fetchpriority="high"></div>
+        <div class="stage-shade"></div>
+        <div class="plane plane-mid"><img src="assets/mid.webp" alt=""></div>
+        <div class="plane plane-near"><img src="assets/near.webp" alt=""></div>
+      </div>
+      <div class="shell cover-content">
+        <h1 id="cover-title">个人 <span>AI</span> 系统</h1>
+        <p class="cover-lead">把一次交代，变成长期协作。</p>
+        <p class="cover-body">让 AI 读懂你的背景、接住正在做的事，按你的标准把工作交到手上。</p>
+        <a class="primary" href="#movie">播放实录 · 51 秒 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="shell movie" id="movie"><div><small>01　/　系统实录</small><h2>一条宣传片的制作过程</h2><p>设定制作条件、回看任务结果、检查每一镜的提示词，再看本地生成的镜头。由实际操作录屏与 MiniMax H3 片段剪辑，使用 AI 旁白。</p></div><video preload="none" playsinline controls poster="../media/system.webp" src="../media/system.mp4" aria-label="系统制作实录"></video></section>
+  <section class="section work-system" id="workflow" aria-labelledby="workflow-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="workflow-title">一项工作，<br>怎样交给 AI？</h2>
+          <p>讲清要交付的结果，找到负责岗位，让每次协作都接得上前一次。</p>
+        </div>
+        <ol class="flow">
+          <li><h3>对齐目标</h3><p>明确给谁用、要拿到什么、怎样算完成。</p></li>
+          <li><h3>恢复背景</h3><p>读取和任务有关的偏好、项目状态与证据。</p></li>
+          <li><h3>判断与执行</h3><p>先判断方向和边界，再调用合适的 Skill 或工作流。</p></li>
+          <li><h3>验收与复盘</h3><p>拿真实结果检验，记录有证据的反馈，供下次协作使用。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section roles-section" id="roles" aria-labelledby="role-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="role-title">七个岗位，<br>各有负责的结果。</h2>
+          <p>选一个岗位，看看它在什么情况下接手，最后要交出什么。</p>
+        </div>
+        <div class="role-board">
+          <div class="role-tabs" role="tablist" aria-label="AI 岗位">
+            <button type="button" role="tab" id="role-0" aria-controls="role-detail" aria-selected="true">个人 AI 总管</button>
+            <button type="button" role="tab" id="role-1" aria-controls="role-detail" aria-selected="false" tabindex="-1">产品</button>
+            <button type="button" role="tab" id="role-2" aria-controls="role-detail" aria-selected="false" tabindex="-1">营销</button>
+            <button type="button" role="tab" id="role-3" aria-controls="role-detail" aria-selected="false" tabindex="-1">销售</button>
+            <button type="button" role="tab" id="role-4" aria-controls="role-detail" aria-selected="false" tabindex="-1">内容运营</button>
+            <button type="button" role="tab" id="role-5" aria-controls="role-detail" aria-selected="false" tabindex="-1">小说生产</button>
+            <button type="button" role="tab" id="role-6" aria-controls="role-detail" aria-selected="false" tabindex="-1">研究情报</button>
+          </div>
+          <div class="role-detail" role="tabpanel" id="role-detail" aria-labelledby="role-0" tabindex="0">
+            <h3 id="role-name">把主线接回来</h3>
+            <p id="role-description">项目多、工作容易中断时，恢复已做的事、待定的事和眼下真正需要推进的结果。</p>
+            <dl>
+              <dt>什么时候交给它</dt><dd id="role-input">手上有几条工作线，需要确定先推进哪一项。</dd>
+              <dt>它会交回什么</dt><dd id="role-result">当前主线、最值得推进的一项工作及验收条件。</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="shell movie"><div><small>02　/　桌面工作台</small><h2>一本小说的<br>十五个步骤</h2><p>从灵感到成稿。桌面版会保留任务进度和需要我判断的节点。系统还留有 13 类流程测试样本，包括连续性检查、字形内容卡与游戏任务设计。</p><a class="primary" href="../project/h3/index.html">本地 H3 实验　↗</a></div><a href="../media/workspace.webp"><img src="../media/workspace.webp" alt="查看桌面工作台大图" loading="lazy"></a></section><section class="finale" aria-labelledby="system-finale">
+      <img class="finale-art" src="assets/chapter.webp" alt="">
+      <div class="shell finale-content">
+        <h2 id="system-finale">下次继续，<br>从上次停下的地方开始。</h2>
+        <p>把完成的结果、没解决的问题和可复用的反馈留下来。下一次接手时，AI 有材料可查，也有标准可用。</p>
+        <a class="secondary" href="#top">回到开头 <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+  <div class="shell onward"><a href="../index.html">← 返回首页</a><a href="../archive/index.html">所有项目　↗</a></div><footer class="site-foot"><div class="shell"><span>个人 AI 系统</span><a href="../linggan/index.html">灵感 App <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
