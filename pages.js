@@ -34,7 +34,7 @@ const match={'技术':'AI 工作流','知识':'知识整理','书写':'写作与
 const heads=(e,t,p)=>`<div class="heads"><div><small>${e}</small><h1>${t}</h1></div><p>${p}</p></div>`
 const chip=(k,t)=>`<a href="${url(k)}" class="chip">${t||(k==='apps'?'应用工作室':P[k].n)} ↗</a>`
 function intro(k){let a=P[k];return heads(a.c+'　 /　 '+a.t,a.n,a.a)}
-function rows(a){return a.map(q=>`<a class="entry" href="${url(q.id)}"><em>${q.c}</em><div><h3>${q.n}</h3><p>${q.l}</p></div><small>${q.t}</small><span>↗</span></a>`).join('')}
+function rows(a){return a.map(q=>`<a data-project="${q.id}" class="entry" href="${url(q.id)}"><em>${q.c}</em><div><h3>${q.n}</h3><p>${q.l}</p></div><small>${q.t}</small><span>↗</span></a>`).join('')}
 function extras(a){return '<div class="tags">'+a.map(x=>chip(x)).join('')+'</div>'}
 function grid(keys){const img={ferry:'ferry',ai:'studio',h3:'h3',linggan:'linggan-scene',games:'light',film:'lhasa',music:'hajimete',shelf:'linggan-chapter',town:'town',light:'light',fold:'fold',eq:'personal-ai-chapter',models:'personal-ai-scene',glyphfilm:'h3'}
  return '<div class="grid">'+keys.map((k,i)=>{let a=P[k];return `<a class="tile" href="${url(k)}"><div class="th"><img src="media/${img[k]||'sea'}.webp" alt="">${k==='linggan'?'<img class="float" src="media/linggan-mid.webp" alt="">':k==='shelf'?'<img class="float" src="media/yuanyuan-cover.webp" alt="">':k==='ai'?'<img class="float" src="media/workspace.webp" alt="">':''}</div><small>${a.c}　 /　 ${a.t}</small><h3>${a.n} ↗</h3><p>${a.a}</p></a>`}).join('')+'</div>'}
@@ -48,7 +48,7 @@ function archive(){
  let q=$('#q'),state=$('#state'),c=params.get('c')||'',mode=params.get('mode')||'area';q.value=params.get('q')||'';state.value=params.get('state')||''
  function draw(){
  let a=list.filter(x=>(!c||x.c===c)&&(!state.value||state.value===x.t)&&([x.n,x.a,x.l,x.b,x.t,x.c,match[x.c]].join(' ')).toLowerCase().includes(q.value.trim().toLowerCase()))
- let u=new URL(location.href);u.search='';Object.entries({c,mode,q:q.value,state:state.value}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v)});if(location.protocol!=='file:')history.replaceState(null,'',u.href)
+ let u=new URL(location.href);u.search='';Object.entries({c,mode,q:q.value,state:state.value,view:new URL(location.href).searchParams.get('view')}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v)});if(location.protocol!=='file:')history.replaceState(null,'',u.href)
  $('#count').textContent=a.length+' / '+list.length+'　项记录（含专题与构想）'
  $('#mode').textContent=mode==='area'?'按能力看 ⇄':'按领域看 ⇄'
  html('#cats',['',...Object.keys(match)].map(k=>`<button aria-pressed="${k===c}" data-cat="${k}">${k?(mode==='area'?k:match[k]):'全部'}</button>`).join(''))
@@ -176,44 +176,6 @@ if(readings[id]){
 if(id==='stories')extend(header('更多剧本练习')+'<p>原创试稿　《投过一次了》《抖三下》《留半张》《已领》《影子辞职》《最后一件》</p><p>改编与支线练习　《门口签收》《鹿尾港》</p><p>我用 143 条公开视频做编剧学习笔记，记录每一场戏里人物的选择和结尾。写《大雨前收摊》时，我尝试让一只快了七分钟的钟，先后改变顾客、师傅和学徒的决定。</p>')
 if(id==='world')extend(header('全球国家信息雷达 · 原型')+'<div class="stats"><b>140<small>词库条目</small></b><b>5 / 6<small>本次接通来源</small></b><b>7B<small>本地模型规格</small></b></div><p>2026 年 10 月 17 日的测试简报记录了 5 个成功来源。用 Python 采集公开条目，与上次结果比较，再交给 Ollama 上的 Qwen 2.5 整理。词库由 16 个参考例子和 124 个扩展词组成。相同通稿被多家转载时，只保留一条独立线索。</p>')
 if(id==='shelf')$('.heads').insertAdjacentHTML('afterend','<div class="tags">'+chip('stories','小说与剧本试读')+chip('ways','三万六千法门 · 三章选段')+chip('glyphfilm','看字形动画')+'</div>')
-// Page introductions use artwork from the selected work.
-const platesById={
- archive:['sea-s','sail-s','九个方向，共有 100 条记录。可以按作品、能力或进度查找。'],
- shelf:['linggan-chapter','yuanyuan-cover'],film:['film.jpg'],games:['fold'],music:['hajimete'],eq:['personal-ai-chapter'],fashion:['looks/board5.webp'],apps:['linggan-chapter','kanji-1'],about:['studio-s'],h3:['h3']
-}
-function pathFor(name){return name.includes('/')?name:'media/'+name+(name.includes('.')?'':'.webp')}
-let wide=platesById[id]
-if(wide){
- const hero=$('.heads')
- hero.classList.add('panorama')
- const picture=document.createElement('div')
- picture.className='vista'
- picture.innerHTML='<img class="back" src="'+pathFor(wide[0])+'" alt="">'+(wide[1]?'<img class="over" src="'+pathFor(wide[1])+'" alt="">':'')
- hero.prepend(picture)
- if(wide[2])hero.querySelector('p').textContent=wide[2]
-}
-const exhibit={
- '技术':['ai','studio-s','进入个人 AI 系统'], '应用':['apps','linggan-scene','浏览应用工作室'], '知识':['eq','personal-ai-chapter','试做一道情商练习'], '书写':['shelf','linggan-chapter','翻阅书房样章'], '游戏':['games','light','看游戏实机演示'], '影像':['film','film.jpg','浏览影片与试镜'], '研究':['world','personal-ai-scene','查看新闻分析项目'], '设计':['fashion','looks/board0.webp','逛穿搭图鉴'], '创业':['linggan','linggan-scene','试用灵感原型']
-}
-const cross={
- models:['h3','h3','看本地视频实验'],workflows:['h3','h3','看 H3 实测'],short:['film','lhasa','看歌曲与影像'],sword:['light','light','看晴岚的实机片段'],bookplans:['linggan','linggan-scene','试用灵感'],world:['radar','studio-s','看 AI 全景认知雷达'],glyphfilm:['yuanyuan','linggan-chapter','翻阅《渊源》'],songlab:['music','hajimete','听词曲小样'],mirror:['fashion','looks/board2.webp','看服装搭配实验'],studio:['ai','studio-s','看小说工作台'],language:['cards','linggan-scene','试试语言词卡'],talent:['oracle','linggan-chapter','读甲骨文词典'],travel:['apps','sea-s','浏览其他应用'],star:['apps','linggan-scene','看学习应用']
-}
-let placeholder=$('.glyph')
-if(placeholder&&current){
- let [target,scene,caption]=cross[id]||exhibit[current.c]
- if(current.c==='创业'&&!cross[id]){
-  target='archive';caption='浏览创业与实验'
- }
- let art=document.createElement('a');art.className='gateway'
- art.href=url(target)+(target==='archive'?'?c=创业':'')
- let obj={shelf:'yuanyuan-cover',ai:'workspace',linggan:'linggan-mid',yuanyuan:'yuanyuan-cover',apps:'sail-s',oracle:'oracle-8',cards:'cards-1',radar:'personal-ai-mid'}[target]
- art.innerHTML='<img class="back" alt="" src="'+pathFor(scene)+'">'+(obj?'<img class="detail d-'+target+'" alt="" src="'+pathFor(obj)+'">':'')+'<span><small>延伸阅读</small>'+caption+'　↗</span>'
- if(target==='archive'){
-  art.querySelector('small').textContent='14 个方向'
-  art.insertAdjacentHTML('beforeend','<img class="detail d-sail" alt="" src="media/sail-s.webp">')
- }
- placeholder.replaceWith(art)
-}
 if(id==='archive'){
  let key=$('#q'),filters=$('.filters')
  key.addEventListener('keydown',e=>{if(e.key==='Enter'){key.blur();filters.scrollIntoView({block:'start'})}})
@@ -229,14 +191,6 @@ if(current&&$('#related h2')){
 }
 const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)')
 if(!reduceMotion.matches){
- const photo=$('.vista'),near=$('.vista .over')
- let pending=false
- function drift(){
-  pending=false
-  const f=Math.min(1,Math.max(0,scrollY/480))
-  if(photo){photo.querySelector('.back').style.translate='0 '+(f*9)+'%';if(near)near.style.translate='0 '+(-f*15)+'%'}
- }
- if(photo){addEventListener('scroll',()=>{if(!pending)requestAnimationFrame(drift);pending=true},{passive:true});drift()}
  const appear=new IntersectionObserver(entries=>{
   for(const item of entries)if(item.isIntersecting){
    appear.unobserve(item.target)

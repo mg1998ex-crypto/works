@@ -183,3 +183,15 @@ if (screenshotMode) {
 }
 
 if(ideaForm){ideaForm.querySelector('button').disabled=false;document.querySelector('#redraw').disabled=false}
+
+// React to the action the visitor has just taken. Keep both original sites independent.
+function enterWork(el,delay=0){
+ if(!el||reduced()||screenshotMode)return;
+ el.animate([{opacity:.35,transform:'perspective(1100px) translateY(27px) rotateX(9deg)'},{opacity:1,transform:'none'}],{delay,duration:610,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})
+}
+const arrivals=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){arrivals.unobserve(e.target);enterWork(e.target)}
+}),{threshold:.12})
+document.querySelectorAll('.movie,.flow li,.phone,.experiment,.role-tabs,.finale-content').forEach(el=>arrivals.observe(el))
+tabs.forEach(t=>t.addEventListener('click',()=>enterWork(document.querySelector('#role-detail'))))
+document.querySelector('#redraw')?.addEventListener('click',()=>document.querySelectorAll('.word-draw>*').forEach((el,j)=>enterWork(el,85*j)))

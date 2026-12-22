@@ -226,3 +226,8 @@ textarea::placeholder { color: #655b4e; }
 .toall{position:absolute;left:6%;top:22px;z-index:6;font-size:14px;padding:9px 15px;background:var(--paper);border-radius:6px}
 .onward,.movie,.phones{display:flex;justify-content:space-between;align-items:center;gap:20px}.onward{padding:26px 0}.movie{padding:36px 0;gap:5%;border-bottom:1px solid var(--line)}.movie>div:first-child{flex:1}.movie>video,.movie>a,.movie>.phones{width:54%}.movie video{aspect-ratio:16/9}.movie h2{font-size:clamp(30px,3.8vw,58px);margin:12px 0}.movie p{color:var(--muted);line-height:1.8}.movie a.primary{margin-top:18px}.phones{gap:8px}.phones img{max-width:100%}
 @media(max-width:740px){.movie{display:block;padding:27px 0}.movie>video,.movie>a,.movie>.phones{display:flex;width:100%;margin-top:18px}.toall{top:12px}.cover-content{padding-top:82px}.cover h1{font-size:clamp(2.7rem,12vw,4rem)}}
+
+.system .movie video{box-shadow:0 19px 38px #03102142;border:1px solid #d2935399}
+.system .role-tabs button{transition:background-color .28s,color .28s}
+.linggan .word-draw>*{transform-origin:center bottom}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.linggan .word-draw>*{transition:translate .28s,rotate .28s}.linggan .word-draw>*:hover{translate:0 -8px;rotate:2deg}}

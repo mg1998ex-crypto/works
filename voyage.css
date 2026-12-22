@@ -157,3 +157,14 @@ nav button:before{content:attr(aria-label);position:absolute;right:95%;opacity:0
 @media(min-aspect-ratio:60/100) and (max-aspect-ratio:80/100){.title{top:10%}.paper-b{top:33%}.bay .plate{height:87%}}
 @media(max-aspect-ratio:49/100) and (min-height:720px){.title{top:24%}}
 @media(min-aspect-ratio:81/100) and (max-aspect-ratio:115/100) and (min-width:761px){.bay .plate{object-position:center 52%}.title{top:15%}}
+
+.sunlight,.beam,.bulb:before,.page:after,.glass:after{content:'';position:absolute;pointer-events:none}
+.sunlight{width:37%;height:115%;left:48%;top:-12%;background:linear-gradient(90deg,transparent,#ffba4c2e 10%,transparent 13%,#ffce763d 15% 29%,transparent 31%,#ffdb7e22 34% 55%,transparent 60%,#ffc6702e 65%,transparent);mix-blend-mode:screen;filter:blur(12px);transform-origin:top}
+.glass:after{inset:0;border-radius:inherit;background:linear-gradient(112deg,transparent 38%,#ffeed22e 44%,transparent 53%);background-size:220% 100%;background-position:var(--shine) 0}
+.screen>a:first-of-type:after{content:'';position:absolute;inset:0;background:linear-gradient(117deg,#ffc36e1a,#ffe59508 37%,transparent 38%);pointer-events:none;box-shadow:inset 0 0 14px #f7aa462b}
+.beam{inset:0;background:radial-gradient(ellipse at 29% 43%,#fffcc9 0%,#ffda8261 26%,transparent 62%);z-index:1;mix-blend-mode:screen}
+.bulb:before{width:230%;aspect-ratio:1;top:40%;left:50%;translate:-50% -50%;background:radial-gradient(#fffec4,#ffe09165 32%,transparent 68%);opacity:var(--bloom,.4);mix-blend-mode:screen}
+.deck span{box-shadow:calc(4px + var(--flight,0)*12px) calc(9px + var(--flight,0)*23px) calc(12px + var(--flight,0)*18px) #42210650, inset -1px -2px 1px #795c3363}
+.page:after{inset:0;background:linear-gradient(90deg,#371b133b,#78553e08 6%,#fff9de66 53%,#39170657);opacity:var(--fold);transform:translateZ(1px)}
+.book>img:last-of-type{box-shadow:inset 9px 0 24px #23150830,3px 5px 0 #d3af75,5px 10px 0 #e5d1a9,11px 20px 30px #391e1052;filter:brightness(calc(1 - var(--fold,0)*.19))}
+@media(max-width:760px){.beam{background:radial-gradient(ellipse at 50% 59%,#ffffd2 0%,#ffdc7f61 22%,transparent 62%)}}

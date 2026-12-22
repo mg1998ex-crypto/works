@@ -57,6 +57,7 @@ function paint(){
   pose(bay,`translate3d(${r*wx}px,${r*wy-drop}px,0)`)
   bay.style.borderRadius=`${r*50}% ${r*50}% 0 0 / ${r*Math.min(50,bw/bh*50)}% ${r*Math.min(50,bw/bh*50)}% 0 0`
   bay.style.boxShadow=r>0?`0 0 0 ${6*r}px #28150f,0 0 0 ${8*r}px #be7533,0 0 0 ${15*r}px #271a12,0 20px 60px #1c110961`:'none'
+  $('.glass').style.setProperty('--shine',((1-r)*100+x*12)+'%')
   $('.glass').style.opacity=span(.20,.72)
   pose($('.bay .plate'),`translate3d(${x*1.8}%,${y}%,0) scale(${1.04+r*.1})`)
   $('.bay .plate').style.height=m?mix(87,94,r)+'%':'100%';const launch=$('.launch'),title=$('.title'),fade=1-span(.01,.25)
@@ -80,6 +81,8 @@ function paint(){
  }
  if(on[1]){
   pose(room,`translateY(${-drop}px)`);pose($('.room .plate'),'scale(1.045)')
+  $('.sunlight').style.opacity=span(.16,.74)*(.48+desk*.45)
+  pose($('.sunlight'),`translateX(${x*2-windowT*4}%) skew(-24deg)`)
   const rise=m?span(.33,.72):span(.40,.89);fore.style.setProperty('--shadow',span(.26,.61)*(1-desk))
   pose($('.screen'),`translate3d(${(m?50:0)+x*3}%,${-50+(1-rise)*170+y*3}%,0) translateY(${-desk*h*.36}px) perspective(1400px) rotateY(${m?0:-6+x*3}deg) rotateX(${(1-rise)*18}deg) scale(${.84+.16*rise})`)
   pose($('.globe'),`translate3d(${x*10+95*(1-rise)}%,${(1-rise)*120+y*7}%,0) translateY(${-desk*h*.32}px) rotate(${-desk*23}deg)`)
@@ -91,6 +94,8 @@ function paint(){
   const beam=span(1.24,1.80), cx=m?.50:.29,cy=m?.59:.43
   const radius=Math.hypot(w*(1-cx),h*Math.max(cy,1-cy))
   word.style.clipPath=beam===1?'none':`circle(${beam*radius*1.08}px at ${cx*100}% ${100*cy}%)`
+  $('.beam').style.opacity=Math.sin(beam*Math.PI)*.8
+  $('.bulb').style.setProperty('--bloom',.35+.53*(1-beam))
   word.style.filter=beam===1?'none':`brightness(${1+1.15*Math.pow(1-beam,3)}) saturate(${1-beam*(1-beam)})`
   pose(word,`scale(${1+.14*u})`)
   pose($('.word .plate'),`translate3d(${x*1.6}%,${y*1.2}%,0) scale(${-1.06-unfold*.11},${1.06+unfold*.11})`)
@@ -104,10 +109,12 @@ function paint(){
    const k=j-1,draw=span(1.16+j*.045,1.88+j*.037),a=span(2.06,2.46),scatter=span(2.33,2.69)
    let X=mix(w*.62,ax+k*(cw*1.11+scatter*w*.21),draw),Y=mix(h*1.24,ay+Math.abs(k)*ch*.17,draw)
    if(!k){X=mix(X,w/2,turn);Y=mix(Y,h/2,turn)}else Y+=ch*.86*scatter
+   el.style.setProperty('--flight',1-draw+(!k?a*.66:0))
    el.style.width=cw+'px';el.style.height=ch+'px'
    el.style.visibility=(!k&&turn===1||k&&scatter===1)?'hidden':'visible'
    el.style.opacity=k?1-scatter:1
-   pose(el,`translate3d(${X-cw/2}px,${Y-ch/2}px,0) rotate(${(1-draw)*(-20+6*j)+k*(12+34*scatter)}deg) perspective(900px) rotateY(${k?15*scatter:90*turn}deg) scale(${1+(k?0:a*.62)})`)
+   const arc=Math.sin(draw*Math.PI)*(j-1)*w*.053, lift=Math.sin(draw*Math.PI)*h*(.11-j*.013)
+   pose(el,`translate3d(${X-cw/2+arc}px,${Y-ch/2-lift}px,0) rotate(${(1-draw)*(-20+6*j)+k*(12+34*scatter)}deg) perspective(900px) rotateY(${k?15*scatter:90*turn}deg) scale(${1+(k?0:a*.62)})`)
   })
  }
  if(on[3]){
@@ -115,7 +122,7 @@ function paint(){
   motion.style.width=aw+'px';motion.style.height=ah+'px'
   const print=span(3.15,3.57),away=span(3.51,3.86),size=1-print*(m?.57:.52)
   const tx=w*((m?-.15:-.218)*print-away*(m?.76:.72)),ty=h*((m?-.17:-.03)*print-away*.26)
-  pose(motion,`translate3d(${(w-aw)/2+tx}px,${(h-ah)/2+ty}px,0) perspective(1450px) rotateY(${-90*(1-back)}deg) rotate(${-print*9-away*26}deg) scale(${size})`)
+  pose(motion,`translate3d(${(w-aw)/2+tx}px,${(h-ah)/2+ty}px,0) perspective(1450px) rotateY(${-90*(1-back)}deg) rotate(${-print*8-away*26}deg) scale(${size})`)
   motion.style.borderRadius=(1-grow)*14+'px'
   motion.style.outline=`${(1-grow)*8+print*Math.min(h,w)*.04}px solid #fffaf1`
   motion.style.boxShadow=print?`0 24px 65px ${print*Math.min(h,w)*.05}px #31191288`:'0 6px 28px #1a152655'
@@ -132,7 +139,9 @@ function paint(){
  if(on[4]){
   pose($('.reading .plate'),`translate(${x*1.25}%,${y+(1-roll)*7}%) scale(${1.045+(1-roll)*.19})`)
   pose($('.folio'),`translate3d(${(m?50:0)+x*3-18*(1-open)}%,${-50+(1-roll)*60+y*3}%,0) rotate(${(1-roll)*14}deg)`)
-  pose($('.page'),`rotateY(${-180*open}deg)`)
+  const curl=Math.sin(Math.PI*open)
+  $('.book').style.setProperty('--fold',curl)
+  pose($('.page'),`perspective(1800px) rotateY(${-180*open}deg) skewY(${-4*curl}deg)`)
   $('.book>img:first-child').style.visibility=open>=.5?'visible':'hidden'
   pose($('.swatch'),`translate3d(${x*9+24*(1-open)}%,${y*5+117*(1-open)}%,0) rotate(${9+(1-open)*22}deg)`)
   letter(copy[3],(1-roll)*36,span(3.71,3.95))
