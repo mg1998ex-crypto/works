@@ -7,7 +7,7 @@
   <title>灵感 App · 在平凡中发现特别</title>
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="../shared/site.css">
-  <script src="../shared/site.js" defer></script>
+  <script src="../shared/site.js?v=2" defer></script>
 </head>
 <body class="linggan">
   <a class="skip" href="#main">跳到正文</a>
@@ -41,13 +41,13 @@
             <div class="word-draw" aria-live="polite" aria-atomic="true">
               <span>雨伞</span><span>公交站</span><span>留言</span>
             </div>
-            <button class="secondary" id="redraw" type="button">换一组词 <span aria-hidden="true">↻</span></button>
+            <button class="secondary" id="redraw" disabled type="button">换一组词 <span aria-hidden="true">↻</span></button>
           </div>
-          <form class="idea-form">
+          <form class="idea-form" onsubmit="return false">
             <label for="idea-input">把闪过的念头记下来</label>
             <textarea id="idea-input" rows="3" maxlength="400" placeholder="我想到……" required></textarea>
             <div class="save-row">
-              <button class="primary" type="submit">保存这个想法</button>
+              <button class="primary" type="submit" disabled>保存这个想法</button>
               <span id="idea-status" role="status"></span>
             </div>
           </form>

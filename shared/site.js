@@ -181,3 +181,5 @@ if (screenshotMode) {
       }));
     });
 }
+
+if(ideaForm){ideaForm.querySelector('button').disabled=false;document.querySelector('#redraw').disabled=false}
