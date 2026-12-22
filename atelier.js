@@ -16,7 +16,7 @@ if(flip)bar.classList.add('reverse')
 let drive=null, pin=null, beat=0, skipScroll=false
 const heading=home.querySelector('h1').innerText, introText=home.querySelector('p')?.innerText||current?.a||''
 const lineBreak={h3:'MiniMax H3<br>本地视频实验',light:'侠女游戏<br>潮灯镇',music:'音乐与<br>词曲实验',games:'三款游戏<br>试玩室',models:'模型轻量化<br>与蒸馏',robot:'人形机器人<br>的性格系统',campus:'微型大学区',bugs:'昆虫成长<br>观察挑战营',police:'22 世纪日本<br>警视厅二三事',tarot:'我的 AI 塔罗牌<br>能预言事情走向',world:'认知世界<br>新闻分析',star:'星星陪伴<br>学习界面',fold:'折境 · 鹤川镇',town:'回味城<br>一起生活吧',leader:'企业主关系与<br>边界体验营',glyphfilm:'渊源<br>字形影像实验',screen:'春日相遇<br>动态屏保',train:'动词与形容词<br>变形练习',mirror:'魔镜 App',archive:'全部项目'}
-let eyebrow=current?current.c+'　 /　 '+current.t:home.querySelector('small').innerText
+let eyebrow=current?rooms[homeOf[id]][0]+'　 /　 '+stageOf(id):home.querySelector('small').innerText
 const jumpText={campus:'看课程安排',robot:'模拟称呼记忆',models:'试算权重占用',manage:'安排一天',pitch:'试算工时',cardsbiz:'写生日祝福',business:'试算交付',ecom:'试算开支',clock:'模拟定时任务',h3:'实验参数',world:'简报测试',talent:'访谈示例',table:'交换角色',archive:'查找项目',apps:'浏览应用',eq:'开始情境练习',travel:'定制行程',n5:'答一道题',bugs:'进入观察营',stories:'阅读试稿',ways:'翻阅选章',logo:'查看方案',fashion:'浏览 228 套',style:'翻阅总览',about:'查看时间线',music:'全部曲目',film:'完整片库',games:'全部试玩'}
 let mainText=jumpText[id]||(appIndex>0?'打开练习':isBook?'作品介绍':movies?'影片记录':({创业:'项目构想',技术:'工作记录',知识:'整理方法',书写:'创作札记',研究:'研究笔记',影像:'幕后记录',设计:'设计思路',游戏:'设计思路',应用:'项目介绍'}[current?.c]||'项目介绍'))
 const caption=id==='archive'?'100 项作品与探索，按领域、能力或进度查找。':introText
@@ -274,28 +274,8 @@ function annotate(){
  }
 }
 annotate()
-if(id==='archive'){
- const gallery=$('#results')
- new MutationObserver(annotate).observe(gallery,{childList:true})
- const layout=document.createElement('button')
- layout.id='layout'
- $('#reset').before(layout)
- let printed=params.get('view')!=='list'
- function setLayout(){
-  gallery.classList.toggle('printed',printed)
-  layout.innerText=printed?'☷  列表':'▦  图册'
-  layout.setAttribute('aria-label',printed?'切换到列表视图':'切换到图册视图')
-  if(location.protocol!=='file:'){
-   let u=new URL(location.href)
-   printed?u.searchParams.delete('view'):u.searchParams.set('view','list')
-   history.replaceState(null,'',u.href)
-  }
- }
- layout.onclick=()=>{printed=!printed;setLayout()}
- setLayout()
-}
 // Short, reversible scenes. Native scroll stays in control.
-if(drive && drive.total>1){
+if(drive && !cfg && drive.total>1){
  pin=document.createElement('div')
  pin.className='sequence'
  bar.before(pin);pin.append(bar)

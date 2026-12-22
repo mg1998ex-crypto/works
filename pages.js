@@ -40,23 +40,6 @@ function grid(keys){const img={ferry:'ferry',ai:'studio',h3:'h3',linggan:'lingga
  return '<div class="grid">'+keys.map((k,i)=>{let a=P[k];return `<a class="tile" href="${url(k)}"><div class="th"><img src="media/${img[k]||'sea'}.webp" alt="">${k==='linggan'?'<img class="float" src="media/linggan-mid.webp" alt="">':k==='shelf'?'<img class="float" src="media/yuanyuan-cover.webp" alt="">':k==='ai'?'<img class="float" src="media/workspace.webp" alt="">':''}</div><small>${a.c}　 /　 ${a.t}</small><h3>${a.n} ↗</h3><p>${a.a}</p></a>`}).join('')+'</div>'}
 const out=s=>html('#content',s),header=(t)=>'<h2>'+t+'</h2>',select=(s,arr,caption)=>`<select id="${s}" aria-label="${caption}"><option value="">${caption}</option>${arr.map(x=>'<option>'+x+'</option>').join('')}</select>`
 const unique=x=>[...new Set(x)]
-function archive(){
- out(heads('PORTFOLIO　/　2026','项目档案','从一个问题到一件作品。这里也保留了尚在试验的方向、暂停的选题和我走过的弯路。')+
- `<div class="features"><a href="personal-ai/index.html"><img src="media/studio.webp" alt=""><strong>个人 AI 系统</strong></a><a href="linggan/index.html"><img src="media/linggan-scene.webp" alt=""><img class="obj" src="media/linggan-mid.webp" alt=""><strong>灵感</strong></a><a href="games/index.html"><img src="media/light.webp" alt=""><strong>游戏试玩</strong></a><a href="fashion/index.html"><img src="looks/001A.webp" alt=""><img class="obj" src="looks/001B.webp" alt=""><strong>穿搭图鉴</strong></a></div>
- <div class="filters"><input type="search" aria-label="搜索项目" placeholder="搜索名称、能力或成果" id="q">${select('state',unique(list.map(x=>x.t)),'全部状态')}<button id="mode"></button></div>
- <div id="cats" class="tags"></div><div class="subline"><small id="count" aria-live="polite"></small><button id="reset">清空筛选</button></div><div id="results"></div>`)
- let q=$('#q'),state=$('#state'),c=params.get('c')||'',mode=params.get('mode')||'area';q.value=params.get('q')||'';state.value=params.get('state')||''
- function draw(){
- let a=list.filter(x=>(!c||x.c===c)&&(!state.value||state.value===x.t)&&([x.n,x.a,x.l,x.b,x.t,x.c,match[x.c]].join(' ')).toLowerCase().includes(q.value.trim().toLowerCase()))
- let u=new URL(location.href);u.search='';Object.entries({c,mode,q:q.value,state:state.value,view:new URL(location.href).searchParams.get('view')}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v)});if(location.protocol!=='file:')history.replaceState(null,'',u.href)
- $('#count').textContent=a.length+' / '+list.length+'　项记录（含专题与构想）'
- $('#mode').textContent=mode==='area'?'按能力看 ⇄':'按领域看 ⇄'
- html('#cats',['',...Object.keys(match)].map(k=>`<button aria-pressed="${k===c}" data-cat="${k}">${k?(mode==='area'?k:match[k]):'全部'}</button>`).join(''))
- $$('#cats button').forEach(b=>b.onclick=()=>{c=b.dataset.cat;draw()})
- html('#results',a.length?(mode==='area'?rows(a):Object.entries(match).map(([k,v])=>a.some(x=>x.c===k)?header(v)+rows(a.filter(x=>x.c===k)):'').join('')):'<p>没有匹配的项目。换一个关键词，或清空筛选。</p>')
- }
- $('#mode').onclick=()=>{mode=mode==='area'?'skill':'area';draw()};$('#reset').onclick=()=>{c=q.value=state.value='';draw()};q.oninput=state.onchange=draw;draw()
-}
 function cinema(){
  out(heads('FILMS　 /　 13','影像片库','我把歌词拆成镜头，选择视角、安排人物动作，再用节拍决定什么时候切到下一幅画面。')+`<div class="duo">${['lhasa','hajimete'].map((k,i)=>`<article>${player(k,i?'初めて':'布衣浩荡')}<h3>${i?'初めて':'布衣浩荡 · 拉萨独行'}</h3><p>${i?'从婚宴推门，回到十七岁的教室。按原剪辑清单和原曲复原的无字幕片段。':'从八廓街走向山路，在河湾上方回望拉萨。项目修订片段。'}</p>${external(bvid(vids[i?7:2].bv),'看完整 MV')}</article>`).join('')}</div>
  <div class="subline"><h2>全部投稿</h2>${external('https://space.bilibili.com/44464210','大海火焰 · B 站主页')}</div>
@@ -117,18 +100,17 @@ function detail(){
 }
 const related={film:['music','short','weiping','ferry','cat','animate'],music:['film','songlab','ferry'],games:['mechanic','sword','cat'],eq:['transcript','talent','feel'],fashion:['dictionary','style','fabric','mirror'],linggan:['bookplans'],apps:['kana','jl','star'],h3:['ai','models','workflows'],models:['h3','ai'],dictionary:['fashion','style'],style:['fashion','dictionary'],short:['film','music'],shelf:['glyphfilm','talent'],n5:['cards','listen','kanji'],brain:['ai','review','clock'],travel:['bugs','apps'],sword:['light','games'],bookplans:['linggan','campus']}
 switch(id){
-case 'archive':archive();break
+case 'archive':break
 case 'film':cinema();break
 case 'music':songshelf();break
 case 'fashion':fashion();break
 case 'eq':eq();break
 case 'games':out(intro(id)+gam.map((k,i)=>`<article class="duo single"><div>${player(k,P[k].n)}</div><div><small>${P[k].l}　 /　 ${['00:41','00:38','00:21'][i]}</small><h2>${P[k].n}</h2><p>${P[k].b}</p>${goTo(k,'项目页')}</div></article>`).join('')+'<article class="duo single"><div>'+player('town-story','第一碗')+'</div><div><small>回味城　/　00:33</small><h2>第一碗</h2><p>老街上的第一次相遇。此段展示游戏过场，经营操作见上方试玩录像。</p></div></article>');break
-case 'shelf':out(intro(id)+books.map(book).join('')+header('小说与更多写作')+rows(list.filter(x=>x.c==='书写'&&!booksIds.includes(x.id)&&x.id!=='shelf')));break
-case 'apps':out(heads('SOFTWARE　/　ANDROID & WEB','应用工作室','我把写作和学习中反复遇到的问题拆开，为每个问题设计一件趁手的工具。')+`<a class="lg" href="linggan/index.html"><small>独立体验</small><h2>灵感</h2><p>用三个词写个故事 ↗</p><img src="media/linggan-mid.webp" alt=""></a><div class="applist">${apps.slice(1).map(a=>`<a href="${url(a.id)}"><img src="media/${a.images[0]}" alt=""><h3>${P[a.id].n} ↗</h3><small>v${a.version}</small></a>`).join('')}</div>`+header('网页实验')+rows(['n5','travel','bugs'].map(byId)));break
-case 'about':out(heads('ABOUT　/　大海火焰','从好奇开始','我是大海火焰。我用 AI 开发学习软件、搭建个人工作系统，也写作、做音乐、拍动画和设计游戏。')+`<div class="folio"><div><small>2026　/　从日语学习到创作</small><h2>先把自己的问题解决。</h2><p>返乡后，我把主要时间用来学日语。听写时总要看手机，我就把分组复听和锁屏控制做进随身听。写长篇时怕丢掉前几章埋的线索，我开始整理人物档案和连续性检查。</p><p>我提出问题、设计体验、挑选版本和检查结果。AI 参与资料归类、代码编写、原画与音视频生成。这里也保留了还没有走到成品的实验。</p>${external('https://space.bilibili.com/44464210','在 B 站找到我')}</div><img src="media/sail-s.webp" alt="红帆书船"></div>`+header('按能力看作品')+Object.entries(match).map(([k,v])=>`<a class="entry" href="archive/index.html?c=${k}&mode=skill"><em>${k}</em><div><h3>${v}</h3><p>${list.filter(x=>x.c===k).slice(0,3).map(x=>x.n).join(' · ')}</p></div><small>查阅</small><span>↗</span></a>`).join('')+header('项目时间线 · 2026')+rows(['bugs','fashion','eq','h3','mirror','alch','listen','film'].map(byId)).replace(/<em>.*?<\/em>/g,(()=>{let j=0;return ()=>'<em>'+['7月','8月','8月','9月','10月','秋季','12月','12月'][j++]+'</em>'})()));break
+case 'shelf':out(intro(id)+books.map(book).join('')+header('更多阅读')+'<div class="allrooms"><a href="archive/index.html?topic=novels">小说 · 试读、长篇与构想 ↗</a><a href="archive/index.html?topic=writing">书稿与文字研究 ↗</a></div>');break
+case 'apps':out(heads('SOFTWARE　/　ANDROID & WEB','应用工作室','我把写作和学习中反复遇到的问题拆开，为每个问题设计一件趁手的工具。')+`<a class="lg" href="linggan/index.html"><small>独立体验</small><h2>灵感</h2><p>用三个词写个故事 ↗</p><img src="media/linggan-mid.webp" alt=""></a><div class="applist">${apps.slice(1).map(a=>`<a href="${url(a.id)}"><img src="media/${a.images[0]}" alt=""><h3>${P[a.id].n} ↗</h3><small>v${a.version}</small></a>`).join('')}</div>`+header('日语学习')+extras(['n5','kana','jl','language','star'])+'<a class="more" href="archive/index.html?topic=jp">全部日语学习工具 ↗</a>'+header('旅行与自然观察')+rows(['travel','bugs'].map(byId)));break
+case 'about':out(heads('ABOUT　/　大海火焰','从好奇开始','我是大海火焰。我用 AI 开发学习软件、搭建个人工作系统，也写作、做音乐、拍动画和设计游戏。')+`<div class="folio"><div><small>2026　/　从日语学习到创作</small><h2>先把自己的问题解决。</h2><p>返乡后，我把主要时间用来学日语。听写时总要看手机，我就把分组复听和锁屏控制做进随身听。写长篇时怕丢掉前几章埋的线索，我开始整理人物档案和连续性检查。</p><p>我提出问题、设计体验、挑选版本和检查结果。AI 参与资料归类、代码编写、原画与音视频生成。这里也保留了还没有走到成品的实验。</p>${external('https://space.bilibili.com/44464210','在 B 站找到我')}</div><img src="media/sail-s.webp" alt="红帆书船"></div>`+header('按主题看作品')+'<div class="allrooms">'+familyLinks()+'</div>'+header('项目时间线 · 2026')+rows(['bugs','fashion','eq','h3','mirror','alch','listen','film'].map(byId)).replace(/<em>.*?<\/em>/g,(()=>{let j=0;return ()=>'<em>'+['7月','8月','8月','9月','10月','秋季','12月','12月'][j++]+'</em>'})()));break
 default:detail()
 }
-if(current&&id!=='archive')html('#related',header('接着看')+extras(related[id]||list.filter(a=>a.c===current.c&&a.id!==id).slice(0,4).map(x=>x.id))+goTo('archive','全部项目'))
 document.addEventListener('play',e=>$$('video,audio').forEach(x=>{if(x!==e.target)x.pause()}),true)
 document.body.id='screenshot-ready'
 function openBoards(){openPages(Array.from({length:16},(_,i)=>({src:'looks/board'+i+'.webp',label:'穿搭设计 · 第 '+(i*5+1)+(i==15?'':' 至 '+(i+1)*5)+' 组'})))}
@@ -148,7 +130,6 @@ if(id==='travel'){
 }
 if(id==='h3')extend(header('三种配置，三种进度')+'<div class="grid"><article><small>01　/　已生成</small><h3>H3 · MLX</h3><p>用 INT8 表示主模型权重，文本编码器使用 4-bit，给生成过程留出内存。配合 Turbo 加速，先用短片验证声音与画面。</p></article><article><small>02　/　留有配置</small><h3>pi-H3</h3><p>四步推理适配器。保留了文件和配置，尚未找到能确认由它生成的独立样片。</p></article><article><small>03　/　研究中</small><h3>HyperFlow H3 Flash</h3><p>研究蒸馏模型能否缩短试镜等待时间。还需要用相同首帧对比动作、细节和耗时。</p></article></div>')
 if(id==='eq')extend(header('从一节课到一份题库')+'<div class="grid"><article><small>01　/　归档</small><h3>155 份文稿与学习报告</h3><p>逐课对照原始编号，保留缺号与末课的特殊编号，给日后回看留出路径。</p></article><article><small>02　/　提取</small><h3>五个观察角度</h3><p>区分自己的期待、行动与情绪，也观察对方的处境和双方的沟通方式。</p></article><article><small>03　/　练习</small><h3>155 份分课题库</h3><p>同一情境分别练习判断、选择和表达。最后再问自己，换一句话，对方听到的承诺会改变吗？</p></article></div>')
-if(id==='archive')$('.features').insertAdjacentHTML('afterend','<div class="tags">'+chip('shelf','书房')+chip('apps')+chip('music')+chip('film','片库')+chip('eq','情商题库')+chip('h3','本地 AI')+'<a href="archive/index.html?c=创业" class="chip">创业与实验 ↗</a></div>')
 if(current?.c==='创业'){
  const review={
  robot:'与使用者一起测试记忆的删除、更正和拒绝记录。',mirror:'邀请使用者用两种搭配赴同类场合，隔一周回看选择。',campus:'先在一间书店做一次跨学科讨论，记录有多少人愿意继续参加。',meaning:'找一次团队有分歧的决策，检查成员对同一原则的理解。',onehundred:'回查首批案例的上下文，分清可见事实和作者的推断。',table:'让两位参与者交换身份，看看哪条规则让人更愿意开口。',murder:'用纸面线索试跑一轮，观察玩家在哪条信息上卡住。',cardsbiz:'测量从填写需求到收到样卡的时间，并记录返工原因。',ecom:'用同一件样品比较上架、沟通、交付和售后所需的时间。',leader:'先试一场边界练习，回访参加者能否把它用在一次真实沟通中。',virtual:'用同一段脚本比较真人旁白与数字人讲解的理解效果。',pitch:'选一个已完成的镜头，把试算工时与实际制作记录作对照。',routes:'挑出可独立交付的最小服务，试算一次从接单到售后的工作量。',bookplans:'跟踪使用者一周后是否还会打开保存的词卡，继续完成原来的构思。'}
@@ -176,19 +157,6 @@ if(readings[id]){
 if(id==='stories')extend(header('更多剧本练习')+'<p>原创试稿　《投过一次了》《抖三下》《留半张》《已领》《影子辞职》《最后一件》</p><p>改编与支线练习　《门口签收》《鹿尾港》</p><p>我用 143 条公开视频做编剧学习笔记，记录每一场戏里人物的选择和结尾。写《大雨前收摊》时，我尝试让一只快了七分钟的钟，先后改变顾客、师傅和学徒的决定。</p>')
 if(id==='world')extend(header('全球国家信息雷达 · 原型')+'<div class="stats"><b>140<small>词库条目</small></b><b>5 / 6<small>本次接通来源</small></b><b>7B<small>本地模型规格</small></b></div><p>2026 年 10 月 17 日的测试简报记录了 5 个成功来源。用 Python 采集公开条目，与上次结果比较，再交给 Ollama 上的 Qwen 2.5 整理。词库由 16 个参考例子和 124 个扩展词组成。相同通稿被多家转载时，只保留一条独立线索。</p>')
 if(id==='shelf')$('.heads').insertAdjacentHTML('afterend','<div class="tags">'+chip('stories','小说与剧本试读')+chip('ways','三万六千法门 · 三章选段')+chip('glyphfilm','看字形动画')+'</div>')
-if(id==='archive'){
- let key=$('#q'),filters=$('.filters')
- key.addEventListener('keydown',e=>{if(e.key==='Enter'){key.blur();filters.scrollIntoView({block:'start'})}})
- for(let sel of ['#cats','#mode','#state','#reset'])$(sel).addEventListener(sel==='#state'?'change':'click',e=>{
-  if(sel==='#cats'&&!e.target.closest('button'))return
-  if(innerWidth<=760&&filters.getBoundingClientRect().top>innerHeight*.23)filters.scrollIntoView({block:'start'})
- })
-}
-if(current&&$('#related h2')){
- let adjacent=list.filter(p=>p.c===current.c),index=adjacent.indexOf(current)
- let next=adjacent[(index+1)%adjacent.length],prev=adjacent[(index+adjacent.length-1)%adjacent.length]
- $('#related').insertAdjacentHTML('afterend','<nav aria-label="同类作品" class="adjacent"><a href="'+url(prev.id)+'"><small>←　上一项</small>'+prev.n+'</a><a href="'+url(next.id)+'"><small>下一项　→</small>'+next.n+'</a></nav>')
-}
 const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)')
 if(!reduceMotion.matches){
  const appear=new IntersectionObserver(entries=>{

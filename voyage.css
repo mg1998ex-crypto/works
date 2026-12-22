@@ -168,3 +168,5 @@ nav button:before{content:attr(aria-label);position:absolute;right:95%;opacity:0
 .page:after{inset:0;background:linear-gradient(90deg,#371b133b,#78553e08 6%,#fff9de66 53%,#39170657);opacity:var(--fold);transform:translateZ(1px)}
 .book>img:last-of-type{box-shadow:inset 9px 0 24px #23150830,3px 5px 0 #d3af75,5px 10px 0 #e5d1a9,11px 20px 30px #391e1052;filter:brightness(calc(1 - var(--fold,0)*.19))}
 @media(max-width:760px){.beam{background:radial-gradient(ellipse at 50% 59%,#ffffd2 0%,#ffdc7f61 22%,transparent 62%)}}
+.reading .moreThemes{margin-top:10px}
+@media(max-width:760px),(max-height:520px){.reading .storytext .links{gap:6px}.reading .links>a{font-size:13px;padding:7px 10px}.reading .moreThemes{margin-top:6px}.reading .all{margin-top:5px}}
