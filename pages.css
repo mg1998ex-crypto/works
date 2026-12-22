@@ -49,3 +49,61 @@ dialog{border:0;padding:0;background:#102333;color:white;width:min(1080px,96vw);
 .next{border-left:3px solid #b43e23;padding-left:18px;margin:25px 0}
 .next p{margin:5px 0}.tile h3{line-height:1.4;text-wrap:pretty}.heads h1{text-wrap:balance}
 .sign{text-align:left;line-height:1.4}.sign img{margin-bottom:1em;border-radius:6px}.sign:hover img{box-shadow:0 6px 24px #19254022}
+.heads.panorama{position:relative;isolation:isolate;overflow:hidden;display:block;padding:clamp(24px,3.6vw,50px) 5%;min-height:208px;color:#fff9e9;background:#112639;border:0;border-radius:7px;margin:0 0 26px}
+.panorama h1{font-size:clamp(40px,4.3vw,66px);margin:0 0 12px}
+.panorama p{max-width:59%;color:inherit;font-size:clamp(16px,1.22vw,20px);line-height:1.72}
+.panorama>div>small{display:none}
+.vista,.gateway{position:absolute;overflow:hidden;isolation:isolate;inset:0;z-index:-1}
+.vista .back,.gateway .back{position:absolute;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;transform:scale(1.19);transition:transform .85s}
+.vista:after,.gateway:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#112639 35%,#112639e8 48%,#11263911 82%)}
+.vista .over{position:absolute;right:7%;bottom:6%;height:87%;max-width:34%;object-fit:contain;z-index:2;filter:drop-shadow(0 8px 8px #1024354f)}
+body[data-id=archive] .vista .back{object-position:50% 73%}
+body[data-id=archive] .vista .over{height:82%;bottom:11%}
+body[data-id=shelf] .vista .over{transform:rotate(-9deg);right:15%;height:92%;bottom:-6%}
+body[data-id=apps] .vista .over{right:15%}
+body[data-id=film] .vista .back{object-position:50% 27%}
+body[data-id=music] .vista .back{object-position:48% 27%}
+body[data-id=fashion] .vista .back{width:52%;object-position:center 25%}
+body:is([data-id=shelf],[data-id=apps],[data-id=fashion]) .panorama{background:#f4e4cd;color:#13273b}
+body:is([data-id=shelf],[data-id=apps],[data-id=fashion]) .vista:after{background:linear-gradient(90deg,#f4e4cd 35%,#f4e4cdef 48%,transparent 83%)}
+.features{gap:13px;margin:20px 0 24px}.features a:after{background:linear-gradient(transparent 25%,#01142be0)}
+.features a:hover .obj{transform:scale(1.13) translateY(-2%)}
+.features strong{transition:translate .35s}.features a:hover strong{translate:4px -3px}
+.entry{transition:padding .23s,background .23s}.entry span{transition:translate .3s}.entry:hover span{translate:-4px -2px}
+@media(hover:hover){.entry:hover{padding-inline:13px}}
+.adjacent{display:grid;grid-template-columns:1fr 1fr;gap:4%;border-top:1px solid var(--line);padding-top:21px;margin-top:34px;font:600 clamp(17px,1.75vw,25px)/1.52 var(--serif)}
+.adjacent a:last-child{text-align:right}.adjacent small{display:block;margin-bottom:7px}
+.folio .gateway{display:block;position:relative;height:100%;min-height:310px;z-index:0;color:#fff8e9;background:#041b34}
+.gateway .back{width:100%}.gateway:after{background:linear-gradient(transparent 27%,#041626ed)}
+.gateway .detail{position:absolute;max-width:68%;height:61%;top:8%;left:50%;object-fit:contain;transform:translateX(-50%) rotate(-5deg);filter:drop-shadow(0 5px 12px #0b1a285e);transition:transform .7s}
+.gateway .d-ai{max-width:77%;transform:translateX(-50%) rotate(-2deg)}
+.gateway:hover .back{transform:scale(1.1)}
+.gateway:hover .detail{transform:translateX(-50%) translateY(-3%) rotate(1deg)}
+.gateway span{position:absolute;bottom:8%;left:7%;z-index:2;color:#fff9ed;font:600 clamp(20px,2vw,32px)/1.35 var(--serif)}
+.gateway span small{display:block;color:#ffdfad;margin-bottom:5px}
+#looks img{transition:transform .3s}#looks button:hover img{transform:translateY(-5px)}
+#screen img{animation:enter .3s both}
+dialog[open]{animation:enter .23s both}
+@keyframes enter{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(min-width:701px) and (max-width:940px){.heads.panorama p{max-width:61%}.heads.panorama{min-height:0}}
+@media(max-width:700px){
+ .heads.panorama{min-height:0;padding:20px 5% 21px;margin-bottom:19px}.panorama h1{font-size:clamp(26px,7.5vw,42px);margin-bottom:9px;max-width:84%}
+ .panorama p{font-size:14px;max-width:76%;line-height:1.6;text-shadow:0 1px 3px #0c253477}
+ .vista .over{height:64%;max-width:29%;right:1%;bottom:13%}
+ .vista:after{background:linear-gradient(90deg,#112639 22%,#112639d4 54%,#11263999 78%,#11263933)}
+ .vista .back{width:75%;object-position:68% center}
+ body:is([data-id=shelf],[data-id=apps],[data-id=fashion]) .vista:after{background:linear-gradient(90deg,#f4e4cd 37%,#f4e4cdef 54%,#f4e4cdcf 72%,#f4e4cd22)}
+ body:is([data-id=shelf],[data-id=apps],[data-id=fashion]) .panorama p{text-shadow:none;max-width:68%}
+ body[data-id=shelf] .vista .over{right:3%;max-width:23%;bottom:0}
+ body[data-id=apps] .vista .over{right:4%;max-width:20%}
+ body[data-id=archive] .vista .over{bottom:9%;height:66%}
+ body[data-id=archive] .panorama p{max-width:64%}
+ body[data-id=music] .panorama p{max-width:95%;text-wrap:pretty}
+ body[data-id=music] .vista:after{background:linear-gradient(90deg,#112639 20%,#112639c9)}
+ .folio .gateway{min-height:214px}.gateway .detail{height:55%}
+ .features{gap:10px}.features a{aspect-ratio:1.54}
+ .adjacent{font-size:16px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+body[data-id=apps] .vista .over{height:118%;top:8%;transform:rotate(9deg);border-radius:7%;right:14%}
+@media(max-width:700px){body[data-id=apps] .vista .over{height:auto;right:7%;top:7%}.lg p{font-size:14px}}

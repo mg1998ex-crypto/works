@@ -124,7 +124,7 @@ case 'fashion':fashion();break
 case 'eq':eq();break
 case 'games':out(intro(id)+gam.map((k,i)=>`<article class="duo single"><div>${player(k,P[k].n)}</div><div><small>${P[k].l}　 /　 ${['00:41','00:38','00:21'][i]}</small><h2>${P[k].n}</h2><p>${P[k].b}</p>${goTo(k,'项目页')}</div></article>`).join('')+'<article class="duo single"><div>'+player('town-story','第一碗')+'</div><div><small>回味城　/　00:33</small><h2>第一碗</h2><p>老街上的第一次相遇。此段展示游戏过场，经营操作见上方试玩录像。</p></div></article>');break
 case 'shelf':out(intro(id)+books.map(book).join('')+header('小说与更多写作')+rows(list.filter(x=>x.c==='书写'&&!booksIds.includes(x.id)&&x.id!=='shelf')));break
-case 'apps':out(heads('SOFTWARE　/　ANDROID & WEB','应用工作室','我把写作和学习中反复遇到的问题拆开，为每个问题设计一件趁手的工具。')+`<a class="lg" href="linggan/index.html"><small>01　/　独立体验</small><h2>灵感</h2><p>用三个词写下一个故事。　↗</p><img src="media/linggan-mid.webp" alt=""></a><div class="applist">${apps.slice(1).map(a=>`<a href="${url(a.id)}"><img loading="lazy" src="media/${a.images[0]}" alt=""><h3>${P[a.id].n} ↗</h3><small>v${a.version}</small></a>`).join('')}</div>`+header('网页实验')+rows(['n5','travel','bugs'].map(byId)));break
+case 'apps':out(heads('SOFTWARE　/　ANDROID & WEB','应用工作室','我把写作和学习中反复遇到的问题拆开，为每个问题设计一件趁手的工具。')+`<a class="lg" href="linggan/index.html"><small>独立体验</small><h2>灵感</h2><p>用三个词写个故事 ↗</p><img src="media/linggan-mid.webp" alt=""></a><div class="applist">${apps.slice(1).map(a=>`<a href="${url(a.id)}"><img src="media/${a.images[0]}" alt=""><h3>${P[a.id].n} ↗</h3><small>v${a.version}</small></a>`).join('')}</div>`+header('网页实验')+rows(['n5','travel','bugs'].map(byId)));break
 case 'about':out(heads('ABOUT　/　大海火焰','从好奇开始','我是大海火焰。我用 AI 开发学习软件、搭建个人工作系统，也写作、做音乐、拍动画和设计游戏。')+`<div class="folio"><div><small>2026　/　从日语学习到创作</small><h2>先把自己的问题解决。</h2><p>返乡后，我把主要时间用来学日语。听写时总要看手机，我就把分组复听和锁屏控制做进随身听。写长篇时怕丢掉前几章埋的线索，我开始整理人物档案和连续性检查。</p><p>我提出问题、设计体验、挑选版本和检查结果。AI 参与资料归类、代码编写、原画与音视频生成。这里也保留了还没有走到成品的实验。</p>${external('https://space.bilibili.com/44464210','在 B 站找到我')}</div><img src="media/sail-s.webp" alt="红帆书船"></div>`+header('按能力看作品')+Object.entries(match).map(([k,v])=>`<a class="entry" href="archive/index.html?c=${k}&mode=skill"><em>${k}</em><div><h3>${v}</h3><p>${list.filter(x=>x.c===k).slice(0,3).map(x=>x.n).join(' · ')}</p></div><small>查阅</small><span>↗</span></a>`).join('')+header('项目时间线 · 2026')+rows(['bugs','fashion','eq','h3','mirror','alch','listen','film'].map(byId)).replace(/<em>.*?<\/em>/g,(()=>{let j=0;return ()=>'<em>'+['7月','8月','8月','9月','10月','秋季','12月','12月'][j++]+'</em>'})()));break
 default:detail()
 }
@@ -176,3 +176,72 @@ if(readings[id]){
 if(id==='stories')extend(header('更多剧本练习')+'<p>原创试稿　《投过一次了》《抖三下》《留半张》《已领》《影子辞职》《最后一件》</p><p>改编与支线练习　《门口签收》《鹿尾港》</p><p>我用 143 条公开视频做编剧学习笔记，记录每一场戏里人物的选择和结尾。写《大雨前收摊》时，我尝试让一只快了七分钟的钟，先后改变顾客、师傅和学徒的决定。</p>')
 if(id==='world')extend(header('全球国家信息雷达 · 原型')+'<div class="stats"><b>140<small>词库条目</small></b><b>5 / 6<small>本次接通来源</small></b><b>7B<small>本地模型规格</small></b></div><p>2026 年 10 月 17 日的测试简报记录了 5 个成功来源。用 Python 采集公开条目，与上次结果比较，再交给 Ollama 上的 Qwen 2.5 整理。词库由 16 个参考例子和 124 个扩展词组成。相同通稿被多家转载时，只保留一条独立线索。</p>')
 if(id==='shelf')$('.heads').insertAdjacentHTML('afterend','<div class="tags">'+chip('stories','小说与剧本试读')+chip('ways','三万六千法门 · 三章选段')+chip('glyphfilm','看字形动画')+'</div>')
+// Page introductions use artwork from the selected work.
+const platesById={
+ archive:['sea-s','sail-s','九个方向，共有 100 条记录。可以按作品、能力或进度查找。'],
+ shelf:['linggan-chapter','yuanyuan-cover'],film:['film.jpg'],games:['fold'],music:['hajimete'],eq:['personal-ai-chapter'],fashion:['looks/board5.webp'],apps:['linggan-chapter','kanji-1'],about:['studio-s'],h3:['h3']
+}
+function pathFor(name){return name.includes('/')?name:'media/'+name+(name.includes('.')?'':'.webp')}
+let wide=platesById[id]
+if(wide){
+ const hero=$('.heads')
+ hero.classList.add('panorama')
+ const picture=document.createElement('div')
+ picture.className='vista'
+ picture.innerHTML='<img class="back" src="'+pathFor(wide[0])+'" alt="">'+(wide[1]?'<img class="over" src="'+pathFor(wide[1])+'" alt="">':'')
+ hero.prepend(picture)
+ if(wide[2])hero.querySelector('p').textContent=wide[2]
+}
+const exhibit={
+ '技术':['ai','studio-s','进入个人 AI 系统'], '应用':['apps','linggan-scene','浏览应用工作室'], '知识':['eq','personal-ai-chapter','试做一道情商练习'], '书写':['shelf','linggan-chapter','翻阅书房样章'], '游戏':['games','light','看游戏实机演示'], '影像':['film','film.jpg','浏览影片与试镜'], '研究':['world','personal-ai-scene','查看新闻分析项目'], '设计':['fashion','looks/board0.webp','逛穿搭图鉴'], '创业':['linggan','linggan-scene','试用灵感原型']
+}
+const cross={
+ models:['h3','h3','看本地视频实验'],workflows:['h3','h3','看 H3 实测'],short:['film','lhasa','看歌曲与影像'],sword:['light','light','看晴岚的实机片段'],bookplans:['linggan','linggan-scene','试用灵感'],world:['radar','studio-s','看 AI 全景认知雷达'],glyphfilm:['yuanyuan','linggan-chapter','翻阅《渊源》'],songlab:['music','hajimete','听词曲小样'],mirror:['fashion','looks/board2.webp','看服装搭配实验'],studio:['ai','studio-s','看小说工作台'],language:['cards','linggan-scene','试试语言词卡'],talent:['oracle','linggan-chapter','读甲骨文词典'],travel:['apps','sea-s','浏览其他应用'],star:['apps','linggan-scene','看学习应用']
+}
+let placeholder=$('.glyph')
+if(placeholder&&current){
+ let [target,scene,caption]=cross[id]||exhibit[current.c]
+ if(current.c==='创业'&&!cross[id]){
+  target='archive';caption='浏览创业与实验'
+ }
+ let art=document.createElement('a');art.className='gateway'
+ art.href=url(target)+(target==='archive'?'?c=创业':'')
+ let obj={shelf:'yuanyuan-cover',ai:'workspace',linggan:'linggan-mid',yuanyuan:'yuanyuan-cover',apps:'sail-s',oracle:'oracle-8',cards:'cards-1',radar:'personal-ai-mid'}[target]
+ art.innerHTML='<img class="back" alt="" src="'+pathFor(scene)+'">'+(obj?'<img class="detail d-'+target+'" alt="" src="'+pathFor(obj)+'">':'')+'<span><small>延伸阅读</small>'+caption+'　↗</span>'
+ if(target==='archive'){
+  art.querySelector('small').textContent='14 个方向'
+  art.insertAdjacentHTML('beforeend','<img class="detail d-sail" alt="" src="media/sail-s.webp">')
+ }
+ placeholder.replaceWith(art)
+}
+if(id==='archive'){
+ let key=$('#q'),filters=$('.filters')
+ key.addEventListener('keydown',e=>{if(e.key==='Enter'){key.blur();filters.scrollIntoView({block:'start'})}})
+ for(let sel of ['#cats','#mode','#state','#reset'])$(sel).addEventListener(sel==='#state'?'change':'click',e=>{
+  if(sel==='#cats'&&!e.target.closest('button'))return
+  if(innerWidth<=760&&filters.getBoundingClientRect().top>innerHeight*.23)filters.scrollIntoView({block:'start'})
+ })
+}
+if(current&&$('#related h2')){
+ let adjacent=list.filter(p=>p.c===current.c),index=adjacent.indexOf(current)
+ let next=adjacent[(index+1)%adjacent.length],prev=adjacent[(index+adjacent.length-1)%adjacent.length]
+ $('#related').insertAdjacentHTML('afterend','<nav aria-label="同类作品" class="adjacent"><a href="'+url(prev.id)+'"><small>←　上一项</small>'+prev.n+'</a><a href="'+url(next.id)+'"><small>下一项　→</small>'+next.n+'</a></nav>')
+}
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)')
+if(!reduceMotion.matches){
+ const photo=$('.vista'),near=$('.vista .over')
+ let pending=false
+ function drift(){
+  pending=false
+  const f=Math.min(1,Math.max(0,scrollY/480))
+  if(photo){photo.querySelector('.back').style.translate='0 '+(f*9)+'%';if(near)near.style.translate='0 '+(-f*15)+'%'}
+ }
+ if(photo){addEventListener('scroll',()=>{if(!pending)requestAnimationFrame(drift);pending=true},{passive:true});drift()}
+ const appear=new IntersectionObserver(entries=>{
+  for(const item of entries)if(item.isIntersecting){
+   appear.unobserve(item.target)
+   if(item.boundingClientRect.top>innerHeight*.52)item.target.animate([{opacity:.64,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:460,easing:'cubic-bezier(.2,.65,.3,1)'})
+  }
+ },{threshold:.04})
+ $$('.volume,.duo,.features a,.tile,.applist a,.track,.exercise,.adjacent,.stats').forEach(t=>appear.observe(t))
+}
