@@ -36,7 +36,7 @@ function zoom(){let on=sheet.classList.toggle('zoom');let b=$('#controls button:
 pic.onclick=zoom;$('#close').onclick=()=>dialog.close()
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}
 function reader(i){openPages(books[i].pages)}
-html('#shelf',books.map((b,i)=>`<article><button class="cover" onclick="reader(${i})"><img loading="lazy" src="${b.cover}" alt="${b.coverLabel}"></button><div><small>${b.role}　 /　 ${b.status}</small><h3>${b.title}</h3><p>${b.summary}</p><button class="text" onclick="reader(${i})">${['读「人」「采」','读三个词条','读章末文章','读札记节选'][i]}　·　${b.pages.length} 页 ↗</button></div></article>`).join(''))
+html('#shelf',books.map((b,i)=>`<article><button class="cover" onclick="reader(${i})"><img loading="lazy" width="${[981,1450,989,1491][i]}" height="${[1517,2051,1404,672][i]}" src="${b.cover}" alt="${b.coverLabel}"></button><div><small>${b.role}　 /　 ${b.status}</small><h3>${b.title}</h3><p>${b.summary}</p><button class="text" onclick="reader(${i})">${['读「人」「采」','读三个词条','读章末文章','读札记节选'][i]}　·　${b.pages.length} 页 ↗</button></div></article>`).join(''))
 const games=[['light','侠女游戏','3D 动作探索 · 0.2.3 试玩版','让晴岚沿着潮灯镇的街道走到灯旁，点亮灯火，再眺望小镇。用这段短流程检查角色动作、交互距离和镜头。'],['fold','折境','第一人称探索 · 教程迭代中','在鹤川镇扫描回声，辨认信标与路线。用三个信标串起新手流程，反复调整玩家在街口看到的第一处提示。'],['town','回味城：一起生活吧','生活经营 · 试玩原型','把第一碗食物送给街边的橘猫，再去小店补货营业。把经营动作与关系变化放在同一条日常路线里，测试相遇如何影响下一次选择。']]
 const frames=games.map(a=>({src:'media/'+a[0]+'.webp',label:a[1]+' · 试玩画面'}))
 html('#scenes',games.map((g,i)=>`<article><button onclick="openPages(frames,${i})"><img loading="lazy" src="${frames[i].src}" alt="${frames[i].label}"></button><small>${g[2]}</small><h3>${g[1]}</h3><p>${g[3]}</p></article>`).join(''))
@@ -67,13 +67,28 @@ function demo(i){
 tabs('#choose',apps.map((x,i)=>i===5?'变形练习':x.name),demo)
 $$('a[href^="https"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
 const params=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion: reduce)').matches||params.has('reducedMotion')
+const menu=$('#menu')
+html('#menu nav',$('.idx').innerHTML)
+$('#menuButton').onclick=()=>menu.showModal()
+$('#exit').onclick=()=>menu.close()
+menu.onclick=e=>{if(e.target.closest('a'))menu.close()}
 let px=0,py=0,raf=0
 function paint(){raf=0;$('header').classList.toggle('show',scrollY>90)
-if(still)return
+$('header').inert=scrollY<=90;if(still)return
 $$('.stage').forEach(s=>{const r=s.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return
+const depth=Math.max(0,Math.min(1,-r.top/r.height)),caption=s.querySelector('.wrap')
+caption.style.transform='translateY('+depth*70+'px)'
+caption.style.opacity=Math.min(1,Math.max(0,(.78-depth)*3.5))
 Array.from(s.querySelectorAll('.plane')).forEach((p,i)=>p.style.transform='translate3d('+((i*12+5)*px)+'px,'+((i*10+6)*py-Math.min(1,Math.max(-1,r.top/r.height))*[30,6,-30][i])+'px,0)')})}
 function frame(){if(!raf)raf=requestAnimationFrame(paint)}
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;frame()}})
 addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);paint()
 if(location.hash==='#archive')$('#archive').open=true
 addEventListener('load',async()=>{if(params.has('p')){document.documentElement.style.scrollBehavior='auto';scrollTo(0,+params.get('p')*(document.documentElement.scrollHeight-innerHeight));await Promise.allSettled($$('img').map(img=>{img.loading='eager';return img.decode()}))}paint();document.body.id='screenshot-ready'})
+
+addEventListener('load',()=>{
+ if(params.has('p'))return
+ const target=document.getElementById(location.hash.substring(1))
+ if(target)target.scrollIntoView({behavior:'instant'})
+ if(!still)document.documentElement.style.scrollBehavior='smooth'
+})
