@@ -66,7 +66,7 @@
 .edition[data-book] #related{border:none;padding:0;margin:6vh 0 0}
 .nextWork{display:block;overflow:hidden;height:clamp(280px,38vh,520px);background:var(--room);color:#fff6df}
 .nextWork img{position:absolute;right:0;width:64%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,black 60%);z-index:-1}
-.nextWork>div{position:absolute;top:50%;left:7%;translate:0 -50%;width:43%}.nextWork strong{display:block;font:700 clamp(24px,3.2vw,53px)/1.32 var(--serif);margin:.4em 0}.nextWork:hover,.nextWork small{color:#fff6df}.nextWork:hover strong{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.family{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:30px 0;font-size:14px}.family a:first-child{font-weight:700}.family a:last-child{margin-left:auto}
+.nextWork>div{position:absolute;top:50%;left:7%;translate:0 -50%;width:43%}.nextWork h2{display:block;font:700 clamp(24px,3.2vw,53px)/1.32 var(--serif);margin:.4em 0}.nextWork:hover,.nextWork small{color:#fff6df}.nextWork:hover h2{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.family{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:30px 0;font-size:14px}.family a:first-child{font-weight:700}.family a:last-child{margin-left:auto}
 .lesson{display:flex;align-items:center;justify-content:space-around;color:#fff4d9;background:#0e443b;gap:15px;padding:12vh 7vw;--progress:1}.lesson strong,.lesson b{display:block;font:700 clamp(36px,5vw,95px) var(--serif)}.lesson b{opacity:var(--progress);transform:translateY(calc((1 - var(--progress))*50px))}.lesson>span{display:flex;align-items:center;width:24vw;height:120px;justify-content:space-between}.lesson i{width:1.3%;background:#fdcb6d;opacity:var(--progress)}
 [data-id=kanji] .lesson{background:#762c23}[data-id=verbs] .lesson{background:#243450}[data-id=train] .lesson{background:#3b354e}[data-id=cards] .lesson{background:#144d5d}
 .stills{display:flex;margin:45px 0;gap:5px}.stills button{overflow:hidden;width:33.333%}.stills img{aspect-ratio:16/9;object-fit:cover;width:100%}
@@ -85,7 +85,7 @@
 :is(.kanban,.ads,.suspects,.collect) .sceneNote{inset:5% 13%}.hour{font-size:18px}
 .fly .mark{font-size:46vw}.karaoke .mark{font-size:13vw}.chapter .mark:not(.recall):not(.broadcast .mark){max-width:100%}
 .edition .recordText{display:block;margin-bottom:28px;padding-bottom:24px}.recordText p{font-size:16px}.recordText h2{margin:8px 0 16px}.recordText aside p{font-size:14px}
-.nextWork{height:275px}.nextWork>div{width:62%}.nextWork img{opacity:.76;mask-image:linear-gradient(90deg,transparent,black 90%)}.nextWork span{font-size:13px}
+.nextWork{height:275px}.nextWork>div{width:62%}.nextWork img{opacity:.76;mask-image:linear-gradient(90deg,transparent,black 90%)}.nextWork p{font-size:13px}
 .lesson{flex-direction:column;padding:7vh 20px;text-align:center}.lesson>span{height:42px;width:65%}.lesson b,.lesson strong{font-size:36px}
 }
 @media(prefers-reduced-motion:reduce),(max-height:520px){.chapter{height:auto}.camera{position:relative;height:max(630px,100svh)}.takes>div{transition:none}.now{display:none}.crate{grid-template-columns:1fr}}
@@ -107,7 +107,7 @@
 [data-book=film] .nextWork,[data-book=games] .nextWork{height:47vh;min-height:310px;background:#06121f}
 [data-book=film] .nextWork img,[data-book=games] .nextWork img{width:100%;mask-image:linear-gradient(90deg,#0001,#000)}
 [data-book=tech] .nextWork{width:100%;margin:auto;border-radius:6px;background:#062932}
-[data-book=tech] .nextWork strong{font-family:system-ui}
+[data-book=tech] .nextWork h2{font-family:system-ui}
 [data-book=mind] .nextWork img{clip-path:circle(36%);mask-image:none;width:46%}
 [data-book=design] .nextWork img{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);mask-image:none;width:50%}
 @media(max-width:760px){
@@ -122,7 +122,7 @@
 [data-book=novels] .nextWork>div{width:54%}
 [data-book=mind] .nextWork>div,[data-book=design] .nextWork>div{width:48%}
 [data-book=tech] .nextWork{padding-inline:8px}
-[data-book] .nextWork strong{font-size:21px}
+[data-book] .nextWork h2{font-size:21px}
 [data-book=jp] .nextWork img{mask-image:linear-gradient(270deg,transparent,black)}
 [data-book=jp] .nextWork>div{width:51%}
 }
@@ -132,3 +132,7 @@
 .directory.tech .work{border-left:2px solid #184653;padding-left:14px}
 .directory.design .batch:first-child>div{gap:10px}.directory.design .batch:first-child .work{background:#fff;padding:14px}}
 @media(prefers-reduced-motion:no-preference){.directory .portal,.directory .batch{animation:showEntries .42s ease-out backwards}.portal:nth-child(n+3){animation-delay:.07s}.portal:nth-child(n+5){animation-delay:.14s}.portal:nth-child(n+7){animation-delay:.21s}.portal:nth-child(n+9){animation-delay:.28s}@keyframes showEntries{from{translate:0 12px;opacity:.1}}}
+.nextWork p{color:inherit;margin:0;line-height:1.8}.nextWork h2{color:inherit}.family a{padding:9px 7px}.family a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(min-width:761px){.edition[data-book] .nextWork{height:clamp(315px,calc(100svh - 334px),690px)}.family{gap:6px 20px}.nextWork img{object-position:50% 42%}}
+.nextWork small{font:500 15px/2.1 system-ui;display:block;width:fit-content;padding:3px 0;letter-spacing:.06em}
+@media(min-width:761px){.family a{padding:14px 9px;font-size:15px}.edition[data-book] .nextWork{height:clamp(315px,calc(100svh - 316px),740px)}}

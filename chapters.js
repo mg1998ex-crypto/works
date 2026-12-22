@@ -10,7 +10,7 @@ document.body.style.setProperty('--room',room[4])
 $('.navindex').insertAdjacentHTML('beforebegin',`<a class="upstream" href="${roomUrl(k)}">←　${room[0]}</a>`)
 $('.rubric').innerHTML=`<a href="${roomUrl(k)}">${room[0]}　 /　 ${stageOf(id)}</a>`
 const gate=others[0]
-html('#related',`<a class="nextWork" href="${url(gate)}">${img('covers/'+gate+'.jpg')}<div><small>${rooms[homeOf[gate]][0]}　/　${stageOf(gate)}</small><strong>${P[gate].n}　↗</strong><span>${P[gate].a}</span></div></a><div class="family"><a href="${roomUrl(k)}">←　${room[0]}</a>${others.slice(1,5).map(j=>`<a href="${url(j)}">${P[j].n}</a>`).join('')}<a href="archive/index.html">全部主题　☰</a></div>`)
+html('#related',`<a class="nextWork" href="${url(gate)}">${img('covers/'+gate+'.jpg')}<div><small data-qa-text>${rooms[homeOf[gate]][0]}　/　${stageOf(gate)}</small><h2>${P[gate].n}　↗</h2><p>${P[gate].a}</p></div></a><div class="family"><a href="${roomUrl(k)}">←　${room[0]}</a>${others.slice(1,5).map(j=>`<a href="${url(j)}">${P[j].n}</a>`).join('')}<a href="archive/index.html">全部主题　☰</a></div>`)
 const clamp=t=>Math.min(1,Math.max(0,t)),ease=t=>t*t*(3-2*t),reduced=()=>reduceMotion.matches||params.has('reducedMotion')
 const anim=[],register=(el,f)=>{if(el)anim.push([el,f])}
 const put=(e,o)=>Object.assign(e.style,o)
@@ -115,7 +115,13 @@ function episode(){
  }
  controls.forEach((b,j)=>b.onclick=()=>{if(reduced()||chapter.offsetHeight<=innerHeight)set(j/2);else scrollTo({top:scrollY+chapter.getBoundingClientRect().top+(chapter.offsetHeight-innerHeight)*j/2,behavior:'instant'})})
  set(0)
- register(chapter,(e,r,p)=>{if(!reduced()&&e.offsetHeight>innerHeight)set(p)})
+ const scrubber=chapter.querySelector('.scrubber')
+ register(chapter,(e,r,p)=>{
+  // Fade controls as they pass under the fixed navigation.
+  const y=scrubber.getBoundingClientRect().top
+  scrubber.style.opacity=clamp((y-66)/36)
+  if(!reduced()&&e.offsetHeight>innerHeight)set(p)
+ })
 }
 
 if(cfg)episode()
