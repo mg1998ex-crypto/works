@@ -1,0 +1,12 @@
+#themes{position:fixed;top:max(16px,3vh);right:3.2vw;z-index:15;padding:12px 18px;border:1px solid #fff7e589;background:#072f55ed;color:#fff8e1;font:600 14px system-ui;border-radius:30px;cursor:pointer}
+body>header>a:last-child{margin-right:150px}
+#ports{background:#f7f0de;color:#11384b;border:0;width:min(96%,1150px);padding:24px 3%;max-height:94dvh;overscroll-behavior:contain;margin:auto;position:fixed;inset:0}
+#ports::backdrop{background:#0f2537ce;backdrop-filter:blur(8px)}
+#ports>div{display:flex;justify-content:space-between;align-items:center;padding-block:8px}#ports h2{font:700 32px "Songti SC",serif;color:inherit;margin:0}#ports :is(a,button){color:inherit;font:600 15px system-ui;cursor:pointer}#ports section{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;height:auto;margin:20px 0}#ports section a{display:grid;gap:10px}#ports img{display:block;position:static;width:100%;aspect-ratio:1.4;object-fit:cover;height:auto}#ports a:hover{color:#9c341c}body:has(#ports[open]){overflow:hidden}
+@media(max-width:880px){#ports section{grid-template-columns:repeat(2,1fr);gap:14px}#ports section a{font-size:14px}#ports img{aspect-ratio:2.2}body>header>a:last-child{display:none}#themes{font-size:12px;top:14px;right:4vw;padding:10px 13px}}
+#ports section{visibility:visible;overflow:visible;isolation:auto}
+#ports a:hover img,#ports a:focus-visible img{transform:translateY(-3px);box-shadow:0 5px 12px #17324838}
+#ports a img{transition:transform .3s,box-shadow .3s}#ports section a{align-self:start;min-width:0}
+#ports a:focus-visible{outline:2px solid #a03818;outline-offset:3px}
+@media(max-width:880px){#ports section{margin:9px 0;gap:10px}#ports section a{gap:3px}#ports h2{font-size:24px}#ports{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){#ports *{transition:none!important}}

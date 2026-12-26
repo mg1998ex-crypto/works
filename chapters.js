@@ -124,7 +124,7 @@ function episode(){
  })
 }
 
-if(cfg)episode()
+// V9 uses the project-specific scenes instead.
 // Keep input controls, manuscript readers and media players mounted.
 let shell=$('.journal')
 if(shell){
@@ -142,7 +142,7 @@ const cases=$('.casebook')
 if(cases)cases.classList.add('examples')
 if(cfg){
  let target={campus:'.casebook',robot:'.bench',models:'.bench',clock:'.bench',cardsbiz:'.bench',business:'.bench',ecom:'.bench',pitch:'.bench',manage:'.bench',eq:'.exercise',n5:'#nq',travel:'#where',stories:'#readChoice',ways:'#readChoice'}[id]
- if(target&&$(target))$('.jump').onclick=()=>$(target).scrollIntoView({behavior:reduced()?'instant':'smooth'})
+ if(target&&$(target)&&$('.jump'))$('.jump').onclick=()=>$(target).scrollIntoView({behavior:reduced()?'instant':'smooth'})
 }
 const labs={cards:['どこ','哪里','位置疑问词'],verbs:['書きます','書く','ます形 → 辞书形'],train:['静かです','静かでした','现在 → 过去'],kanji:['今日','きょう','汉字 → 读音'],listen:['朝ご飯','朝食','あさごはん　／　ちょうしょく']}
 if(labs[id]){

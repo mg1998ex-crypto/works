@@ -21,8 +21,8 @@ let dense=params.get('view')==='list',cat=Object.hasOwn(match,params.get('c'))?p
 let q=$('#q'),s=$('#state')
 q.value=params.get('q')||'';s.value=params.get('state')||''
 function draw(){
- let query=q.value.trim().toLowerCase().replace(/日语\s*(app|应用|软件)/g,'日语').replace('创业想法','创业构想'),active=query||cat||s.value||skill
- let items=list.filter(o=>(!key||homeOf[o.id]===key)&&(!cat||o.c===cat)&&(!s.value||[o.t,stageOf(o.id)].includes(s.value))&&[rooms[homeOf[o.id]][0],o.n,homeOf[o.id]==='novels'&&['detect','magic','fiction'].includes(o.id)?'小说构想':'',term[o.id],alias[o.id],o.c,match[o.c],o.a,o.b,o.l,o.t,stageOf(o.id)].join(' ').toLowerCase().includes(query)).map(x=>x.id)
+ let query=q.value.trim().toLowerCase().replace(/日语\s*(app|应用|软件)/g,'日语').replace('创业想法','创业构想'),active=query||cat||s.value||skill||dense
+ let items=list.filter(o=>(!key||homeOf[o.id]===key)&&(!cat||o.c===cat)&&(!s.value||[o.t,stageOf(o.id)].includes(s.value))&&[rooms[homeOf[o.id]][0],o.n,homeOf[o.id]==='novels'&&['detect','magic','fiction'].includes(o.id)?'小说构想':'',o.id==='film'?vids.map(v=>v.title).join(' '):o.id==='music'?songs.map(v=>v.title).join(' '):'',term[o.id],alias[o.id],o.c,match[o.c],o.a,o.b,o.l,o.t,stageOf(o.id)].join(' ').normalize('NFKC').toLowerCase().replace(/\s/g,'').includes(query.normalize('NFKC').replace(/\s/g,''))).map(x=>x.id)
  $('#layout').innerText=dense?'图册':'列表'
  $('#results').className=dense?'dense':''
  $('#count').innerText=active?((cat?match[cat]+' · ':'')+items.length+' 条记录'):''

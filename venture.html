@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微型大学区 · 创业构想｜大海火焰</title>
+<meta name="theme-color" content="#111e37">
+<link rel="icon" href="mark.svg">
+<link href="venture.css" rel="stylesheet">
+<script defer src="collection.js"></script><script defer src="library.js"></script><script defer src="venture.js"></script>
+</head>
+<body>
+<header><a href="index.html" class="brand"><img src="mark.svg" alt="">大海火焰</a><span>创业构想</span><nav><a href="index.html">首页</a><a href="#projects">21 项记录 ↓</a><a href="archive/index.html">项目目录 ↗</a></nav></header>
+<main>
+<section id="walk">
+<div id="camera">
+<div id="distant" aria-hidden="true"></div>
+<div id="facades" aria-hidden="true"></div>
+<div id="foreground" aria-hidden="true"></div>
+<div class="intro">
+<small>创业构想　 /　 线下空间与体验</small>
+<h1>微型大学区</h1>
+<p>把一条街上的书店，变成一所大学。</p>
+</div>
+<button class="invitation" data-open="0">一间空铺，租给谁？　入街 ↓</button>
+<div class="route" aria-label="选择店铺">
+<button data-open="0"><i>01</i> 法律书店</button>
+<button data-open="1"><i>02</i> 经济学书店</button>
+<button data-open="2"><i>03</i> 公共课堂</button>
+</div>
+</div>
+<div class="paper" id="classroom">
+<div class="date"><span>沿街讨论　/　虚构案例</span><a href="#walk">回到街口 ↑</a></div>
+<h2>街角的空铺，租给谁？</h2>
+<p class="case">旧租约刚到期。原来的小书店想续租，一家咖啡馆愿意出更高的租金。先听听街坊的想法。</p>
+<div id="stations">
+<article>
+<h3 tabindex="-1">先找一条约定</h3>
+<blockquote>“同等条件下，原租户可优先续租。”<br><em>课堂材料节选 · 假设条款</em></blockquote>
+<p>只凭这一句，哪一步更稳妥？</p>
+<div class="answer"><button class="verdict">直接续给原书店</button><button class="verdict">先核对两份报价</button></div>
+<output id="lawAnswer" aria-live="polite">选择一种处理方式，看看你还需要知道什么。</output>
+</article>
+<article hidden>
+<h3 tabindex="-1">调一调月租，算一笔账</h3>
+<p>假设小书店每卖出一本书，能留下 15 元付租金。原月租为 3,000 元。</p>
+<div class="lease"><label for="rent">新月租 <b id="value"></b></label><input id="rent" type="range" min="3000" max="9000" step="150" value="4500"></div>
+<div class="spineMeter" aria-hidden="true"><div id="cartons"></div>每格代表 10 本书</div><output id="cost"></output>
+<p class="note">只计算租金差额，未计人工、水电等。这些演示数字不代表实际经营数据。</p>
+</article>
+<article hidden>
+<h3 tabindex="-1">如果由街坊来决定</h3>
+<p id="review"></p>
+<p>你会优先考虑哪一项？</p>
+<div class="answer"><button class="vote">保留书店</button><button class="vote">提高租金</button><button class="vote">共同使用</button></div>
+<output id="decision" aria-live="polite">每个选择都会带来新的问题。选择只在当前标签页保留。</output>
+</article>
+</div>
+<div class="pagenav"><button id="prev"></button><button id="next"></button></div>
+</div>
+</section>
+<section id="receipt" aria-labelledby="decisionTitle">
+<div class="nightcopy"><small>微型大学区　/　课堂回执</small><h2 id="decisionTitle" tabindex="-1">离开书店之前</h2><p id="followup"></p><button data-open="2">返回改选 ↑</button><a href="#plan">看项目方案 ↓</a></div>
+<div class="stub">
+<div><strong>街角书店</strong>　/　租约练习 <b>模拟</b></div>
+<button data-open="0" aria-label="返回法律书店修改判断">续租约定 <span id="clause"></span></button>
+<button data-open="1" aria-label="返回经济学书店修改月租">假设月租 <span id="rentCopy"></span></button>
+<p>每月需多卖<span id="extraBooks"></span></p>
+<button data-open="2" aria-label="返回公共课堂修改提议">街坊提议 <span id="choiceCopy"></span></button>
+<small>点击带箭头的项目可改选。金额仅为假设。</small>
+</div>
+</section>
+<section class="brief" id="plan">
+<div class="wrap rationale">
+<div><small>从一堂课到一条街　/　项目方案</small><h2>能不能让读者<br>下周还想来？</h2><p>我设想，一家书店专注一门学科。读者可以来选书，也可以坐下来跟老师讨论一个身边的难题。换一家店，同一件事就换了一个看法。</p><p>把几次讨论串成连续课程，最后在长桌旁交换各自的判断。上面的租约案例，就是对这种上课方式的一次网页演示。</p><div id="mapline" aria-label="返回沿街讨论"></div></div>
+<div class="notes"><dl><dt>已整理的材料</dt><dd>《世界大学文化体验书店项目计划书 V2》</dd><dt>还想弄清的问题</dt><dd>初次参加的读者，会愿意跨到另一门学科，继续追问同一个问题吗？</dd><dt>拟做的验证</dt><dd>先在一间书店组织跨学科讨论，记录有多少人愿意参加下一次活动。</dd></dl>
+<a href="project/campus/index.html">阅读微型大学区项目介绍　↗</a></div>
+</div></section>
+<section id="projects" class="wrap">
+<small>沿街看项目　/　四个街区</small>
+<h2>创业构想与研究</h2><p class="streetHint">沿街选一家店，展开看已有的成果和下一步想做的验证。</p>
+<div class="finder"><input type="search" aria-label="搜索项目和成果" id="q" placeholder="搜索项目和成果，如「灵感」"><select id="state" aria-label="按进度筛选"><option value="">全部进度</option></select><button id="clear">重置</button><span id="total" role="status"></span></div>
+<div id="categories" aria-label="项目类别"></div>
+<div id="register"></div>
+</section>
+</main>
+<footer><a href="index.html">← 首页</a><a href="archive/index.html">项目目录 ↗</a><a href="#receipt">课堂回执 ↑</a><a href="#walk">回到街口 ↑</a></footer>
+<script defer src="return-path.js"></script></body></html>

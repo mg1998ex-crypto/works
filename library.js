@@ -23,7 +23,7 @@ const rooms = {
 }
 const roomIds=key=>rooms[key][5].flatMap(([,a])=>a.split(' '))
 const homeOf=Object.fromEntries(Object.keys(rooms).flatMap(k=>roomIds(k).map(i=>[i,k])))
-const roomUrl=k=>'archive/index.html?topic='+k
+const roomUrl=k=>Object.hasOwn(rooms,k)?k+'.html'+(homeOf[document.body.dataset.id]===k?'?resume='+document.body.dataset.id:''):'archive/index.html?topic='+k
 const progressFor={wind:'全稿待审改',alch:'细纲与首章',police:'连载稿',tarot:'章节稿',stories:'试稿可读',fiction:'孵化与停稿',detect:'早期设定',magic:'故事构想',models:'蒸馏探索',bookplans:'商业计划',h3:'本机实测',onehundred:'写作计划',yuanyuan:'已完成',daughter:'已完成'}
 const stageOf=k=>progressFor[k]||P[k].t
 const connected={linggan:'bookplans studio',bookplans:'linggan routes',ai:'brain review pm marketing sales',robot:'brain',mirror:'fashion style',fashion:'mirror',dictionary:'fashion',talent:'mentor',campus:'learning',games:'pitch',music:'weiping film',film:'music short',pitch:'film weiping',light:'games',fold:'games',town:'games',transcript:'eq',eq:'transcript',h3:'glyphfilm',glyphfilm:'h3',onehundred:'shelf',shelf:'stories',table:'eq mechanic',virtual:'life',leader:'culture',murder:'mechanic',studio:'linggan',mechanic:'table',bugs:'learning',cardsbiz:'logo',songlab:'music',weiping:'music',stories:'studio',oracle:'talent',feel:'eq'}
