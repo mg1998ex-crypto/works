@@ -26,7 +26,7 @@
         <h1 id="cover-title">个人 <span>AI</span> 系统</h1>
         <p class="cover-lead">把一次交代，变成长期协作。</p>
         <p class="cover-body">让 AI 读懂你的背景、接住正在做的事，按你的标准把工作交到手上。</p>
-        <a class="primary" href="#movie">播放实录 · 51 秒 <span aria-hidden="true">↓</span></a>
+        <a class="primary" href="#movie" onclick="if(!document.querySelector('.filmmarkers')) document.querySelector('#movie video')?.play().catch(()=>{})">播放实录 · 51 秒 <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <section class="shell movie" id="movie"><div><small>01　/　系统实录</small><h2>一条宣传片的制作过程</h2><p>设定制作条件、回看任务结果、检查每一镜的提示词，再看本地生成的镜头。由实际操作录屏与 MiniMax H3 片段剪辑，使用 AI 旁白。</p></div><video preload="none" playsinline controls poster="../media/system.webp" src="../media/system.mp4" aria-label="系统制作实录"></video></section>
