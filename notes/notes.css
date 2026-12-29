@@ -1,0 +1,22 @@
+#drawer .paper-note{--ink:#143653;--seal:#a34d28;--wash:#f8edda;--pale:#e6d5b2;position:relative;isolation:isolate;margin:18px 0 20px;border-radius:5px;overflow:hidden;background:radial-gradient(ellipse at 30% 26%,#ffffff38,transparent 75%),var(--wash);color:var(--ink);box-shadow:0 12px 26px #0002}
+#drawer .paper-note:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(90deg,transparent 98%,var(--ink) 98%),linear-gradient(0deg,transparent 98%,var(--ink) 98%);background-size:22px 22px;opacity:.045}
+#drawer .paper-note[data-field="1"]{--ink:#ffebc9;--seal:#ffb451;--wash:#12364c;--pale:#235573;box-shadow:inset 0 0 0 1px #54829f}
+#drawer .paper-note[data-field="2"]{--ink:#193e3f;--seal:#974028;--wash:#e1ebdc;--pale:#b5d1bd}
+#drawer .paper-note[data-field="3"]{--ink:#fff0ce;--seal:#ffc88d;--wash:#551f2b;--pale:#803948}
+#drawer .paper-note[data-field="4"]{--ink:#2e3655;--seal:#803e51;--wash:#eaedf7;--pale:#c4cde8}
+#drawer .paper-note[data-field="5"]{--ink:#f1fcf6;--seal:#b7efcc;--wash:#12433f;--pale:#28685d}
+#drawer .paper-note .pn-line{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0;line-height:1.5;font-size:13px;gap:6px;color:var(--seal);letter-spacing:.1em}
+#drawer .paper-note .pn-line b{font-family:var(--s);font-size:17px;font-weight:bold;color:var(--ink)}
+#drawer .paper-note .pn-line span{font-size:12px;letter-spacing:.04em;white-space:nowrap}
+#drawer .paper-note svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto;overflow:visible;pointer-events:none}
+#drawer .paper-note svg text{font:600 14px var(--s);letter-spacing:.04em;stroke:none;fill:var(--ink);text-anchor:middle}
+#drawer .paper-note .pn-focus{stroke:var(--seal);animation:pn-open .35s ease-out both;transform-box:fill-box;transform-origin:center}
+#drawer .paper-note .pn-focus text{fill:var(--seal)}
+#drawer .paper-note .pn-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:0 10px 9px}
+#drawer .paper-note .pn-actions button{color:var(--ink);background:transparent;padding:6px 14px;font-size:14px;font-weight:500;min-height:40px;line-height:1.5;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:24px;transition:background .18s,color .18s;letter-spacing:.01em}
+#drawer .paper-note .pn-actions button[aria-pressed=true]{color:var(--wash);background:var(--ink);border-color:var(--ink)}
+#drawer .paper-note .pn-actions button:hover,#drawer .paper-note .pn-actions button:focus-visible{box-shadow:inset 0 0 0 1px var(--ink);outline:2px solid var(--seal);outline-offset:1px}
+#drawer .paper-note .pn-caption{margin:4px 10px 0;min-height:3.2em;padding:0 8px 16px;line-height:1.72;font-size:15px;text-align:center;text-wrap:pretty}
+@keyframes pn-open{from{opacity:.35;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media(max-width:500px){#drawer .paper-note .pn-actions button{padding:6px 10px;font-size:13px}#drawer .paper-note .pn-line{padding:13px 12px 2px}#drawer .paper-note .pn-caption{font-size:14px}#drawer .paper-note .pn-line b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#drawer .paper-note .pn-focus{animation:none}#drawer .paper-note .pn-actions button{transition:none}}

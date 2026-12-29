@@ -1,33 +1,71 @@
-<!doctype html><html lang="zh-CN">
-<meta charset="utf-8"><title>大海火焰 · 个人项目档案馆</title>
-<meta name="description" content="我是大海火焰。我把学习中遇到的问题做成应用，搭建个人 AI 系统，也写长篇、做音乐和拍短片。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="tide.css"><link rel="stylesheet" href="port.css"><script defer src="port.js" fetchpriority="high"></script><script defer src="catalog9.js" fetchpriority="low"></script>
-<body>
-<header class="mast"><a class="brand" href="about/index.html"><img src="mark.svg" alt="" width="36">大海火焰</a><nav><a href="#chosen">代表作</a><a href="archive/index.html">全部项目</a><a href="archive/index.html?view=ideas">灵感与探索</a><a href="archive/index.html?view=years">时间轴</a></nav><button id="menu" aria-haspopup="dialog">主题目录　☰</button></header>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081f36"><meta name="referrer" content="no-referrer">
+<title>大海火焰 · 作品与探索</title>
+<meta name="description" content="从一艘书船出发，循着群岛与星图走进大海火焰的创作和学习。读小说、听歌、看实机录像，体验日语工具与文化书店。">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="sea/water.css">
+<script defer src="catalog9.js"></script><script defer src="sea/branches.js"></script><link rel="stylesheet" href="notes/notes.css"><script defer src="notes/notes.js"></script><script defer src="sea/wake.js"></script>
+</head>
+<body class="day">
+<script>
+function safeHarbour(){
+ if(document.getElementById('safeHarbour'))return;
+ const box=document.createElement('aside');box.id='safeHarbour';box.setAttribute('role','alert');
+ box.innerHTML='海图暂未加载　<a href="index.html">重试</a>　<a href="#chosen">看代表作</a>　<a href="archive/index.html">原档案</a>';
+ document.body.append(box)
+}
+document.addEventListener('error',function(e){const a=e.target;if(a.tagName==='IMG'){a.classList.add('lost');a.closest('.frame')?.classList.add('noArt')}if(a.tagName==='SCRIPT'&&/(catalog9|branches|wake)\.js/.test(a.src))safeHarbour()},true);
+addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#islands a'))safeHarbour()});
+</script>
+<header id="mast"><a class="logo" href="#sail"><img width="38" height="38" src="mark.svg" alt=""><span>大海火焰</span></a>
+<nav aria-label="主导航"><a href="#map">世界海图</a><a href="#constellation">能力星图</a><a href="#chosen">代表作</a><a href="#works">成果库</a><a href="#ideas">灵感库</a><a href="#timeline">时间轴</a></nav>
+<div class="tools"><a class="look" href="#find" aria-label="搜索项目"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.3"/><path d="M15.5 15.5L22 22"/></svg><span>搜索</span></a><a href="#menu" class="menub" aria-label="全站目录"><i></i></a></div></header>
 <main>
-<section id="harbour">
-<picture><source media="(max-width:900px), (max-height:550px)" srcset="media/sea-s.webp"><img class="sea" alt="" src="media/sea.webp" fetchpriority="high"></picture>
-<h1>大海火焰</h1>
-<svg class="gulls" viewBox="0 0 260 90" aria-hidden="true"><defs><path id="wing" fill="#fff" d="M0 6Q17 -1 31 10Q44 0 67 5Q45 6 31 15Q23 6 0 6"/></defs><use href="#wing" x="9" y="35"/><use href="#wing" transform="translate(85 2) scale(.5)"/><use href="#wing" transform="translate(155 57) scale(.7)"/></svg>
-<div class="vessel"><picture><source media="(max-width:900px), (max-height:550px)" srcset="media/sail-s.webp"><img alt="一本打开的书，撑起一面红帆" src="media/sail.webp" fetchpriority="high"></picture></div><div class="glint"></div>
-<div class="landing"><p>返乡学日语后，我把每天的听写练习做成了一款应用。</p>
-<div><a href="#chosen">看代表作　↓</a><a href="archive/index.html">查全部项目　↗</a></div></div>
-</section>
-<section id="chosen" class="inner"><div class="folio-title"><div><small>亲手试一试　 /　 代表作</small><h2>从我遇到的问题开始。</h2></div><a href="voyage.html">沉浸式导览　↗</a></div>
-<p class="voice9">返乡学日语后，我把每天用得着的练习写成软件。题怎么出、哪句要重听、镜头在哪儿切，由我来定。AI 帮我写程序、整理材料，也把歌词和画面做成可以反复比较的版本。</p><div class="spread">
-<a class="focus9 lesson" href="project/listen/index.html"><div class="frame"><div class="sheetlines">きょう<span>今日</span><b>聞く。</b></div><img src="media/listen-1.webp" alt="日语随身听应用界面"></div><small>01　/　日语随身听</small><h3>听写时，把手留给笔。</h3><p>我不想每听一句就拿起手机，于是把复听、间隔和揭晓答案放进同一次练习。</p><b>练一句日语 ↗</b></a>
-<a class="focus9 desk" href="personal-ai/index.html"><div class="frame"><img src="media/workspace.webp" alt="个人 AI 工作台的界面"></div><small>02　/　个人 AI 系统</small><h3>隔几天，接着做。</h3><p>我把上次改稿的决定留给下一次协作。跟着一次任务，看七个岗位怎样接手。</p><b>看工作台演示 ↗</b></a>
-<a class="focus9 edit" href="cinema/index.html"><div class="frame"><img src="media/film.jpg" alt="个人影像作品画面"><i></i></div><small>03　/　音乐与影像</small><h3>同一首歌，两次出发。</h3><p>《布衣浩荡》剪出了两条路。一条从早班列车回望古今，另一条走进拉萨。</p><b>进入影像片库 ↗</b></a>
+<div id="ocean"><div id="theatre">
+<section class="frame start" id="sail" aria-label="启航">
+<picture><source media="(max-width:760px)" srcset="sea/bow-s.webp"><img class="photo" src="sea/bow.webp" fetchpriority="high" alt="碧海蓝天下，一艘书页作船身、红帆高扬的书船迎浪驶来"></picture>
+<div class="sky"></div><svg class="birds" width="240" height="64" viewBox="0 0 240 64" aria-hidden="true"><defs><path id="aWing" d="M0 0 Q12 0 21 8 Q30 0 43 3 Q30 3 21 13 Q13 4 0 0" fill="#174464"/></defs><use href="#aWing" x="45" y="22"/><use href="#aWing" transform="translate(98 8) scale(.6)"/><use href="#aWing" transform="translate(126 35) scale(.7)"/></svg>
+<div class="title">
+<div class="rubric"><span></span>个 人 作 品 集<span></span></div>
+<h1>大海<span>火焰</span></h1><p>碧海蓝天心随往，<br class="poem">星火不息定燎原。</p>
+<div class="buttons"><a class="prime" href="#deck">登上书船 <b>→</b></a><a class="ink" href="#chosen">直接看作品 ↗</a></div>
 </div></section>
-<section class="shelves"><div class="inner"><small>沿着一件作品继续</small><h2>书里，书外。</h2><div class="books9">
-<a href="work/robin/index.html"><span>一部小说的两种试拍</span><strong>AI 时代的<br>鲁滨逊漂流记</strong><div class="moons"></div><small>20 章全本　/　查看影像实验记录 ↗</small></a>
-<a href="linggan/index.html"><span>写作工具</span><strong>灵感</strong><small>抽三个词，写下第一句 ↗</small></a>
-<a href="games/index.html"><span>三款游戏</span><strong>穿过一座小镇</strong><small>选择一段试玩实录 ↗</small></a>
-</div></div></section>
-<section class="inner atlas9" id="map"><small>创作与研究　 /　 全部领域</small><h2>从你感兴趣的地方看起。</h2>
-<form action="archive/index.html"><input type="search" name="q" placeholder="查项目、歌曲、试读或一个想法…" aria-label="搜索作品"><button>搜索　↗</button></form>
-<div class="subjects"><a href="jp.html"><b>日语学习</b><span>↗</span></a><a href="tech.html"><b>个人 AI 与模型</b><span>↗</span></a><a href="film.html"><b>音乐与影像</b><span>↗</span></a><a href="games.html"><b>游戏</b><span>↗</span></a><a href="novels.html"><b>小说</b><span>↗</span></a><a href="writing.html"><b>书稿与文字研究</b><span>↗</span></a><a href="design.html"><b>服装与视觉设计</b><span>↗</span></a><a href="tools.html"><b>创意与生活应用</b><span>↗</span></a><a href="mind.html"><b>心理与学习研究</b><span>↗</span></a><a href="venture.html"><b>创业构想</b><span>↗</span></a></div><div class="axes"><a href="archive/index.html?view=works">查具体成果　↗</a><a href="archive/index.html?view=ideas">灵感与探索　↗</a><a href="archive/index.html?view=years">成长时间轴　↗</a></div>
-<footer><a href="about/index.html">关于大海火焰</a><a href="https://space.bilibili.com/44464210" target="_blank" rel="noopener">B 站主页 ↗</a><a href="#harbour">回到海上 ↑</a></footer></section></main>
-<dialog id="library9"><div><h2>从主题进入</h2><button>关闭　×</button></div><div class="subjects"><a href="jp.html"><b>日语学习</b><span>↗</span></a><a href="tech.html"><b>个人 AI 与模型</b><span>↗</span></a><a href="film.html"><b>音乐与影像</b><span>↗</span></a><a href="games.html"><b>游戏</b><span>↗</span></a><a href="novels.html"><b>小说</b><span>↗</span></a><a href="writing.html"><b>书稿与文字研究</b><span>↗</span></a><a href="design.html"><b>服装与视觉设计</b><span>↗</span></a><a href="tools.html"><b>创意与生活应用</b><span>↗</span></a><a href="mind.html"><b>心理与学习研究</b><span>↗</span></a><a href="venture.html"><b>创业构想</b><span>↗</span></a></div><a href="archive/index.html">全部项目与检索　↗</a></dialog>
+<section class="frame sun" id="deck" aria-label="甲板" inert>
+<picture><source media="(max-width:760px)" srcset="sea/deck-s.webp"><img class="photo" src="sea/deck.webp" alt="书船甲板上，黄昏映在水面，船头灯映照着右侧的书页"></picture>
+<div class="inscription"><small>日 落 时 分</small><h2>星火不息定燎原。</h2></div>
+<a class="signal lamp" href="#constellation"><i></i><span>点亮能力星图</span></a>
+<a class="signal shelf" href="#cabin"><i></i><span>进入应用舱</span></a>
+<a class="signal far" href="#map"><i></i><span>俯瞰群岛</span></a></section>
+<section class="frame night" id="constellation" aria-label="能力星图" inert>
+<picture><source media="(max-width:760px)" srcset="sea/stars-s.webp"><img class="photo" src="sea/stars.webp" alt=""></picture>
+<div class="chart"><div class="intro"><small>星 辰 大 海</small><h2>能力星图</h2><p>点一颗星，看同一种能力<br>怎样在不同作品里出现。</p><a class="pill" href="#map">展开海图　↓</a></div><div id="stars"></div></div>
+</section>
+<section class="frame world" id="map" aria-label="世界海图" inert>
+<picture><source media="(max-width:760px)" srcset="sea/map-s.webp"><img class="photo" src="sea/map.webp" loading="lazy" alt=""></picture>
+<div id="islands"></div><div class="map-label"><small>世界海图</small><span>选择一座岛屿</span></div>
+</section>
+<canvas id="air" aria-hidden="true"></canvas>
+<div class="cross"><div id="steps"></div><button id="autoRide">▷ 自动航行</button></div>
+<footer id="waterline"><a href="#sail" id="prev">↑ 返回</a><a class="moving" href="#deck" id="next">下滑启航　↓</a><a class="fast" href="#all">全部项目　↗</a></footer>
+</div></div>
+<section id="chosen">
+<div class="chosen-heading"><div><small>大海火焰　 /　 作品选集</small><h2>走进作品</h2></div><a class="pill" href="#all">查全部项目　↗</a></div>
+<div class="display-grid">
+<a href="book/index.html" class="spot books"><img loading="lazy" src="sea/library.webp" alt=""><span>翻阅作品集</span><strong>小说与书稿</strong></a>
+<a href="#cabin" class="spot"><img loading="lazy" src="sea/shelf.webp" alt=""><span>打开一款工具</span><strong>应用书架</strong></a>
+<a href="shop/index.html" class="spot"><img loading="lazy" src="sea/shop.webp" alt=""><span>三维空间构想</span><strong>文化体验书店</strong></a>
+<a href="listen/index.html" class="spot"><img loading="lazy" src="covers/music.jpg" alt=""><span>选择曲目</span><strong>音乐</strong></a>
+<a href="cinema/index.html" class="spot"><img loading="lazy" src="media/film.jpg" alt=""><span>看片单</span><strong>影像与 MV</strong></a>
+<a href="personal-ai/index.html" class="spot"><img loading="lazy" src="media/system.webp" alt=""><span>操作演示</span><strong>个人 AI 系统</strong></a>
+<a href="project/fold/index.html" class="spot"><img loading="lazy" src="media/fold.webp" alt=""><span>看实机录像</span><strong>折境</strong></a>
+<a href="project/oracle/index.html" class="spot"><img loading="lazy" src="covers/oracle.jpg" alt=""><span>看词条</span><strong>甲骨文词典</strong></a>
+<a href="fashion/index.html" class="spot"><img loading="lazy" src="covers/fashion.jpg" alt=""><span>看搭配细节</span><strong>穿搭图鉴</strong></a>
+<a href="eq/index.html" class="spot"><img loading="lazy" src="covers/eq.jpg" alt=""><span>试一道题</span><strong>情商练习</strong></a>
+</div>
+<div class="harbour"><a href="about/index.html">关于大海火焰　↗</a><a href="archive/index.html">原作品档案　↗</a><a href="#sail">回到海面　↑</a></div>
+</section>
+</main>
+<dialog id="drawer" aria-label="作品导航"><div id="hold"></div></dialog>
+<noscript><p id="safeHarbour">请在浏览器启用脚本探索群岛。也可<a href="#chosen">直接阅读作品集</a>。</p></noscript>
 </body></html>

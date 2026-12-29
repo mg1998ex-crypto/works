@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星海唱片室 · 大海火焰</title><link rel="icon" href="../mark.svg"><meta name="theme-color" content="#07172d">
+<link rel="preload" href="night.webp" as="image"><link rel="stylesheet" href="sound.css">
+<script src="tracks.js" defer></script><script src="sound.js" defer></script>
+</head>
+<body data-project="music">
+<header><a href="../#map"><span aria-hidden="true">←</span> 返回海图</a><a class="brand" href="../"><img src="../mark.svg" alt="">大海火焰</a><a href="../music/index.html">音乐档案 ↗</a></header>
+<main>
+<section class="deck" aria-label="黑胶与音量波纹"><div class="disc">
+<canvas id="dial" aria-hidden="true"></canvas>
+<div class="vinyl" aria-hidden="true"><div class="runout"><div class="label"><div class="ink"></div><span></span></div></div></div>
+<div class="stylus" aria-hidden="true"><svg viewBox="0 0 170 320" fill="none" width="100%" height="100%"><defs>
+<linearGradient id="metal"><stop stop-color="#5b3519"/><stop offset=".3" stop-color="#f7dc9d"/><stop offset=".62" stop-color="#fbf4c6"/><stop offset=".86" stop-color="#916233"/><stop offset="1" stop-color="#d9a765"/></linearGradient>
+<radialGradient id="dome" cx="35%" cy="25%" r="77%"><stop stop-color="#fcf2bd"/><stop offset=".65" stop-color="#bf8f52"/><stop offset="1" stop-color="#442910"/></radialGradient></defs>
+<circle cx="118" cy="56" r="38" fill="#1b1d2b" stroke="#cc9758" stroke-width="3"/>
+<circle cx="118" cy="56" r="31" fill="url(#dome)" stroke="#5b381c"/>
+<g id="arm"><path d="M118 35V198Q117 211 110 218L50 277" stroke="#3d2919" stroke-width="12"/><path d="M118 35V198Q117 211 110 218L50 277" stroke="url(#metal)" stroke-width="9"/>
+<path d="M116 43V198Q115 210 108 216L48 275" stroke="#ffebbe" stroke-width="2"/>
+<rect x="105" y="7" width="26" height="35" rx="4" fill="url(#metal)" stroke="#543823"/>
+<circle cx="118" cy="56" r="16" fill="#193147" stroke="#85603b" stroke-width="2"/>
+<circle cx="118" cy="56" r="9" fill="url(#dome)" stroke="#411e0a"/>
+<g transform="translate(59 266) rotate(45)"><rect x="-11" width="22" height="38" rx="3" fill="#172635" stroke="#c1945d" stroke-width="2"/><rect x="-8" y="3" width="16" height="18" fill="url(#metal)"/><circle cy="28" r="3" fill="#efc483"/></g></g>
+</svg></div>
+</div></section>
+<section class="player" aria-label="音乐播放区">
+<div class="kicker"><i>✦</i> 星海唱片室 <b></b> <span id="number">01 / 03</span></div>
+<h1 id="trackTitle">布衣浩荡</h1>
+<p id="intro"></p>
+<div class="playerbar"><button id="play" aria-label="播放" title="播放"><svg viewBox="0 0 30 30" width="30" height="30" fill="currentColor" aria-hidden="true"><path class="start" d="M7 3L27 15 7 27Z"/><path class="pause" d="M6 4H12V26H6ZM18 4H24V26H18Z"/></svg></button>
+<div class="slider"><div class="seekbox"><canvas id="wave"></canvas><input type="range" min="0" max="20" value="0" step=".1" aria-label="播放位置" id="scrub"></div><div class="ts"><time id="now">00:00</time><span>片段试听</span><time id="duration">00:20</time></div></div>
+<button id="again" title="单曲循环" aria-label="单曲循环" aria-pressed="false"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8l-4-4m4 4l-4 4m4-4H8a5 5 0 0 0-5 5m2 3 4 4m-4-4 4-4m-4 4h11a5 5 0 0 0 5-5"/></svg></button></div>
+<div role="status" id="notice"></div>
+<nav id="videos" aria-label="相关影像"></nav>
+<div class="listhead"><h2>试听曲目</h2><button id="motion" aria-pressed="false">关闭动效</button></div>
+<div id="queue"></div>
+</section>
+</main>
+<footer><span>Suno　/　未音　·　音乐创作选段</span><a href="https://space.bilibili.com/44464210" rel="noopener noreferrer" target="_blank">大海火焰 · B 站主页 ↗</a></footer>
+<audio preload="metadata"></audio>
+<noscript><a href="../music/index.html">查阅原音乐档案</a></noscript>
+<script src="../sea/buoy.js" data-key="music"></script></body></html>

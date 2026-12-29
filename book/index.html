@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>书船藏书室 · 大海火焰</title><meta name="theme-color" content="#20150f">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="folio.css">
+<link rel="preload" href="shelf.webp" as="image">
+<script src="books.js" defer></script><script src="folio.js" defer></script></head>
+<body data-project="shelf">
+<header><a class="back" href="../#map"><span aria-hidden="true">←</span> 返回海图</a><a class="brand" href="../"><img src="../mark.svg" alt="">大海火焰</a><a href="../books/index.html">书稿档案 ↗</a></header>
+<main>
+<div class="mast"><div class="orn">✦</div><h1>书船藏书室</h1><p>从书架取下一册，翻开选页。</p></div>
+<section aria-label="公开选读书架" class="shelf">
+<button class="arr" id="left" aria-label="书架向前">‹</button>
+<div class="rack" tabindex="0" aria-label="选择读物，可横向滑动"></div>
+<button class="arr" id="right" aria-label="书架向后">›</button>
+</section>
+<footer><div class="slots" aria-label="定位书籍"></div><div class="choices"><button id="resume" hidden></button><a href="../novels.html">小说与构想 ↗</a><a href="../project/police/index.html">日本警视厅 · 连载档案 ↗</a></div></footer>
+</main>
+<dialog id="folio" aria-labelledby="title">
+ <div class="rhead"><button id="close">← 放回书架</button><h2 id="title"></h2><a id="source">作品档案 ↗</a></div>
+ <div class="desk"><div class="spread"><aside id="contents"></aside><article id="leaf" aria-label="正文" aria-live="polite"></article></div></div>
+ <nav class="rfoot" aria-label="翻页与书签"><button id="previous">← 上一页</button><span id="where"></span><button id="next">下一页 →</button><i></i><button id="bookmark">加入书签</button><button id="motion" aria-pressed="false">关闭动效</button></nav>
+ <output class="notice" role="status"></output>
+</dialog>
+<dialog id="zoom" aria-label="原页放大阅读"><button id="shrink">收起原页 ×</button><img alt=""></dialog>
+<noscript><a href="../books/index.html">查阅原书稿档案</a></noscript>
+<script src="../sea/buoy.js" data-key="shelf"></script></body></html>

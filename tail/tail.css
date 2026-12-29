@@ -1,0 +1,131 @@
+
+.film9tail .reel9.vTail{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0;padding:clamp(34px,6vw,78px) 0 38px;--accent:#a34f27;isolation:isolate}
+.vTail .take9{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,.83fr);gap:0 7%;align-items:center;margin-bottom:26px}
+.vTail .take9 small{grid-column:1/-1;letter-spacing:.14em;color:#7c442c}
+.vTail .take9 p{margin:0;line-height:1.75}
+.vTail .take9 h3{line-height:1.25;font-size:clamp(24px,2.8vw,42px);margin:.22em 0}
+.vTail .vBoard{font-size:clamp(15px,1.25vw,18px);line-height:1.65;min-width:0;isolation:isolate}
+.vTail .vBoard svg{display:block;width:100%;height:auto}
+.vTail .vBoard .vTag{letter-spacing:.09em;font-size:14px;font-weight:600;line-height:1.6}
+.vTail .vBoard button{color:inherit;border:0;font:inherit;background:none;padding:0;cursor:pointer;letter-spacing:0}
+.vTail .vBoard button:focus-visible{outline:3px solid #e57b29;outline-offset:4px}
+.vTail .vBoard button:hover{filter:brightness(1.08)}
+.vBoard input[type=range]{accent-color:var(--accent);cursor:pointer;min-width:0}
+.film9tail .reel9.vTail .result9{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 22px;width:100%;margin:0;padding:16px 0;background:transparent;border:0;border-radius:0;color:#38434c;line-height:1.6;font-size:15px;transform:none}
+.film9tail .reel9.vTail .result9 em{color:#864429}
+.film9tail .reel9.vTail .result9 output{margin:0;flex:1 1 280px}
+.film9tail .reel9.vTail .result9 button{margin-left:auto;white-space:nowrap}
+.film9tail .reel9.vTail .cue9{display:none}
+.film9tail .reel9.vTail[data-enhanced=short] .cue9{display:block;margin:0;font-size:14px}
+.film9tail .reel9.vTail[data-enhanced=short] .cue9 a{margin:0;padding:3px 0;color:#72401e}
+.vTail[data-enhanced=short] .vBoard{background:#102235;color:#f6dbab;padding:clamp(18px,3vw,40px);--accent:#efbf74}
+.vFilm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;padding:22px 0;margin:20px 0;background:repeating-linear-gradient(to right,#e2c88c 0 10px,transparent 10px 24px) 0 0/100% 6px repeat-x,repeating-linear-gradient(to right,#e2c88c 0 10px,transparent 10px 24px) 0 100%/100% 6px repeat-x}
+.vTail .vFilm button{border:1px solid #637485;overflow:hidden;transition:transform .26s}
+.vFilm span{display:block;padding:9px 2px;font-size:14px}
+.vTail .vFilm button[aria-pressed=true]{border-color:#e5b56b;background:#344454;transform:translateY(-4px);box-shadow:0 4px 18px #0004}
+.vCut{display:flex;align-items:center;gap:16px;font-size:14px}
+.vCut input{flex:1}
+.vCut b{width:3.5em;text-align:right}
+.vTail[data-enhanced=sword] .vBoard{display:grid;grid-template-columns:55% 1fr;position:relative;background:radial-gradient(ellipse at 32% 38%,#793940,#1d162b 60%);color:#ffdfaf}
+.vPose{position:relative;padding:4% 8%;max-width:550px}
+.vTail .vPoses{align-self:center;padding:28px 9%}
+.vPoses .vTag{margin:0 0 1.4em}
+.vTail .vPoses button{display:block;text-align:left;width:100%;border-top:1px solid #bba3a157;padding:.48em .15em;font:600 clamp(20px,2vw,30px)/1.4 var(--serif)}
+.vPoses button[aria-pressed=true]{background:linear-gradient(90deg,#ffffff28,transparent);text-indent:10px;color:white}
+.vPoses label{display:block;margin-top:18px;cursor:pointer;font-size:14px}
+.vPoses input{accent-color:#dc8c66}
+.vNoG .vGravity{display:none}
+.vTail[data-enhanced=songlab] .vBoard{display:grid;grid-template-columns:52% 1fr;align-items:center;background:linear-gradient(128deg,#263550,#512d45 75%,#301c36);color:#f8e8ce;overflow:hidden}
+.vRain{padding-left:5%;transform:rotate(-3deg)}
+.vSong{padding:10% 8%}
+.vSong p{font:600 clamp(20px,2.1vw,31px)/1.6 var(--serif);margin:.6em 0}
+.vTalk{display:flex;gap:16px;margin-top:22px}
+.vTail .vTalk button{width:2.8em;height:2.8em;border:1px solid #ffdf9b7a;border-radius:50%}
+.vTail .vTalk button[aria-pressed=true]{background:#f3d099;color:#1d1b32}
+.vTail .vSong .vKeep{color:#ffda98;border-bottom:1px solid #f4cd8559;padding-bottom:3px;font-size:15px}
+.vNotes{padding-left:1.3em;font-size:15px;margin-bottom:0}.vNotes:empty{display:none}
+.vTail[data-enhanced=essay] .vBoard{display:grid;grid-template-columns:63% 1fr;background:repeating-linear-gradient(0deg,#dfc09450 0 1px,transparent 1px 34px),#fffaea;border-block:1px solid #ba9a76;color:#472d22}
+.vManuscript{padding:9% 7%;align-self:center}
+.vLine{font:600 clamp(19px,2.05vw,30px)/1.6 var(--serif);margin:1em 0}
+.vLine span{font:15px Georgia;color:#8e4836;margin-right:.6em}
+.vLine.vOn{text-decoration:underline;text-decoration-color:#c27659;text-underline-offset:7px}
+.vSilence{display:flex;align-items:center;gap:10px;font-size:15px;color:#894a3c}
+.vSilence i{border-bottom:3px dotted #b16d49;transition:width .25s}
+.vMargin{border-left:1px solid #bc806d70;padding:12% 10%;align-self:stretch;background:#eedbb983}
+.vTail .vMargin button{margin:14px 9px 0 0;border:1px solid #a8795e;padding:5px 12px;font-size:15px}
+.vTail .vMargin button[aria-pressed=true]{background:#82352b;color:#fff7dc}
+.vMargin label,.vMargin p{font-size:15px}
+.vMargin input{display:block;width:100%;margin:14px 0}
+.vTail[data-enhanced=life] .vBoard{display:grid;grid-template-columns:42% 1fr;align-items:center;padding:4%;background:#dbe6dd;color:#183e3e}
+.vClock{text-align:center;display:grid;justify-items:center}
+.vTail .vClock svg{max-width:260px;width:84%}
+.vClock b{font:600 clamp(20px,2vw,28px) var(--serif);margin-top:12px}
+.vChat{display:flex;flex-direction:column;align-items:flex-start;padding:4%;gap:11px}
+.vChat p{padding:12px 20px;background:#fffff4;border-radius:3px 24px 24px 24px;margin:8px 0 0}
+.vTail .vChat button[data-v]{align-self:flex-end;border:1px solid #3f6a60;padding:10px 18px;border-radius:18px 18px 3px 18px}
+.vTail .vChat button[aria-pressed=true]{background:#1e4947;color:#fff9de}
+.vTail .vChat button.vUndo{font-size:14px;border-bottom:1px solid}
+.vReply{font-weight:600;min-height:1.8em}
+.vTail[data-enhanced=culturelab] .vBoard{background:repeating-linear-gradient(86deg,#632d0e12 0 3px,transparent 3px 8px),#593b2a;padding:4% 5% 6%;color:#ffe9ca}
+.vFolios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+.vTail .vFolios button{color:#40311e;background:#f7edcf;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:clamp(185px,20vw,256px);padding:12% 9%;text-align:left;box-shadow:0 8px 20px #1b0c0657;transform:rotate(-3deg);transition:transform .26s ease;position:relative}
+.vTail .vFolios button:nth-child(2){background:#f3dbaa;transform:rotate(4deg)}
+.vTail .vFolios button:nth-child(3){background:#f9efdc;transform:rotate(-1deg)}
+.vTail .vFolios button:before{content:"";position:absolute;top:-9px;left:39%;width:26%;height:23px;background:#ceb791ad;transform:rotate(-7deg)}
+.vTail .vFolios button[aria-pressed=true]{transform:translateY(-9px);z-index:1}
+.vFolios span{font-size:15px;color:#8c442f}
+.vFolios b{font:600 clamp(19px,2vw,29px)/1.5 var(--serif)}
+.vFolios .vSealed b{font:500 16px/1.5 sans-serif}
+.vTail[data-enhanced=animate] .vBoard{display:grid;grid-template-columns:43% 1fr;background:#153839;color:#ffefd7;align-items:stretch}
+.vInspect{display:grid;align-content:center;justify-items:center;padding:7% 0 8% 6%;background:radial-gradient(#ffffff1c 1px,transparent 1.5px) 0 0/13px 13px}
+.vInspect strong{font:600 clamp(18px,1.8vw,25px) var(--serif)}
+.vFolder{background:#f5eacf;border-top:8px solid #b7904d;color:#173e40;margin:6% 7% 6% 0;padding:6%;align-self:center}
+.vTail .vFolder button{width:100%;display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #ad9c7e75;text-align:left}
+.vTail .vFolder button[aria-pressed=true]{font-weight:bold}
+.vTail .vFolder button b{margin-left:auto;border:1px solid #8c402c;color:#8c402c;padding:1px 7px;font-size:14px;transform:rotate(-8deg)}
+.vFolder button b:empty,.vFolder p:empty{display:none}
+.vFolder p{font-size:15px;margin-bottom:0}
+@media(max-width:740px){
+ .vTail .take9{display:block;margin-bottom:17px}
+ .vTail .take9 h3{margin:8px 0 10px}
+ .vTail[data-enhanced] .vBoard{display:block}
+ .vTail .vFilm{grid-template-columns:1fr;gap:12px}
+ .vTail .vFilm button{display:grid;grid-template-columns:45% 1fr;align-items:center}
+ .vPoses{padding:16px 6%!important}
+ .vPose{max-width:340px;margin:auto}
+ .vTail .vPoses button{font-size:18px}
+ .vTail .vRain{padding:7% 4% 0}
+ .vSong{padding:7%}
+ .vManuscript,.vMargin{padding:20px}
+ .vLine{font-size:18px}
+ .vClock{display:flex;gap:14px;align-items:center;padding:5%}
+ .vTail .vClock svg{max-width:93px}
+ .vClock b{margin:0}
+ .vChat p,.vTail .vChat button[data-v]{padding:8px 11px}
+ .vFolios{display:flex;flex-direction:column;gap:15px;margin:20px 0 8px}
+ .vTail .vFolios button{min-height:0;gap:11px;padding:16px 20px}
+ .vFolios b{font-size:19px}
+ .vTail .vFolios button[aria-pressed=true]{transform:none}
+ .vTail[data-enhanced=culturelab] .vBoard{padding:19px 8% 24px}
+ .vInspect{padding:14px 12px 19px}
+ .vTail .vInspect svg{max-width:250px}
+ .vTail[data-enhanced=animate] .vBoard{padding:10px 12px 16px}
+ .vFolder{margin:0;padding:14px}
+ .vTail .vFolder button{gap:8px;font-size:14px}
+ .vTail .vFolder button b{padding:1px 3px}
+}
+@media(prefers-reduced-motion:reduce){.vTail *{transition:none!important}}
+
+
+/* The older room stylesheet paints all selected buttons navy. Each scene needs its own foreground. */
+body.film9tail .vTail .vBoard .vSong p{color:#fff3d9!important}
+body.film9tail .vTail .vBoard .vTalk button[aria-pressed=true]{background:#f3d099!important;color:#1d1b32!important}
+body.film9tail .vTail .vBoard .vFolios button[aria-pressed=true]{background:#fff2ce!important;color:#3d2412!important}
+body.film9tail .vTail .vBoard .vFolder button[aria-pressed=true]{background:#e0cfaa!important;color:#132e35!important}
+body.film9tail .vTail .vBoard .vMargin button[aria-pressed=true]{background:#783623!important;color:#fff6df!important}
+body.film9tail .vTail .vBoard .vPoses button[aria-pressed=true]{background:#753948!important;color:#fff6e1!important}
+body.film9tail .vTail .vBoard .vPoses small{color:#ffdbb3!important}
+body.film9tail .vTail .vBoard .vFilm button[aria-pressed=true]{background:#344454!important;color:#fff3cc!important}
+body.film9tail .vTail .vBoard .vChat button[aria-pressed=true]{background:#1e4947!important;color:#fff9de!important}
+@media(max-width:740px){.vTail .vRain{transform:none;padding-right:5%}}
+

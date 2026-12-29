@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091c2b">
+<meta name="referrer" content="no-referrer">
+<title>文化体验书店 · 大海火焰</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<main id="world" class="map">
+  <canvas id="walk" aria-label="三维书店。拖动查看方向，方向键或 W A S D 移动，点击书架选书。" tabindex="0"></canvas>
+  <div id="shade"></div>
+  <header><a class="back" href="../#map">←　返回海图</a>
+    <strong>大海火焰 <span>／　微型大学区</span></strong>
+    <button id="switch" hidden>平面导览</button>
+    <a id="notes" href="../project/campus/index.html">项目原页　↗</a>
+  </header>
+  <section class="start" id="start">
+    <div class="cap">创业与实践　 /　 空间构想</div>
+    <h1>文化体验书店</h1>
+    <p>海边的老书店即将到期。房东想涨租，街坊想留住读书会。带着这个问题进店，换三个位置想一想。</p>
+    <div class="plan" aria-label="书店平面">
+      <svg viewBox="0 0 440 195" aria-hidden="true">
+        <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d5bb8322" stroke-width="1"/></pattern></defs>
+        <path d="M184 179H13V12H427V179H256" fill="url(#grid)" stroke="#d2b77c" stroke-width="2"/>
+        <path d="M165 12Q220 -4 275 12M15 28H139V40H15M425 28H301V40H425M32 74V157M408 74V157M44 75V157M396 75V157" stroke="#93a7ae" fill="none" stroke-width="2"/>
+        <path d="M180 179Q180 146 215 146V179M260 179Q260 146 225 146V179" stroke="#d2b77c" stroke-width="1" fill="none"/>
+        <path d="M218 147V58M219 127L135 127M219 127L305 127" stroke-dasharray="4 5" stroke="#e4ba6c" fill="none"/>
+      </svg>
+      <button data-plan="1">法律书架</button><button data-plan="2">经营书架</button><button data-plan="3">讨论桌</button>
+      <small>门厅</small>
+    </div>
+    <div class="entries"><button class="gold" id="enter">推门入店　→</button><button id="flat">看平面导览</button></div>
+    <p id="load" role="status">空间原型 · 案例与阅读卡均为虚构，未实际开店。</p>
+  </section>
+  <section id="tools" hidden>
+    <div id="locator"><div class="cap" id="mode"></div><h2 id="where"></h2><p id="help"></p></div>
+    <div id="aim"><button data-look="-1" aria-label="向左转">↶</button><button data-look="0">转身</button><button data-look="1" aria-label="向右转">↷</button></div>
+    <nav aria-label="店内走位"><button data-stop="0">门厅</button><button data-stop="1">法律书架</button><button data-stop="2">经营书架</button><button data-stop="3">讨论桌</button><button data-stop="4">架背</button></nav>
+    <button id="task" class="gold">开始选书　→</button>
+  </section>
+  <aside id="panel" hidden aria-label="读书会"><button id="close" aria-label="收起阅读卡">×</button><div id="leaf"></div></aside>
+  <output id="say" aria-live="polite"></output>
+</main>
+<script defer src="three.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="read.js"></script>
+<script src="../sea/buoy.js" data-key="campus"></script></body>
+</html>
