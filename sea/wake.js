@@ -4,7 +4,8 @@ const $=x=>document.querySelector(x),$$=x=>Array.from(document.querySelectorAll(
 const html=s=>String(s??'').replace(/[&<"'>]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 if(!window.TideData||!window.ArchiveData){safeHarbour();return}
 const {nodes:N,items:meta,extra}=window.TideData;
-const source=window.ArchiveData.list.map(x=>({...x,...meta[x.id]})).concat(extra);
+const formsOfWork={film:'影像片库',eq:'互动练习',feel:'词卡',short:'制作流程',filmideas:'影像构想',songlab:'歌曲创作',sop:'手册',ddc:'学习笔记',brain:'知识系统',review:'复盘工具',clock:'自动化工具',workflows:'创作流程',pm:'工作台',marketing:'智能体',sales:'智能体',manage:'管理系统',notes:'笔记',radar:'认知工具',transcript:'资料整理',drive:'学习练习',life:'频道策划',essay:'写作与影像'};
+const source=window.ArchiveData.list.map(x=>({...x,...meta[x.id],kind:formsOfWork[x.id]||x.kind})).concat(extra);
 const byId=Object.fromEntries(source.map(x=>[x.id,x])),names=['sail','deck','constellation','map','chosen'],zh=['碧海蓝天','书船甲板','能力星图','世界海图','代表作'];
 const primary=['01','02','03','04','05','06'],skills=['编著研究','方法研究','文学创作','影音创作','学习设计','应用开发','产品设计','AI 实践','游戏设计','视觉设计'];
 const month=m=>m?m.slice(0,4)+' 年 '+Number(m.slice(5))+' 月':'日期待考';
@@ -147,10 +148,10 @@ function catalog(m,k){
  }else{
   if(m==='works'){title='成果库';hits=source.filter(x=>x.isWork)}
   if(m==='ideas'){title='灵感库';hits=source.filter(x=>x.isIdea)}
-  if(m==='find'){title='搜索项目';label='试试“汉字词卡”“动词”或“日本警察的故事”'}
+  if(m==='find'){title='搜索项目';label='按作品名或线索查找'}
   before='<div class="subnav">'+[['all','全部'],['works','成果'],['ideas','灵感'],['timeline','时间轴'],['cabin','应用舱']].map(([n,t])=>`<a class="${m===n?'cur':''}" href="#${n}">${t}</a>`).join('')+'</div>';
  }
- return `<h2>${html(title)}</h2>${before}<div id="start-list" class="snug"><div class="nav-index"><strong>${label}</strong><span id="num"></span></div><div class="find"><input type="search" value="${html(term)}" aria-label="检索当前范围" placeholder="输入关键词" id="query"><select id="filter" aria-label="按进度筛选"><option value="">全部进度</option>${[...new Set(hits.map(x=>x.stage))].filter(Boolean).map(t=>`<option ${t===filter?'selected':''}>${html(t)}</option>`).join('')}</select></div></div><section id="direct" hidden></section><div id="rows"></div>`;
+ return `<h2>${html(title)}</h2>${before}<div id="start-list" class="snug"><div class="nav-index"><strong>${label}</strong><span id="num"></span></div><div class="find"><input type="search" value="${html(term)}" aria-label="检索当前范围" placeholder="${m==='find'?'试试“动词”或“日本警察”':'输入关键词'}" id="query"><select id="filter" aria-label="按进度筛选"><option value="">全部进度</option>${[...new Set(hits.map(x=>x.stage))].filter(Boolean).map(t=>`<option ${t===filter?'selected':''}>${html(t)}</option>`).join('')}</select></div></div><section id="direct" hidden></section><div id="rows"></div>`;
 }
 
 
