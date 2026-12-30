@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const $=(root,q)=>root.querySelector(q), pool=new Map(), snapshots=new Map();
-let dispose;
+let dispose,stopReel;
 const node=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!=null)n.textContent=t;return n};
 const btn=(cls,text,action)=>{const b=node('button',cls,text);b.type='button';b.onclick=action;return b};
 const link=(cls,text,href)=>{const a=node('a',cls,text);a.href=href;return a};
@@ -102,7 +102,7 @@ function campus({root,state,save}){
 for(const s of window.TideStudios)for(const id of s.ids)pool.set(id,s);
 const lookups={kanji:'试用汉字词卡',campus:'进入三维书店',shelf:'翻开作品集',linggan:'打开灵感 App',music:'进入唱片室',fold:'看实机录像',ai:'播放系统演示',film:'打开放映室',eq:'试做一道题'};
 window.stageWorks={
- clear(){if(typeof dispose==='function')dispose();dispose=null;document.getElementById('drawer').classList.remove('hasStudio')},
+ clear(){stopReel?.();stopReel=null;if(typeof dispose==='function')dispose();dispose=null;document.getElementById('drawer').classList.remove('hasStudio')},
  mount({drawer,hold,x,browse,displayLinks,s}){
   const id=x.id,studio=pool.get(id),summary=$(hold,'.summary');
   if(!studio||!summary)return;
@@ -132,6 +132,7 @@ window.stageWorks={
   const body=$(summary,'.description');
   if(body)jump.append(btn('','项目资料 ↓',()=>aim(body)));
   shelf.append(note,jump);top.append(shelf);
+  stopReel=window.reelV13?.mount({drawer,stage,top,x,cat,storage,real,body,summary,aim});
   if(window.TideStudy){
     const arc=branches(top,id,window.TideStudy);
     if(arc)ctrl.append(btn('','学习位置　✦',()=>aim(arc)));
