@@ -138,7 +138,7 @@ function openStudio(canvas,onPick,failed) {
   cases(s*3.98,-6.02,0,1.54,8,'',s===-1?1:2);
   cases(s*3.12,5.67,PI,2.94,7,'',s===-1?1:2);
   cases(s*2.355,-.01,0,2.22,4,s===-1?'法律书架':'经营书架',s===-1?1:2);
-  cases(s*2.355,-.379,PI,2.22,4,s===-1?'书架背面 · 法律':'书架背面 · 经营',s===-1?1:2);
+  cases(s*2.355,-.379,PI,2.22,4,s===-1?'法律 · 背面来信':'经营 · 背面来信',s===-1?4:5);
  }
  scene.updateMatrixWorld();
  function instances(arr){
@@ -319,5 +319,5 @@ function openStudio(canvas,onPick,failed) {
  addEventListener('keydown',e=>{if(!ready||!['a','s','w','d','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return;e.preventDefault();if(view.z<=5.19)move=null;keys[e.key]=true;invalidate()});
  addEventListener('keyup',e=>delete keys[e.key]);addEventListener('blur',()=>keys={});addEventListener('resize',resize);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;failed()});
- return {go(id){ready=true;resize();visit(id,doorAngle===0)},turn,stop(){keys={};move=null;ready=false}}
+ return {go(id,shelf){if(shelf===1||shelf===2)previousShelf=shelf;ready=true;resize();visit(id,doorAngle===0)},turn,stop(){keys={};move=null;ready=false}}
 }

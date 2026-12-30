@@ -106,7 +106,12 @@ case 'fashion':{
  find('.wd-mat').innerHTML=trio.map((a,j)=>'<button>'+look(a)+'<span>'+a[0]+'　'+a[2]+(a[6]==='否'?'':a[6]==='是'?' · 待重做':' · 局部重做待确认')+'</span></button>').join('')
  root.querySelectorAll('.wd-mat button').forEach((b,j)=>b.onclick=()=>openPages(trio.map(a=>({src:'looks/'+a[0]+'.webp',label:a[1]+'　'+a[5]+'　'+a[2]+(a[6]==='否'?'':a[6]==='是'?' · 待重做':' · 局部重做待确认')})),j))
  cursor=(cursor+3)%rows.length}
- choose(i=>{rows=looks.filter(a=>a[5].includes(['通勤','约会','周末','展览'][i]));cursor=0;next()})
+ choose(i=>{
+   const place=['通勤','约会','周末','展览'][i];
+   const rank=a=>(a[6]==='否'?20:0)+(a[1].includes(place)?10:0)+(a[5].split('、')[0].includes(place)?6:0)-a[5].split('、').length;
+   rows=looks.filter(a=>a[5].includes(place)).sort((a,b)=>rank(b)-rank(a));
+   cursor=0;next()
+ })
  const selected=looks.find(a=>a[0]===params.get('look'))
  if(selected){
   const trio=looks.filter(a=>a[0].slice(0,3)===selected[0].slice(0,3))

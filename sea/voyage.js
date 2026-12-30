@@ -162,6 +162,7 @@ function wave(g,b,t,d){
  }
  g.restore();
 }
+const bookPin=$('.placeBook'),lanternPin=$('.placeLantern');
 function day(g,p,t){
  const a=smooth(.01,.72,p),d=smooth(0,.6,p),base=project(regular,.86,.54,1.003+.056*a,0,0);
  g.fillStyle='#83c7ff';g.fillRect(0,0,W,H);
@@ -169,6 +170,12 @@ function day(g,p,t){
  let dx=-regular[2]*(portrait?.018:.044)*a,dy=regular[3]*(.17*a)+Math.sin(t*1.15)*H*.0034;
  const ship=project(regular,.632,.61,1.003+1.25*a*a,dx+Math.sin(t*.65)*W*.0015,dy);
  g.drawImage(hull,...ship);
+ for(const [node,u,v] of [[bookPin,.588,.73],[lanternPin,.814,.485]]){
+   if(!node)continue;
+   let [px,py]=pt(ship,u,v);
+   node.style.left=px+'px';node.style.top=py+'px';
+   node.style.visibility=px>24&&px<W-30&&py>80&&py<H-74&&p<.34?'visible':'hidden'
+ }
  wave(g,base,t,p);
  const [x,y]=pt(base,.908,.562);
  glow(g,x,y,Math.min(W,H)*.075,'#ffd16b',.14+.61*d);

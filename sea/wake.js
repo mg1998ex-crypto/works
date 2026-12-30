@@ -117,7 +117,7 @@ function brief(x){
 let portion=3;
 function narrow(){
  let q=term.toLowerCase().trim().split(/[\s，。]+/).filter(Boolean);
- const forms=raw=>raw.toLowerCase().normalize('NFKC').replaceAll(/磁卡/g,'词卡').replaceAll(/警探|警察|警视厅/g,'警').replaceAll(/听力/g,'听').replaceAll(/软件|应用程序/g,'应用');
+ const forms=raw=>raw.toLowerCase().normalize('NFKC').replaceAll(/日本[語语]|日語/g,'日语').replaceAll(/磁卡/g,'词卡').replaceAll(/警探|警察|警视厅/g,'警').replaceAll(/听力/g,'听').replaceAll(/软件|应用程序/g,'应用');
  const split=raw=>forms(raw).replace(/^(我想|想要|我记得|找一找|查找|寻找|打开|找|练一练|练习|练|想看|关于)/,'').replace(/的?(故事|那个|有关|作品|项目)$/,'').split(/(日语|日本|汉字|动词|随身听|词卡|书店|个人|甲骨文|动画|游戏|小说|视频|歌曲|音乐|课堂|学习|应用|模型|练习|原型|ai|app|的|与|和)/).filter(w=>w&&!['的','与','和'].includes(w));
  let keys=q.flatMap(split);if(!keys.length)keys=q.map(forms);
  const match=raw=>{const text=forms(raw);return q.every(w=>text.includes(forms(w)))||keys.every(v=>text.includes(v))};
@@ -173,6 +173,7 @@ function catalog(m,k){
 
 
 function showPage(t,s={}){
+ window.stageWorks?.clear();
  hash=t;
  const [m,k]=t.split('/');const i=names.indexOf(m);
  if(i>=0||!m){
@@ -192,6 +193,7 @@ function showPage(t,s={}){
  else v=catalog(m,k);
  hold.innerHTML=`<div class="topline"><button data-prev>←　${depth?'返回上一步':browse.isType(t)?browse.norm(t).includes('/')?'上一级':'首页':'返回海图'}</button><a href="#projects">项目分类</a><button class="close" aria-label="关闭" data-exit>×</button></div>${v}`;
  treeUI?.mount(m,k,s);browse.mount(t);
+ if(m==='piece'&&Object.hasOwn(byId,k))window.stageWorks?.mount({drawer,hold,x:byId[k],browse,displayLinks,s});
  if(framed&&!depth)$('[data-prev]').textContent='←　返回作品';
  if($('#rows'))narrow();
  if(!reduced&&!shots&&!s.restore&&hold.animate){
@@ -206,14 +208,26 @@ function showPage(t,s={}){
 }
 function snap(focus){return {...treeUI?.snap(),depth,term,filter,page,portion,y:scrollY,top:drawer.scrollTop,focus,restore:true}}
 const framed=window.parent!==window&&params.has('embedded'), frameHistory=[];
-function open(t,focus){
+function illuminate(t,from){
+ if(reduced||shots||!drawer.open||!from||!drawer.animate)return;
+ const heading=hold.querySelector('.tideChain span,.joint,.strand i,.degree,.sunmark,.star,.globheader h2');
+ if(!heading)return;
+ const b=heading.getBoundingClientRect(),a=drawer.getBoundingClientRect();
+ let x=from.left+from.width/2-a.left,y=from.top+from.height/2-a.top;
+ let x2=b.left+b.width*.5-a.left,y2=b.top+b.height*.5-a.top;
+ if(x2<0||x2>a.width||y2<0||y2>a.height)return;
+ const orb=document.createElement('i');orb.className='courseLight';orb.ariaHidden='true';drawer.appendChild(orb);
+ const journey=orb.animate([{transform:'translate('+x+'px,'+y+'px) scale(.2)',opacity:0},{opacity:1,offset:.20},{transform:'translate('+((x+x2)/2+14)+'px,'+((y+y2)/2-28)+'px) scale(1)',opacity:.86,offset:.56},{transform:'translate('+x2+'px,'+y2+'px) scale(.45)',opacity:0}],{duration:622,easing:'cubic-bezier(.2,.45,.33,1)'});
+ journey.onfinish=journey.oncancel=()=>orb.remove();
+}
+function open(t,focus,from){
  if(framed&&names.includes(t)){parent.postMessage({type:'wake:work',link:new URL('index.html#'+t,location.href).href},'*');return}
  if(t===hash&&drawer.open)return;
  stop();history.replaceState(snap(focus),'',location.href);
  const s={...treeUI?.carry(t),depth:drawer.open?depth+1:1};
  if(t.startsWith('piece/')&&browse.isType(hash)){s.atlas.medium=browse.norm(hash).split('/')[0];s.atlas.via=undefined}
  if(framed){frameHistory.push({t:hash,s:history.state});history.replaceState(s,'','#'+t)}
- else history.pushState(s,'','#'+t);showPage(t,s)
+ else history.pushState(s,'','#'+t);showPage(t,s);illuminate(t,from)
 }
 function back(close=false){
  if(framed){
@@ -234,7 +248,7 @@ document.addEventListener('click',e=>{
  if('also' in d){const before=portion;portion+=6;narrow();$('#direct').querySelectorAll('.take a:first-child')[before]?.focus({preventScroll:true});return}
  if(d.dir){page+=+d.dir;narrow();drawer.scrollTop+= $('#start-list').getBoundingClientRect().top-20;return}
  let href=el.getAttribute('href');
- if(href?.startsWith('#')){e.preventDefault();open(href.slice(1),drawer.open?href:el.id||href)}
+ if(href?.startsWith('#')){e.preventDefault();open(href.slice(1),drawer.open?href:el.id||href,el.getBoundingClientRect())}
  else if(href&&el.target!=='_blank'){
  if(window.parent!==window&&params.has('embedded')){e.preventDefault();parent.postMessage({type:'wake:work',link:el.href},'*');return}
  history.replaceState(snap(href),'',location.href);try{sessionStorage.setItem('tideReturn',JSON.stringify({url:location.href,to:el.pathname,scope:location.pathname,via:history.state?.atlas?.via,medium:history.state?.atlas?.medium,key:window.navigation?.currentEntry?.key,length:history.length,back:true}))}catch{}}

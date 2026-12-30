@@ -19,3 +19,35 @@
  #leaf button{padding:9px 12px;font-size:14px;margin:6px 0}
 }
 @media(max-height:540px){#panel{max-height:calc(100% - 63px);bottom:8px;top:auto}#leaf p{font-size:13px}#leaf button{padding:7px 9px}}
+
+#retrieve{color:#ffe3ab;font-size:15px;text-decoration:underline;text-underline-offset:6px;padding:.6rem 0}
+#leaf .reasons,.verdict{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 16px}
+#leaf .motive{font-size:14px;margin:10px 0;color:#80411d}
+#leaf .reasons button{font-size:13px;padding:7px 9px;min-height:42px;margin:0}
+#leaf .reasons [aria-pressed=true]{background:#814222;color:#fff3da}
+.verdict div{background:#f6e6c3;padding:11px;color:#805126;font-size:13px;border-top:1px solid #be9260}
+.verdict b{display:block;margin:7px 0;font-size:16px;line-height:1.5;color:#152a36}
+#leaf h3:focus{outline:0}#panel{overscroll-behavior:contain}
+@media(prefers-reduced-motion:no-preference){#leaf>:not(button){animation:openingNote .32s ease-out both}@keyframes openingNote{from{opacity:.55;transform:translateY(7px)}}}
+
+
+@media(min-width:801px){#tools #task{bottom:max(76px,calc(env(safe-area-inset-bottom) + 58px));right:4%}}
+@media(min-width:801px) and (max-height:650px){#world.reading #task{visibility:hidden}}
+
+
+/* Keep the map, the hand-off link and the tour controls in separate bands. */
+body:has(#anchorage) #world>header{justify-content:flex-end}
+body:has(#anchorage) header .back{display:none}
+body:has(#anchorage){padding-bottom:0!important}
+#anchorage{top:16px!important;bottom:auto!important;left:3%!important;right:auto!important}
+@media(max-width:1020px){body:has(#anchorage) #world header strong{display:none}}
+@media(max-width:800px){
+ #anchorage{top:10px!important;left:7px!important;gap:1px!important;padding:3px 4px!important}
+ #anchorage>*{font-size:12px!important;padding:7px 5px!important}
+ #world>header{padding-right:12px}
+}
+@media(max-width:370px){
+ #anchorage>*{font-size:11px!important;padding-inline:4px!important}
+ #anchorage [aria-label="收起或展开海图导航"]{display:none!important}
+ #world>header{font-size:12px}
+}

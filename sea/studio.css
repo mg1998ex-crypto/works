@@ -1,0 +1,99 @@
+/* The stage sits above its original family and keeps its own place in the sky. */
+#drawer.hasStudio{background:linear-gradient(140deg,#04121bf7,#082943e8 64%,#020e19e8),url(stars.webp) center/cover fixed}
+.hasStudio :is(.tideIntro,.myArc,.typepath,.realm,.description){scroll-margin-block:74px}
+.hasStudio .graphbar{z-index:50}
+.tideIntro{max-width:1350px;margin:auto;isolation:isolate;position:relative;padding:0 0 3rem}
+.tideHead,.tideChain,.tideControls,.tideStrip,.tideStrip>div:last-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tideHead{justify-content:space-between;padding:clamp(14px,2.6vh,36px) 0 clamp(16px,3vh,36px);gap:18px}
+.tideHead>div:first-child{flex:1 1 410px;min-width:0}
+.tideHead h1{margin:9px 0 0;font:600 clamp(26px,3.1vw,48px)/1.28 var(--s);color:#ffedcf;letter-spacing:.04em;overflow-wrap:anywhere;text-wrap:balance}
+.tideChain{font:500 13px/1.5 system-ui;color:#a9d8df;gap:3px 9px}
+.tideChain a:after{content:'╱';padding-left:10px;color:#6699ac;font-size:11px}.tideChain span{color:#f4c777}
+.tideControls,.tideStrip>div:last-child{gap:10px}
+.tideControls>*{display:flex;align-items:center;justify-content:center;border-radius:40px;padding:10px 16px;min-height:44px;font:500 14px/1.5 system-ui;color:#dbf9f3;background:#113451;border:1px solid #95babc5c;cursor:pointer}
+#hold .tideOpen{background:#ffdfa0;color:#0a2230;font-weight:650}
+#hold .tideOpen:hover{background:#fff0ce}
+.studioStage{position:relative;isolation:isolate;min-width:0;max-width:100%;border-radius:18px;color:#f4f1e6;box-shadow:0 22px 72px -26px #01060bdb;overflow-wrap:anywhere;scroll-margin-block:84px}
+.studioStage button{cursor:pointer;touch-action:manipulation}
+.studioStage button:disabled{cursor:default}
+.studioStage :focus-visible{outline-offset:3px;outline:3px solid #f2b854}
+.studioStage p{margin:0;line-height:1.6}
+.tideStrip{border-bottom:1px solid #86c8cf54;color:#bcdbe1;font:14px/1.75 system-ui;justify-content:space-between;gap:8px;padding:20px 0 24px}
+.tideAbout{flex:1 1 560px;max-width:80ch;text-wrap:pretty}
+.tideStrip button,.tideUp{font:500 14px/1.5 system-ui;color:#e9cf9d;min-height:38px;cursor:pointer}
+.tideUp{margin-left:auto}
+.myArc{font:16px/1.72 system-ui;padding:42px 0 28px;color:#e5f2f1}
+.arcBadge,.arcPair small,.arcNext small{display:block;letter-spacing:.11em;color:#f5c986;font-size:13px}
+#hold .myArc h3{font:600 clamp(24px,2.4vw,36px)/1.4 var(--s);margin:8px 0 15px;color:#ffecc9}
+.arcChoose,.arcNext{display:flex;gap:10px;flex-wrap:wrap}
+.arcChoose button,.arcNext button{border:1px solid #badad748;padding:7px 14px;border-radius:6px;color:#9ddad6;min-height:42px;text-align:left}
+.arcChoose [aria-pressed=true]{border-color:#f9d48b;color:#ffdf9d}
+.arcPair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:15px 0 30px}
+.arcPair small{margin:8px 0}.arcPair strong{display:block;font-weight:540;margin:10px 0}
+.arcPath{border-left:1px solid #6ebecf;color:#98dfda;padding:2px 14px}
+.arcLimit{font-size:14px;color:#d7c8ab;padding-top:6px}
+.arcLegend{color:#badce1;font-size:14px}
+.arcRoute{display:flex;align-items:center;justify-content:space-between;gap:0;position:relative;flex-wrap:wrap;margin:10px auto 18px}
+.arcRoute:before{content:'';position:absolute;inset:50% 0 auto;height:1px;background:linear-gradient(90deg,#6ed8d2,#ffdfa3);z-index:-1}
+.arcNode{background:#092639;padding:9px 14px;border-radius:42px;font-size:15px;border:1px solid #457984}
+.arcFocus{border-color:#fbd78b;color:#fbd78b}
+.arcRoute [aria-pressed=true]{color:#102738;background:#ffe1a9}
+.arcContent,.arcNext{background:#03172599;padding:18px 24px;border-left:2px solid #56999c}
+.myArc p{margin:4px 0 9px;line-height:1.65}.arcContent summary{font-size:14px;color:#89dcda;cursor:pointer}
+.arcContent details p{font-size:14px;color:#bcdae1}
+.arcNext{border-color:#ecc789;display:block}.arcNext button+button{margin-left:8px}
+.tideShop{display:grid;grid-template-columns:1.2fr 1fr;min-height:clamp(420px,55svh,630px);border-radius:12px;background:#eddfc3;overflow:hidden}
+.shRoom{background:center/cover;position:relative;transition:background-image .8s;display:flex;flex-direction:column;justify-content:space-between;padding:25px;align-items:start}
+.shSpots,.shOpts,.shReason{display:flex;flex-wrap:wrap;gap:7px}
+.shSpots button{color:#ffe7b7;background:#26180dee;border-radius:50px;font-size:14px;min-height:40px;padding:9px 14px}
+.shSpots button[disabled]{opacity:.65}
+.shSpots [aria-pressed=true]{background:#ffdfa7;color:#452d18}
+.shSlip{font:500 18px/1.5 var(--s);color:#fff5da;text-shadow:0 1px 7px #100900}
+.shPaper{padding:clamp(22px,3.6vw,62px);color:#382611;align-self:center;background:linear-gradient(90deg,#6e450d25,transparent 5%)}
+.shPaper small{font-size:13px;color:#835620;letter-spacing:.1em}
+#hold .shPaper h3{font:600 clamp(24px,2.4vw,42px)/1.4 var(--s);margin:15px 0;color:#48281a}
+#hold .shPaper p{font:17px/1.9 var(--s);color:#352414;margin:16px 0}
+.shReason{font-size:14px;color:#7b3419;margin:14px 0}
+.shOpts button,.shReason button{text-align:left;border:1px solid #956f4599;color:#5a351c;padding:10px 14px;border-radius:4px;font:500 15px/1.5 system-ui}
+#hold .shOpts button:hover,.shReason [aria-pressed=true],#hold .shReason button:hover{background:#6f361e;color:#fcf2db}
+.shOpts button[data-act]{background:#3a2820;color:#ffebc4}
+.shOpts .shBack{border-color:transparent}
+@media(max-width:840px){
+ .tideShop,.arcPair{grid-template-columns:1fr}.shRoom{min-height:clamp(160px,29svh,260px);padding:14px}
+ .shSpots button{padding:6px 9px;font-size:12px}
+ .shSpots{gap:4px}.arcRoute{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+ .arcRoute:before{display:none}.arcNode{padding:8px 2px;font-size:14px;min-height:43px}
+ .tideHead{gap:10px}.tideHead h1{margin-top:6px}.tideChain{gap:4px;font-size:12px}
+ .tideControls{gap:6px}.tideControls>*{padding:6px 11px;min-height:40px;font-size:13px}
+ .arcPair{gap:6px}.arcContent,.arcNext{padding:14px}.tideIntro{padding-bottom:20px}
+ .tideStrip{padding:14px 0;gap:2px}
+}
+@media(max-width:620px){
+ .hasStudio .graphbar .to-sea,.hasStudio .graphbar .tideUp{display:none}
+ .shPaper{padding:18px}#hold .shPaper p{font-size:16px;margin:10px 0}
+ .shOpts button,.shReason button{padding:8px 10px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.tideIntro *,.tideIntro :before,.tideIntro :after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.still .tideIntro *{animation:none!important;transition:none!important}
+
+.courseLight{position:fixed;pointer-events:none;left:-5px;top:-5px;background:white;box-shadow:0 0 7px #ffdf95,0 0 18px 4px #ffc466,0 0 36px 10px #ff9f3966;width:10px;height:10px;border-radius:100%;z-index:60}
+.beacon{width:46px;height:46px;position:absolute;z-index:4;transform:translate(-50%,-50%);display:grid;place-items:center;color:#ffe2a2}
+.beacon i{width:11px;height:11px;position:relative;border:1px solid #694717;background:#fff7ba;border-radius:50%;box-shadow:0 0 14px 4px #fdb549}
+.beacon i:before,.beacon i:after{content:'';position:absolute;inset:-9px;border:1px solid #ffefb5;border-radius:50%;box-shadow:0 0 5px #562d19}
+.beacon i:after{animation:flareArrival 3.5s infinite ease-out}
+.beacon span{position:absolute;top:105%;background:#072037eb;padding:6px 15px;border:1px solid #f4d494ad;font-size:13px;border-radius:35px;white-space:nowrap;opacity:0;transform:translateY(-7px);transition:.28s;pointer-events:none}
+.beacon:is(:focus-visible,:hover) span{opacity:1;transform:none}
+.beacon:is(:focus-visible,:hover) i:before{inset:-14px;border-width:2px}
+.placeBook{left:58%;top:73%}.placeLantern{left:85%;top:48%}
+#sail[data-active=no] .beacon{display:none}
+@keyframes flareArrival{from{transform:scale(.65);opacity:.9}65%,to{transform:scale(1.7);opacity:0}}
+@media(max-aspect-ratio:6/5){.placeBook{top:81%;left:56%}.placeLantern{display:none}}
+@media(hover:none){.beacon span{font-size:11px;opacity:1;padding:3px 9px;transform:none}}
+@media(prefers-reduced-motion:reduce){.beacon i:after{animation:none}}
+@media(max-width:650px) and (max-height:640px){.beacon{display:none}}
+
+/* A stationary hit area keeps the new control under the pointer after a page turn. */
+.studioStage .sb .sb-btn:not(.sb-bound):hover,.studioStage .sc .sc-controls button:hover{transform:none}
+@media(min-width:791px){
+ .hasStudio .summary .realm{min-height:min(55svh,570px);padding-block:34px}
+}
