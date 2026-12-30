@@ -121,6 +121,11 @@ function narrow(){
  const split=raw=>forms(raw).replace(/^(我想|想要|我记得|找一找|查找|寻找|打开|找|练一练|练习|练|想看|关于)/,'').replace(/的?(故事|那个|有关|作品|项目)$/,'').split(/(日语|日本|汉字|动词|随身听|词卡|书店|个人|甲骨文|动画|游戏|小说|视频|歌曲|音乐|课堂|学习|应用|模型|练习|原型|ai|app|的|与|和)/).filter(w=>w&&!['的','与','和'].includes(w));
  let keys=q.flatMap(split);if(!keys.length)keys=q.map(forms);
  const match=raw=>{const text=forms(raw);return q.every(w=>text.includes(forms(w)))||keys.every(v=>text.includes(v))};
+ if(hash==='find'&&!q.length&&!filter){
+  $('#num').textContent='';$('#direct').innerHTML='';$('#direct').hidden=true;
+  hold.querySelector('.branch-search')?.remove();
+  $('#rows').innerHTML='<div class="aside snug">输入作品名称或线索，也可以从分类开始。</div><div class="pick">'+window.ProjectShelves.map(c=>grid('projects/'+c.id,html(c.name))).join('')+'</div>';return
+ }
  const scope=new Set(hits.filter(x=>!filter||x.stage===filter).map(x=>x.id));
  const pieces=q.length?(ArchiveData.works||[]).filter(w=>scope.has(w.orig)&&match(w.n+' '+w.tags+' '+w.kind+' '+w.l)).sort((a,b)=>Number(forms(b.n).includes(forms(term.trim())))-Number(forms(a.n).includes(forms(term.trim())))):[];
  const parents=new Set(pieces.map(w=>w.orig));
@@ -141,8 +146,9 @@ function narrow(){
  $('#num').textContent=a.length+' 项';
  $('#rows').innerHTML=a.slice((page-1)*6,page*6).map(item).join('')+(!a.length&&!hold.querySelector('.branch-search')?'<p class="aside snug">没有匹配的记录。换一个词，或从全部项目查找。</p>':'')+(count>1?`<div class="pg"><button data-dir="-1" ${page===1?'disabled':''}>← 上一页</button><span>${page} / ${count}</span><button data-dir="1" ${page===count?'disabled':''}>下一页 →</button></div>`:'');
 }
-source.forEach(x=>{x.tokens=[x.id,x.n,x.a,x.l,x.note,x.tags,skillFor(x),x.kind,x.stage,ArchiveData.topics[x.g]||'',...x.paths.flatMap(seq).map(v=>N[v])].join(' ').toLowerCase()});
-const treeUI=window.makeHarbourMap?.({source,byId,N,seq,children,near,html,skills,skillFor,displayLinks,reduced:reduced||shots,hold,drawer,grid,crumb});
+source.forEach(x=>{x.tokens=[x.id,x.n,window.ProjectShelves?.find(c=>c.groups.some(g=>g.ids.includes(x.id)))?.name,x.a,x.l,x.note,x.tags,skillFor(x),x.kind,x.stage,ArchiveData.topics[x.g]||'',...x.paths.flatMap(seq).map(v=>N[v])].join(' ').toLowerCase()});
+const browse=window.makeProjectBrowser({byId,h:html,hold,drawer,displayLinks});
+const treeUI=window.makeHarbourMap?.({browse,source,byId,N,seq,children,near,html,skills,skillFor,displayLinks,reduced:reduced||shots,hold,drawer,grid,crumb});
 function catalog(m,k){
  let title='全部项目',before='',label='按名称、领域或作品查找';hits=source;
  if(m==='tree'&&N[k]){
@@ -155,12 +161,12 @@ function catalog(m,k){
   title='航海日志';label='按材料记录月份查找';
   let times=[...new Set(source.map(x=>x.date).filter(Boolean))].sort().reverse();
   let key=times.includes(k)?k:times[0];hits=source.filter(x=>x.date===key);
-  before='<p class="aside">只列有月份记录的作品，未标日期的项目可在全部项目中找到。</p><div class="subnav">'+times.map(v=>`<a href="#timeline/${v}" class="${v===key?'cur':''}">${month(v)}</a>`).join('')+'</div>'
+  before='<p class="aside">只列有月份记录的作品，未标日期的项目可在项目分类中找到。</p><div class="subnav">'+times.map(v=>`<a href="#timeline/${v}" class="${v===key?'cur':''}">${month(v)}</a>`).join('')+'</div>'
  }else{
   if(m==='works'){title='成果库';hits=source.filter(x=>x.isWork)}
   if(m==='ideas'){title='灵感库';hits=source.filter(x=>x.isIdea)}
   if(m==='find'){title='搜索项目';label='按作品名或线索查找'}
-  before='<div class="subnav">'+[['all','全部'],['works','成果'],['ideas','灵感'],['timeline','时间轴'],['cabin','应用舱']].map(([n,t])=>`<a class="${m===n?'cur':''}" href="#${n}">${t}</a>`).join('')+'</div>';
+  before='<div class="subnav">'+[['projects','按项目分类'],['works','成果'],['ideas','灵感'],['timeline','时间轴'],['projects/apps','App 专区']].map(([n,t])=>`<a class="${m===n?'cur':''}" href="#${n}">${t}</a>`).join('')+'</div>';
  }
  return `<h2>${html(title)}</h2>${before}<div id="start-list" class="snug"><div class="nav-index"><strong>${label}</strong><span id="num"></span></div><div class="find"><input type="search" value="${html(term)}" aria-label="检索当前范围" placeholder="${m==='find'?'试试“动词”或“日本警察”':'输入关键词'}" id="query"><select id="filter" aria-label="按进度筛选"><option value="">全部进度</option>${[...new Set(hits.map(x=>x.stage))].filter(Boolean).map(t=>`<option ${t===filter?'selected':''}>${html(t)}</option>`).join('')}</select></div></div><section id="direct" hidden></section><div id="rows"></div>`;
 }
@@ -170,7 +176,7 @@ function showPage(t,s={}){
  hash=t;
  const [m,k]=t.split('/');const i=names.indexOf(m);
  if(i>=0||!m){
-  if(drawer.open)drawer.close();treeUI?.clear();depth=0;
+  if(drawer.open)drawer.close();treeUI?.clear();browse.mount('');depth=0;
   slide(s.y??step(Math.max(i,0)),!s.restore);if(s.focus)requestAnimationFrame(()=>{
    const target=document.getElementById(s.focus)||Array.from(document.links).find(x=>x.getAttribute('href')===s.focus&&!x.closest('dialog,[inert]')&&x.getClientRects().length);
    target?.focus({preventScroll:true})
@@ -178,14 +184,14 @@ function showPage(t,s={}){
  }
  depth=s.depth||0;term=s.term||'';filter=s.filter||'';page=s.page||1;portion=s.portion||3;
  let v='';
- if(m==='menu')v='<h2>大海火焰</h2><div class="pick">'+[['atlas','结构总图'],['map','世界海图'],['constellation','能力星图'],['chosen','代表作'],['all','全部项目'],['works','成果库'],['ideas','灵感库'],['timeline','航海日志'],['find','搜索项目'],['cabin','应用书架']].map(([z,title],j)=>grid(z,'<i>0'+(j+1)+'</i>'+title)).join('')+'<a href="about/index.html">关于我　↗</a></div><h3>沿领域探索</h3><div class="pick">'+primary.map(n=>grid('tree/'+n,'<i>'+n+'</i>'+N[n])).join('')+'</div><h3>进入作品</h3><div class="subnav"><a href="book/index.html">翻阅书稿</a><a href="shop/index.html">三维书店</a><a href="listen/index.html">音乐</a><a href="cinema/index.html">影像</a><a href="games/index.html">游戏</a><a href="personal-ai/index.html">个人系统</a></div>';
- else if(m==='cabin')v='<h2>应用书架</h2><p class="aside">拿起架上的应用，进入各自的体验页。</p><div class="rack">'+[['listen','日语随身听'],['kanji','汉字词卡'],['train','动词变形'],['linggan','灵感']].map(([id,n])=>`<a href="${byId[id].link}" aria-label="${n}"><span>${n}</span></a>`).join('')+'</div><h3>日语学习工具</h3>'+['listen','kanji','train','cards','verbs'].map(id=>item(byId[id])).join('');
+ if(browse.isType(t))v=browse.front(t);
+ else if(m==='menu')v='<h2>大海火焰</h2><div class="pick">'+[['projects','项目分类'],['projects/apps','App 专区'],['atlas','结构总图'],['map','世界海图'],['constellation','能力星图'],['chosen','代表作'],['works','成果库'],['ideas','灵感库'],['timeline','航海日志'],['find','搜索项目']].map(([z,title],j)=>grid(z,'<i>0'+(j+1)+'</i>'+title)).join('')+'<a href="about/index.html">关于我　↗</a></div><h3>沿领域探索</h3><div class="pick">'+primary.map(n=>grid('tree/'+n,'<i>'+n+'</i>'+N[n])).join('')+'</div><h3>进入作品</h3><div class="subnav"><a href="book/index.html">翻阅书稿</a><a href="shop/index.html">三维书店</a><a href="listen/index.html">音乐</a><a href="cinema/index.html">影像</a><a href="games/index.html">游戏</a><a href="personal-ai/index.html">个人系统</a></div>';
  else if(m==='piece'&&Object.hasOwn(byId,k))v=brief(byId[k]);
  else if(treeUI&&treeUI.accepts(m,k))v=treeUI.standalone(m,k);
  else if(m==='tree'&&Object.hasOwn(N,k)&&!source.some(x=>near(x,k)))v='<h2>'+html(N[k])+'</h2>';
  else v=catalog(m,k);
- hold.innerHTML=`<div class="topline"><button data-prev>←　${depth?'返回上一步':'返回海图'}</button><a href="#all">全部项目</a><button class="close" aria-label="关闭" data-exit>×</button></div>${v}`;
- treeUI?.mount(m,k,s);
+ hold.innerHTML=`<div class="topline"><button data-prev>←　${depth?'返回上一步':browse.isType(t)?browse.norm(t).includes('/')?'上一级':'首页':'返回海图'}</button><a href="#projects">项目分类</a><button class="close" aria-label="关闭" data-exit>×</button></div>${v}`;
+ treeUI?.mount(m,k,s);browse.mount(t);
  if(framed&&!depth)$('[data-prev]').textContent='←　返回作品';
  if($('#rows'))narrow();
  if(!reduced&&!shots&&!s.restore&&hold.animate){
@@ -205,6 +211,7 @@ function open(t,focus){
  if(t===hash&&drawer.open)return;
  stop();history.replaceState(snap(focus),'',location.href);
  const s={...treeUI?.carry(t),depth:drawer.open?depth+1:1};
+ if(t.startsWith('piece/')&&browse.isType(hash)){s.atlas.medium=browse.norm(hash).split('/')[0];s.atlas.via=undefined}
  if(framed){frameHistory.push({t:hash,s:history.state});history.replaceState(s,'','#'+t)}
  else history.pushState(s,'','#'+t);showPage(t,s)
 }
@@ -214,7 +221,7 @@ function back(close=false){
    let p=frameHistory.pop();history.replaceState(p.s,'','#'+p.t);showPage(p.t,p.s);return
  }
  if(depth>0)history.go(close?-depth:-1);
- else{history.replaceState({},'','#map');showPage('map')}
+ else{const normal=browse.norm(hash);const to=!close&&browse.isType(hash)&&normal.includes('/')?normal.slice(0,normal.lastIndexOf('/')):browse.isType(hash)?'sail':'map';history.replaceState({},'','#'+to);showPage(to)}
 }
 drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&!e.repeat){e.preventDefault();e.stopPropagation();back(true)}},true);
 drawer.addEventListener('cancel',e=>{e.preventDefault();back(true)});
@@ -230,11 +237,11 @@ document.addEventListener('click',e=>{
  if(href?.startsWith('#')){e.preventDefault();open(href.slice(1),drawer.open?href:el.id||href)}
  else if(href&&el.target!=='_blank'){
  if(window.parent!==window&&params.has('embedded')){e.preventDefault();parent.postMessage({type:'wake:work',link:el.href},'*');return}
- history.replaceState(snap(href),'',location.href);try{sessionStorage.setItem('tideReturn',JSON.stringify({url:location.href,to:el.pathname,scope:location.pathname,via:history.state?.atlas?.via,key:window.navigation?.currentEntry?.key,length:history.length,back:true}))}catch{}}
+ history.replaceState(snap(href),'',location.href);try{sessionStorage.setItem('tideReturn',JSON.stringify({url:location.href,to:el.pathname,scope:location.pathname,via:history.state?.atlas?.via,medium:history.state?.atlas?.medium,key:window.navigation?.currentEntry?.key,length:history.length,back:true}))}catch{}}
 });
 hold.addEventListener('input',e=>{if(e.target.id==='query')term=e.target.value;else if(e.target.id==='filter')filter=e.target.value;else return;page=1;portion=3;narrow()});
 function restore(){
- const st=history.state||(framed?{atlas:{via:params.get('via')}}:{});
+ const st=history.state||(framed?{atlas:{via:params.get('via'),medium:params.get('medium')}}:{});
  if(st.y!=null)scrollTo(0,st.y);
  showPage(location.hash.slice(1)||'sail',{...st,restore:true})
 }

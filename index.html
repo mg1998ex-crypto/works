@@ -5,7 +5,7 @@
 <title>大海火焰 · 作品与探索</title>
 <meta name="description" content="从一艘书船出发，循着群岛与星图走进大海火焰的创作和学习。读小说、听歌、看实机录像，体验日语工具与文化书店。">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="sea/water.css">
-<script defer src="catalog9.js"></script><script defer src="sea/branches.js"></script><link rel="stylesheet" href="notes/notes.css"><script defer src="notes/notes.js"></script><link rel="stylesheet" href="sea/voyage.css"><link rel="stylesheet" href="sea/map.css"><script defer src="sea/voyage.js"></script><script defer src="sea/outline.js"></script><script defer src="sea/map.js"></script><script defer src="sea/wake.js"></script>
+<script defer src="catalog9.js"></script><script defer src="sea/branches.js"></script><link rel="stylesheet" href="notes/notes.css"><script defer src="notes/notes.js"></script><link rel="stylesheet" href="sea/voyage.css"><link rel="stylesheet" href="sea/map.css"><script defer src="sea/voyage.js"></script><script defer src="sea/outline.js"></script><script defer src="sea/map.js"></script><link rel="stylesheet" href="sea/browse.css"><script defer src="sea/shelves.js"></script><script defer src="sea/browse.js"></script><script defer src="sea/wake.js"></script>
 </head>
 <body class="day">
 <script>
@@ -15,12 +15,12 @@ function safeHarbour(){
  box.innerHTML='海图暂未加载　<a href="index.html">重试</a>　<a href="#chosen">看代表作</a>　<a href="archive/index.html">原档案</a>';
  document.body.append(box)
 }
-document.addEventListener('error',function(e){const a=e.target;if(a.tagName==='IMG'){a.classList.add('lost');a.closest('.frame')?.classList.add('noArt')}if(a.tagName==='SCRIPT'&&/(catalog9|branches|wake)\.js/.test(a.src))safeHarbour()},true);
+document.addEventListener('error',function(e){const a=e.target;if(a.tagName==='IMG'){a.classList.add('lost');a.closest('.frame')?.classList.add('noArt')}if(a.tagName==='SCRIPT'&&/(catalog9|branches|wake|outline|map|browse|shelves)\.js/.test(a.src))safeHarbour()},true);
 addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#islands a'))safeHarbour()});
 </script>
 <header id="mast"><a class="logo" href="#sail"><img width="38" height="38" src="mark.svg" alt=""><span>大海火焰</span></a>
 <nav aria-label="主导航"><a href="#map">世界海图</a><a href="#atlas">结构总图</a><a href="#constellation">能力星图</a><a href="#chosen">代表作</a><a href="#works">成果库</a><a href="#ideas">灵感库</a><a href="#timeline">时间轴</a></nav>
-<div class="tools"><a class="look" href="#find" aria-label="搜索项目"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.3"/><path d="M15.5 15.5L22 22"/></svg><span>搜索</span></a><a href="#menu" class="menub" aria-label="全站目录"><i></i></a></div></header>
+<div class="tools"><a class="apptop" href="#projects/apps" aria-label="App 专区"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="6.5" height="6.5" rx="2"/><rect x="12" y="1.5" width="6.5" height="6.5" rx="2"/><rect x="1.5" y="12" width="6.5" height="6.5" rx="2"/><rect x="12" y="12" width="6.5" height="6.5" rx="2"/></svg>App</a><a class="look" href="#find" aria-label="搜索项目"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.3"/><path d="M15.5 15.5L22 22"/></svg><span>搜索</span></a><a href="#menu" class="menub" aria-label="全站目录"><i></i></a></div></header>
 <main>
 <div id="ocean"><div id="theatre">
 <section class="frame start" id="sail" aria-label="启航">
@@ -29,13 +29,13 @@ addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#isla
 <div class="title">
 <div class="rubric"><span></span>个 人 作 品 集<span></span></div>
 <h1>大海<span>火焰</span></h1><p>碧海蓝天心随往，<br class="poem">星火不息定燎原。</p>
-<div class="buttons"><a class="prime" href="#deck">登上书船 <b>→</b></a><a class="ink" href="#chosen">直接看作品 ↗</a></div>
+<div class="buttons"><a class="prime" href="#deck">登上书船 <b>→</b></a><a class="ink" href="#projects">项目分类 ↗</a></div>
 </div></section>
 <section class="frame sun" id="deck" aria-label="甲板" inert>
 <picture><source media="(max-width:760px)" srcset="sea/deck-s.webp"><img class="photo" src="sea/deck.webp" alt="书船甲板上，黄昏映在水面，船头灯映照着右侧的书页"></picture>
 <div class="inscription"><small>日 落 时 分</small><h2>星火不息定燎原。</h2></div>
 <a class="signal lamp" href="#constellation"><i></i><span>点亮能力星图</span></a>
-<a class="signal shelf" href="#cabin"><i></i><span>进入应用舱</span></a>
+<a class="signal shelf" href="#projects/apps"><i></i><span>进入 App 专区</span></a>
 <a class="signal far" href="#map"><i></i><span>俯瞰群岛</span></a></section>
 <section class="frame night" id="constellation" aria-label="能力星图" inert>
 <picture><source media="(max-width:760px)" srcset="sea/stars-s.webp"><img class="photo" src="sea/stars.webp" alt=""></picture>
@@ -50,10 +50,10 @@ addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#isla
 <footer id="waterline"><a href="#sail" id="prev">↑ 返回</a><a class="moving" href="#deck" id="next">下滑启航　↓</a><a class="fast" href="#atlas">结构总图　↗</a></footer>
 </div></div>
 <section id="chosen">
-<div class="chosen-heading"><div><small>大海火焰　 /　 作品选集</small><h2>走进作品</h2></div><a class="pill" href="#all">查全部项目　↗</a></div>
+<div class="chosen-heading"><div><small>大海火焰　 /　 作品选集</small><h2>走进作品</h2></div><a class="pill" href="#projects">项目分类　↗</a></div>
 <div class="display-grid">
 <a href="book/index.html" class="spot books"><img loading="lazy" src="sea/library.webp" alt=""><span>翻阅作品集</span><strong>小说与书稿</strong></a>
-<a href="#cabin" class="spot"><img loading="lazy" src="sea/shelf.webp" alt=""><span>打开一款工具</span><strong>应用书架</strong></a>
+<a href="#projects/apps" class="spot"><img loading="lazy" src="sea/shelf.webp" alt=""><span>打开一款工具</span><strong>App 专区</strong></a>
 <a href="shop/index.html" class="spot"><img loading="lazy" src="sea/shop.webp" alt=""><span>三维空间构想</span><strong>文化体验书店</strong></a>
 <a href="listen/index.html" class="spot"><img loading="lazy" src="covers/music.jpg" alt=""><span>选择曲目</span><strong>音乐</strong></a>
 <a href="cinema/index.html" class="spot"><img loading="lazy" src="media/film.jpg" alt=""><span>看片单</span><strong>影像与 MV</strong></a>

@@ -1,5 +1,5 @@
 // All routes into the archive use the same edges. The display mode never changes ownership.
-window.makeHarbourMap=function({source,byId,N,seq,children,near,html:h,skills,skillFor,displayLinks,reduced,hold,drawer,grid,crumb}){
+window.makeHarbourMap=function({browse,source,byId,N,seq,children,near,html:h,skills,skillFor,displayLinks,reduced,hold,drawer,grid,crumb}){
  const H=window.HarbourTree||{},M=window.LocalHoldings, paths=Object.keys(N).sort(),root=children(''),W=window.ArchiveData.works||[], F=Object.fromEntries((M?.items||[]).map(x=>[x.id,x]));
  const edges=new Map(),put=(key,v)=>{if(!edges.has(key))edges.set(key,[]);edges.get(key).push(v)},get=key=>edges.get(key)||[];
  const belongs=(r,k)=>r===k||r.startsWith(k+'.');
@@ -95,9 +95,9 @@ window.makeHarbourMap=function({source,byId,N,seq,children,near,html:h,skills,sk
   let g=study?btn('p/'+study.id,'六块学习回查')+btn('net/'+study.id,'能力对应关系'):btn('p/'+x.id,'查看记录');
   return list(pub.map(proj).join(''),'相关项目与作品')+records(get('down'+x.id),'下属记录')+attachments(x)+list(g,study?'学习与能力':'学习归属待核')
  }
- function outline(label,k,tag,right,picture='',controls='',cls=''){
+ function outline(label,k,tag,right,picture='',controls='',cls='',chain=null){
   const levels=seq(k),isBranch=cls==='level',parent=levels.slice(0,isBranch?-1:levels.length);
-  const row=`<div class="rootrail"><a href="#atlas" class="strand treehome"><i></i>大海火焰</a>${parent.map(z=>`<a class="strand" data-route="${z}" href="#tree/${z}"><i></i>${h(N[z])}</a>`).join('')}</div>`;
+  const row=chain?`<div class="rootrail"><a href="#atlas" class="strand treehome"><i></i>大海火焰</a>${chain.map(([key,name])=>`<a class="strand" href="#${key}"><i></i>${h(name)}</a>`).join('')}</div>`:`<div class="rootrail"><a href="#atlas" class="strand treehome"><i></i>大海火焰</a>${parent.map(z=>`<a class="strand" data-route="${z}" href="#tree/${z}"><i></i>${h(N[z])}</a>`).join('')}</div>`;
   const shell=`<section class="realm ${cls}" data-at="${k}">
     <svg class="twines" aria-hidden="true"></svg>
     <div class="approach"><div class="watertitle">所属路径</div>${row}</div>
@@ -112,9 +112,12 @@ window.makeHarbourMap=function({source,byId,N,seq,children,near,html:h,skills,sk
  function drawProject(x){
    const k=x.paths.includes(state.via)?state.via:x.paths[0];
    state.via=k;
-   const dest=displayLinks[x.id]||x.link, actionName=({campus:'进入三维书店',music:'听音乐',shelf:'翻开作品集',fold:'看实机录像',ai:'播放系统演示',linggan:'进入灵感',film:'打开放映室',eq:'试做一道题'})[x.id]||'查看项目';
+   const dest=displayLinks[x.id]||x.link, actionName=({kanji:'试用汉字词卡',linggan:'打开灵感 App',campus:'进入三维书店',music:'听音乐',shelf:'翻开作品集',fold:'看实机录像',ai:'播放系统演示',film:'打开放映室',eq:'试做一道题'})[x.id]||'查看项目';
    let ct=`<div class="controls">${dest?action(x.id,dest,actionName):'<button class="prime" data-notes>查看内容　↓</button>'}${dest&&x.link!==dest?`<a href="${h(x.link)}">原项目　↗</a>`:''}</div>`;
-   return junctions(x.paths,k)+outline(x.n,k,x.kind+'　·　'+(x.stage||x.s||''),family(x,k),x.img,ct,'object')
+   const chain=browse.path(x.id,state.medium);
+   const types=state.medium&&chain.length;
+   const way=types?'<div class="typepath"><b>按类型浏览</b><button data-domains>查看所属领域与学习路径　→</button></div>':chain.length?'<div class="typepath">'+chain.map(([key,n])=>`<a href="#${key}">${h(n)}</a>`).join('<i>›</i>')+'</div>':'';
+   return way+(types?'':junctions(x.paths,k))+outline(browse.label(x.id),k,x.kind+'　·　'+(x.stage||x.s||''),family(x,k),x.img,ct,'object'+(types?' bymedium':''),types?chain:null)
  }
  function about(t,k){
    if(t==='tree')return outline(N[k],k,'第 '+seq(k).length+' 级　·　'+k,publicBranch(k),'',`<a class="climb" href="#${k.includes('.')?'tree/'+k.substring(0,k.lastIndexOf('.')):'atlas'}">↑　上一级</a>`,'level');
@@ -224,24 +227,32 @@ window.makeHarbourMap=function({source,byId,N,seq,children,near,html:h,skills,sk
     const old=hold.querySelector('.summary'),body=document.createElement('div');body.className='description';
     old.querySelector('h2')?.remove();old.querySelector('.controls')?.remove();
     while(old.firstChild)body.appendChild(old.firstChild);
+    const tail=body.querySelectorAll('.crumb, h3:last-of-type, .row');
+    if(tail.length){const det=document.createElement('details');det.innerHTML='<summary>查看其他归属与相关项目</summary>';for(const el of tail)det.appendChild(el);body.append(det)}
     old.innerHTML=about(m,k);old.appendChild(body);
    } else if(tree){
     const below=document.createElement('div');below.className='description listings';
     hold.querySelector('h2')?.remove();
     while(top.nextElementSibling)below.appendChild(top.nextElementSibling);
     top.insertAdjacentHTML('afterend',about(m,k));
-    if(below.querySelector('#rows')){below.insertAdjacentHTML('afterbegin','<div class="cataloglabel">本分支项目索引</div>');hold.appendChild(below)}
+    if(below.querySelector('#rows')){const details=document.createElement('details');details.innerHTML='<summary>本分支项目索引　·　展开检索</summary>';while(below.firstChild)details.append(below.firstChild);below.append(details);hold.appendChild(below)}
    } else top.insertAdjacentHTML('afterend',about(m,k));
    if(was&&s.restore)hold.querySelector('.realm')?.classList.add('quick');
  }
  function ready(){
    const v=hold.querySelector('.realm');
    if(!v){if(state.mode==='atlas')viewport();return}
+   const change=hold.querySelector('[data-domains]');
+   if(change)change.onclick=()=>{
+     const scope=hold.querySelector('.summary');
+     state.medium=null;scope.querySelector('.typepath').remove();
+     v.outerHTML=about(state.mode,state.key);observer?.disconnect();ready();document.dispatchEvent(new CustomEvent('harbour',{detail:{id:state.key}}));history.replaceState({...history.state,...snap()},'',location.href);
+   };
    const n=hold.querySelector('[data-notes]');if(n)n.onclick=()=>hold.querySelector('.description')?.scrollIntoView({behavior:reduced?'instant':'smooth'});
    for(const b of hold.querySelectorAll('[data-via]'))b.onclick=()=>{
      const {mode,key}=state;state.via=b.dataset.via;const target=b.dataset.via;
      const s=hold.querySelector('.summary')||hold;
-     s.querySelector('.passages')?.remove();v.outerHTML=about(mode,key);
+     s.querySelector('.passages')?.remove();s.querySelector('.typepath')?.remove();v.outerHTML=about(mode,key);
      observer?.disconnect();ready();document.dispatchEvent(new CustomEvent('harbour',{detail:{id:mode==='piece'?key:''}}));
      hold.querySelector('[data-via="'+target+'"]')?.focus({preventScroll:true});history.replaceState({...history.state,...snap()},'',location.href)
    };

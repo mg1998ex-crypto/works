@@ -118,3 +118,7 @@ footer{padding-right:235px}
  footer{margin-bottom:16px}
 }
 
+
+/* The float stays inside the deck. Never intercept playback or links. */
+#drift{position:absolute;width:122%;height:110%;left:-11%;top:-5%;pointer-events:none;z-index:1}
+.player{isolation:isolate;position:relative}

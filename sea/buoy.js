@@ -25,6 +25,7 @@ locate.addEventListener('click',e=>{
  if(old&&/^#leaf\/\d+$/.test(new URL(start.url).hash))url.hash=new URL(start.url).hash;
  url.search='?embedded=1';
  if(old&&start.via&&/^[0-9.]+$/.test(start.via))url.searchParams.set('via',start.via);
+ if(old&&['works','ideas','projects'].includes(start.medium))url.searchParams.set('medium',start.medium);
  frame.src=url.href;
  document.querySelectorAll('audio,video').forEach(m=>m.pause());
  const finish=()=>{removeEventListener('message',relay);root.close();root.remove();locate.focus({preventScroll:true})};
