@@ -10,6 +10,17 @@
 <link rel="stylesheet" href="room.css">
 </head>
 <body>
+<script>
+/* Capture the first intent while the lightweight reader loads. */
+window.entrancePending = null;
+document.addEventListener('click',function(e){
+ const b=e.target.closest('#enter,#flat,#retrieve,[data-plan]');
+ if(!b||window.readerReady)return;
+ window.entrancePending=b;
+ const status=document.getElementById('load');
+ if(status)status.textContent='正在取出导览，请稍候…';
+},true);
+</script>
 <main id="world" class="map">
   <canvas id="walk" aria-label="三维书店。拖动查看方向，方向键或 W A S D 移动，点击书架选书。" tabindex="0"></canvas>
   <div id="shade"></div>
@@ -45,8 +56,9 @@
   <aside id="panel" hidden aria-label="读书会"><button id="close" aria-label="收起阅读卡">×</button><div id="leaf"></div></aside>
   <output id="say" aria-live="polite"></output>
 </main>
+<script src="read.js" onerror="document.querySelector('#load').innerHTML='导览暂不可用。请刷新或点上方项目原页。'"></script>
 <script defer src="three.js"></script>
 <script defer src="scene.js"></script>
-<script defer src="read.js"></script>
+
 <script src="../sea/buoy.js" data-key="campus"></script></body>
 </html>

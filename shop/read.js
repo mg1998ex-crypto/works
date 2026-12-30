@@ -50,7 +50,10 @@
   spot=id;persist();if(mode==='room')studio.go(id,selection+1);
   update()
  }
+ let wantsTour=false;
  function begin(id,toFlat=false){
+  wantsTour=!toFlat && document.readyState!=='complete' && (!window.THREE||!window.openStudio);
+  if(wantsTour){toFlat=true;say('先看平面导览，三维画面正在加载。')}
   if(!panel.hidden)hide();
   if(!toFlat&&!failed&&!studio)try{studio=openStudio($('#walk'),pick,()=>{failed=true;begin(spot,true);say('三维画面暂不可用，已切换到平面导览。')})}catch(e){failed=true}
   mode=toFlat||failed?'flat':'room';
@@ -60,6 +63,10 @@
   arrive(id);scrollTo(0,0);
   if(!toFlat&&failed)say('浏览器暂不支持三维漫游，已切换为平面导览。')
  }
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(wantsTour&&window.THREE&&window.openStudio&&mode==='flat'&&panel.hidden&&chapter===0){begin(spot);put('#say','')}
+  else if(wantsTour)say(window.THREE&&window.openStudio?'三维已就绪，随时可以切换。':'三维暂不可用，请继续平面导览。')
+ });
  function pick(id){
   if(id===4||id===5){
     if(first<0){arrive(4);show();return}
@@ -119,5 +126,8 @@
  $('#close').onclick=hide;task.onclick=()=>{const v=[0,0,selection+1,4,3,3,selection+1][chapter];if(chapter>=2&&spot!==v)arrive(v);show()};
  all('[data-plan],[data-stop]').forEach(b=>b.onclick=()=>{const n=+(b.dataset.plan||b.dataset.stop);if(mode==='map')begin(n);else{if(!panel.hidden)hide();if(n===4&&chapter>=2&&chapter<5){backShelf();return}arrive(n);if(mode==='room')say(cues[n])}});
  all('[data-look]').forEach(b=>b.onclick=()=>studio?.turn(+b.dataset.look));
+ window.readerReady=true;
+ const pending=window.entrancePending;window.entrancePending=null;
+ if(pending?.isConnected)pending.click();
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide()});
 })();

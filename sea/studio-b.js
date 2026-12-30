@@ -46,14 +46,14 @@ function render({id,root,state,save}){
   const docpage=(b,p=0)=>{let a=samples[b][p];return a.src?elm('proof',image(a.src,a.label))+tag(a.label):tag(a.label)+text(a.lines.map(safe).join('<br>'))};
   switch(id){
   case 'robin':
-   return paired(leaf(tag('长篇改写稿　/　20 章')+title('第二个月亮正在升起')+dots(20,n=>n<20)+text('167,765 个正文汉字。完整改写稿待审读。')+cycle(i?'把胶片夹回书里':'抽出《走出残骸》书签'),'sb-ribbon'),
+   return paired(leaf(tag('长篇改写稿　/　20 章')+title('第二个月亮正在升起')+dots(20,n=>n<20)+text('167,765 个正文汉字。完整改写稿待审读。')+cycle(i?'收起试拍对照，回到改写稿':'对照《走出残骸》两版试拍'),'sb-ribbon'),
     ink(i?film(paired(hero('2D')+tag('二维试拍 · 15.07 秒'),hero('16∶9')+tag('真人电影风格 · 15.07 秒'),'sb-cols'))+text('同一场景，两个版本。只列试拍记录，原片未公开。'):elm('moon','<i></i><i></i><i></i>')+tag('镜头实验　/　走出残骸')));
   case 'machine':{
    const spans=[0,70,146,222,298,365],limit=spans[i+1]-spans[i],num=spans[i]+1+Math.min(k,limit-1);
    const parts=spans.slice(0,-1).map((v,n)=>[v+1,spans[n+1]].join(' — '));
    const nav=row(btn('‹',{k:(num-spans[i]+limit-2)%limit},'sb-nav',false,'上一章')+tag('第 '+num+' 章')+btn('›',{k:(num-spans[i])%limit},'sb-nav',false,'下一章'));
    return paired(ink(tag('五部 · 四十八卷 · 三百六十五章')+elm('strips',['第一部','第二部','第三部','第四部','第五部'].map((t,n)=>btn(t,{i:n,j:0,k:0},'sb-strip',i===n)).join(''))),
-    pane(j?'修订稿　/　800,646 字':'修订目录　/　第'+(i+1)+'部',parts[i]+' 章',j?'以上章次可以从修订本目录核对。初版改动细节尚未公开。':'五部按全书章号连续编排。分卷对应关系未开放。',nav+cycle(j?'合起修订页':'核对稿次',2,'j')))}
+    pane(j?'修订稿　/　800,646 字':'修订目录　/　第'+(i+1)+'部',parts[i]+' 章',j?'以上章次可以从修订本目录核对。初版改动细节尚未公开。':'五部按全书章号连续编排。分卷对应关系未开放。',nav+cycle(j?'返回各部目录':'查看修订本字数与章次',2,'j')))}
   case 'wind':{
    let a=['候选稿','另一编排'];
    return sketch('白风历险记　/　两种独立的章次',paired(...a.map((label,n)=>btn(tag(label)+hero(n?'136':'42')+text(n?'输出单元':'章'),{i:n},'sb-bound',i===n))),leaf(i?title('序章 1　＋　前篇 6　＋　正文 129')+dots(136,n=>n<7,17)+text('前七个单元单列。其余一百二十九章按本稿目录计算。'):title('42 章候选稿')+dots(42,()=>true,14)+text('两套稿本各有自己的目录，均待审改，章数不合计。')))}

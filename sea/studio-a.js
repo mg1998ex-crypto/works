@@ -75,14 +75,14 @@ function render({id,x,root,state,save}){
    if(id==='verbs'){
      const [a,b,c,d]=[['読みます','読む','よむ','读'],['食べます','食べる','たべる','吃'],['出ます','出る','でる','出去']][i];
      const face=(t,n,reveal)=>pane(t,reveal?big(n):'<span class="sa-hide">先想一想</span>');
-     display(`${tag('回忆练习　/　自编')}<div class="sa-split">${face('礼貌形',a,!s.reverse||s.see)}${face('辞书形',b,s.reverse||s.see)}</div>${line(s.see?c+'　·　'+d:'用已知的一边，说出另一种形式。')}${row(btn(s.see?'遮住答案':'揭开答案',()=>go({see:!s.see})),btn('反向复问',()=>go({reverse:!s.reverse,see:false})),btn('换一词',()=>go({i:(i+1)%3,see:false})))}`,'sa-paper');return;
+     display(`${tag('双面回忆　/　遮住一面，试说另一面')}<div class="sa-split">${face('礼貌形',a,!s.reverse||s.see)}${face('辞书形',b,s.reverse||s.see)}</div>${line(s.see?c+'　·　'+d:'用已知的一边，说出另一种形式。')}${row(btn(s.see?'遮住答案':'揭开答案',()=>go({see:!s.see})),btn('反向复问',()=>go({reverse:!s.reverse,see:false})),btn('换一词',()=>go({i:(i+1)%3,see:false})))}`,'sa-paper');return;
    }
    if(id==='train'||id==='n5'){
       const exam=id==='n5';
       const [prompt,stem,options,answer,detail]=exam?[['毎朝、七時（　）起きます。','',['に','を','で'],0,'「七時」是起床的具体时刻，用 に。'],['駅（　）新聞を買います。','',['へ','で','と'],1,'买报纸的动作发生在车站，用 で。']][i]:
       [['動詞　·　書く → て形','書',['って','いて','して'],1,'書く 的词尾 く 变为 いて。'],['い形容詞　·　寒い → 过去式','寒',['いでした','かった','くて'],1,'去掉 い，接 かった。']][i];
       const labels=exam?['卷 A · 67 题','卷 B · 91 题']:['动词','形容词'],selected=s.choice,miss=s.miss||{};
-      display(tag(exam?'原卷规模　/　以下为单独自编的例题':'变形练习　/　自编')+row(...labels.map((n,z)=>btn(n,()=>go({i:z,choice:null}),z===i)))+pane(exam?'助词填空':'只观察词尾',plate(prompt)+(!exam?big(stem+'<em>'+(options[selected]||'＿＿')+'</em>'):''))+row(...options.map((opt,z)=>btn(opt,()=>go({choice:z,miss:z===answer?miss:{...miss,[i]:1}}),z===selected)))+line((selected==null?'选一个答案':(selected===answer?'✓ 选对了。':'再想一想。')+detail)+(!exam&&Object.keys(miss).length?'　回看 · '+Object.keys(miss).map(z=>labels[z]).join('、'):'')),'sa-paper');return;
+      display(tag(exam?'原卷规模　/　以下为单独自编的例题':'拼合词尾　/　自编练习')+row(...labels.map((n,z)=>btn(n,()=>go({i:z,choice:null}),z===i)))+pane(exam?'助词填空':'保留词干，选出右侧缺少的词尾',plate(prompt)+(!exam?big('<span class="sa-stem">'+stem+'</span><em class="sa-ending">'+(options[selected]||'？')+'</em>'):''))+row(...options.map((opt,z)=>btn(opt,()=>go({choice:z,miss:z===answer?miss:{...miss,[i]:1}}),z===selected)))+line((selected==null?'选一个答案':(selected===answer?'✓ 选对了。':'再想一想。')+detail)+(!exam&&Object.keys(miss).length?'　回看 · '+Object.keys(miss).map(z=>labels[z]).join('、'):'')),'sa-paper');return;
    }
    if(id==='listen'){
      const seq=i?['04','05','06']:['01','02','03'],first=s.a||0,last=s.b??2,pos=Math.min(Math.max(j,first),last),skip=s.sk||{},order=seq.filter((v,z)=>z>=first&&z<=last&&!skip[v]);
