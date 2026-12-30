@@ -96,9 +96,6 @@
 .reel-landscape .folioVisual{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#102333 5%,var(--tint) 68%,#101d2a)}
 .reel-landscape .folioVisual svg{width:108%;height:110%;position:absolute;bottom:0;left:-4%;overflow:visible}
 .reel-landscape .folioVisual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a111cf7,#182231c4 31%,transparent 75%)}
-.farSide{transform:translateY(calc(var(--undertow)*-48px + var(--pass)*15px))}
-.headland{transform:translate(calc(var(--undertow)*20px),calc(var(--pass)*14px))}
-.foreshore{transform:translate(calc(var(--pass)*-45px),calc(var(--undertow)*36px - var(--pass)*30px))}
 .folioSceneName{position:absolute;right:4%;bottom:5%;z-index:1;font:15px var(--s);letter-spacing:.28em;color:#f9ddb1}
 .reel-landscape .folioStory{padding-left:4vw;grid-column:1/3;width:min(53%,630px);text-shadow:0 1px 14px #07111a}
 .reel-diagram .folioVisual{background:radial-gradient(ellipse,#2d555869,transparent 68%),radial-gradient(#a2cdde30 1px,transparent 1px) 0 0/18px 18px}
@@ -183,17 +180,6 @@
 .folioLoupe.actual .loupeBody img{width:max(940px,125vw);max-width:none;max-height:none;flex:none}
 .folioLoupe :focus-visible{outline:2px solid #fdd78a;outline-offset:-2px}
 @media(max-width:600px){.folioLoupe header button{font-size:13px;padding:7px 11px}.folioZoom{padding:6px 10px;font-size:12px}}
-.reel-landscape .farSide{transform:translateY(calc(var(--undertow)*-42px + var(--pass)*14px))}
-.reel-landscape .inkDetail{transform:translateY(calc(var(--undertow)*16px - var(--pass)*10px))}
-.reel-landscape .skiff{transform:translateX(calc(64px * var(--pass)))}
-.reel-landscape .downpour{transform:translateY(calc(var(--pass)*60px - 35px))}
-.reel-landscape .gusts{transform:translateX(calc(var(--pass)*88px - 33px))}
-.reel-landscape .portal{transform-origin:346px 123px;transform:scaleX(calc(1 - var(--emerge)*.8))}
-.reel-landscape .lights{transform:translateY(calc(39px - var(--pass)*66px))}
-.reel-landscape[data-score="wind"] .farSide{opacity:.52}
-.reel-landscape[data-score="machine"] .farSide{opacity:.36}
-.reel-landscape[data-score="rain"] .farSide{opacity:.26}
-.reel-landscape[data-score="port"] .farSide{transform:translate(90px,50px) scale(.8)}
 .hasStudio .tideIntro:is([data-kind=video],[data-kind=games],[data-kind=novels]) .studioStage{box-shadow:0 20px 65px -21px #000b}
 @media(min-width:860px){
  .hasStudio .tideIntro:is([data-kind=video],[data-kind=games],[data-kind=novels]){max-width:1500px}
@@ -201,3 +187,95 @@
  .hasStudio .tideIntro[data-kind=systems] .tideHead h1{font-family:system-ui;font-weight:550;letter-spacing:.025em}
  .hasStudio .tideIntro[data-kind=music] .tideHead h1{color:#ffdfcc}
 }
+
+.reel-landscape .f13-orbit{transform:rotate(calc(var(--pass)*52deg - var(--undertow)*25deg))}
+.reel-landscape .f13-index{translate:0 calc((var(--pass) - var(--emerge)) * var(--rise))}
+.reel-landscape .f13-cards{transform:translateX(calc(var(--emerge) * var(--spread))) rotate(calc(var(--angle) * var(--emerge)))}
+.reel-landscape .f13-hand{transform:rotate(calc(210deg * var(--fold) + 120deg * var(--pass)))}
+.reel-landscape .f13-pane{transform:translateY(calc((var(--undertow) - var(--pass)) * var(--delay)))}
+.reel-landscape .folioVisual svg{pointer-events:none}
+.reel-landscape .folioStory{position:relative;z-index:2}
+.folioPlate.waitingForPlate{min-height:112px}
+.folioPlate.waitingForPlate img{visibility:hidden}
+.folioPlate .plateStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;background:#132432f2;color:#fcf0d7;font:14px/1.55 system-ui;z-index:3;pointer-events:none;padding:8px;overflow:hidden}
+.folioPlate .plateStatus:before{content:"";display:block;margin:auto;width:26px;height:26px;border-radius:50%;border:1px solid #8ba3b7;border-top:2px solid #fdd796}
+@media(prefers-reduced-motion:no-preference){.plateStatus:before{animation:plateSpin 1.2s linear infinite}}
+@keyframes plateSpin{to{transform:rotate(360deg)}}
+.folioPlate .plateLost{background:#0f2131;padding:16px}
+.folioPlate .plateRetry{display:block;margin:10px auto 0;padding:7px 14px;min-height:44px;color:#ffdca7;border:1px solid #f5d69299;border-radius:5px}
+@media(max-width:859px){
+ .reel-landscape .folioVisual svg{-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+ .reel-landscape .folioVisual{background:linear-gradient(#112435,#152a3b 76%,#0a151b)}
+ .reel-landscape .folioSceneName{font-size:11px;padding:2px 6px;border-radius:3px;background:#0a1729a8}
+}
+
+
+/* Illustration movement is derived from reading progress only. */
+.reel-landscape .s13-cloud{transform:translate(calc(18px * var(--pass)),calc(11px * var(--undertow)))}
+.reel-landscape .s13-wreck{transform:translateY(calc(6px * var(--undertow)))}
+.reel-landscape .s13-canvas{transform-origin:407px 118px;transform:skewX(calc(6deg * var(--undertow) - 3deg * var(--pass)))}
+.reel-landscape .s13-break{transform:translate(calc(-37px * var(--pass)),calc(13px * var(--undertow) - 7px * var(--pass)))}
+.reel-landscape .s13-draft{transform:translateX(calc(65px * var(--pass) - 39px * var(--undertow)));opacity:calc(.55 + .4 * var(--emerge))}
+.reel-landscape .s13-leaves{transform-origin:381px 218px;transform:translate(calc(61px * var(--pass) - 44px * var(--undertow)),calc(41px * var(--undertow) - 31px * var(--pass))) rotate(calc(13deg * var(--undertow)))}
+.reel-landscape .s13-leaf{transform-origin:383px 231px;transform:skewX(calc(32deg * var(--undertow) - 16deg * var(--pass)))}
+.reel-landscape .s13-grass{transform-origin:0 245px;transform:skewX(calc(-17deg * var(--fold))) translateX(calc(-18px * var(--pass)))}
+.reel-landscape .s13-mist{transform:translate(calc(-24px * var(--pass)),calc(66px * var(--pass)))}
+.reel-landscape .s13-rain{transform:translate(calc(-41px * var(--pass)),calc(119px * var(--pass)))}
+.reel-landscape .s13-lamp{transform-origin:493px 122px;transform:rotate(calc(-15deg * var(--undertow) + 8deg * var(--pass)))}
+.reel-landscape .s13-canopy{transform-origin:407px 91px;transform:scaleY(calc(.63 + .37 * var(--emerge)))}
+.reel-landscape .s13-reflections{transform:translateX(calc(12px * var(--pass)))}
+.reel-landscape .s13-beam{transform-origin:441px 90px;transform:rotate(calc(18deg * var(--fold) - 28deg * var(--pass))) scaleX(calc(.55 + .45 * var(--emerge)))}
+.reel-landscape .s13-cutter{transform-origin:334px 221px;transform:translate(calc(45px * var(--pass) - 20px * var(--undertow)),calc(-5px * var(--fold))) rotate(calc(-3deg + 6deg * var(--pass)))}
+.still .reel-landscape [class^="s13-"]{transform:none}
+@media(prefers-reduced-motion:reduce){.reel-landscape [class^="s13-"]{transform:none}}
+
+
+
+/* Every movement is a function of the folio offset; no autoplay. */
+.reel-landscape .q13-card{transform:translate(calc(var(--fan) * (22px * var(--emerge) + 14px * var(--pass))),calc(var(--undertow)*44px - var(--pass)*13px)) rotate(calc(var(--fan)*(6deg + 11deg*var(--emerge) + 6deg*var(--pass))));filter:drop-shadow(0px 7px 7px #1b061b91)}
+.reel-landscape .q13-wires{transform:translateX(calc(18px * var(--pass)));stroke-dasharray:9 3;stroke-dashoffset:calc(var(--fold)*75)}
+.reel-landscape .q13-fault{opacity:calc(.6 + .4*var(--emerge));transform:translateY(calc(15px * var(--undertow)));filter:drop-shadow(0 0 4px #ffb160)}
+.reel-landscape .q13-mist{transform:translate(calc(var(--fold)*43px - 25px),calc(var(--pass)*12px))}
+.reel-landscape .q13-academy{transform:translateY(calc(13px * var(--undertow)))}
+.reel-landscape .q13-lantern{transform:translateY(calc(12px * var(--undertow) - 27px * var(--pass))) rotate(calc(var(--dir) * (9deg*var(--fold) - 4deg)));transform-origin:0 -45px;filter:drop-shadow(0 0 7px #ffc45780)}
+.reel-landscape .q13-near{transform:translate(calc(-19px * var(--pass)),calc(24px * var(--undertow)))}
+.reel-landscape .q13-lid{transform:translate(calc(var(--pass)*-29px - var(--emerge)*8px),calc(var(--undertow)*23px - var(--pass)*28px)) rotate(calc(-4deg*var(--fold)));transform-origin:380px 80px}
+.reel-landscape .q13-elixir{transform:translateY(calc(29px * var(--undertow) - var(--pass)*18px));filter:drop-shadow(0 0 13px #ffb143)}
+.reel-landscape .q13-heat{transform:translateY(calc(-28px * var(--pass)));filter:drop-shadow(0 0 8px #ff932380)}
+.reel-landscape .q13-city{transform:translateY(calc(22px * var(--fold)))}
+.reel-landscape .q13-phone{transform-origin:394px 264px;transform:translateY(calc(38px*var(--undertow) - 17px*var(--pass))) rotate(calc(8deg * var(--undertow) - var(--pass)*9deg))}
+.reel-landscape .q13-alert{transform:translate(calc(-19px*var(--emerge)),calc(37px*var(--undertow) - 13px*var(--pass)));filter:drop-shadow(0 5px 3px #03152380)}
+.reel-landscape .q13-trace{stroke-dasharray:1;stroke-dashoffset:calc(.7 - .7*var(--emerge))}
+.reel-landscape .q13-vessel{transform-origin:380px 178px;transform:translate(calc(12px * var(--pass)),calc(20px * var(--undertow) - 10px*var(--pass))) rotate(calc(5deg * var(--undertow) - 4deg * var(--pass)))}
+.reel-landscape .q13-water{stroke-dashoffset:calc(-120 * var(--fold))}
+.reel-landscape .q13-door{transform-origin:330px 128px;transform:scaleX(calc(.99 - .12*var(--fold) - .14*var(--pass)))}
+.reel-landscape .q13-shaft{transform-origin:405px 227px;transform:scaleY(calc(.66 + .34*var(--emerge)))}
+.reel-landscape .q13-note{transform-origin:390px 246px;transform:translate(calc(-25px*var(--pass)),calc(-27px * var(--undertow) + 33px * var(--pass))) rotate(calc(8deg * var(--pass)));filter:drop-shadow(0 4px 4px #421d176e)}
+@media(prefers-reduced-motion:reduce){.reel-landscape [class^="q13-"]{--fold:1;--pass:.3;--emerge:1;--undertow:0}}
+.still .reel-landscape [class^="q13-"]{--fold:1;--pass:.3;--emerge:1;--undertow:0}
+
+
+
+/* Each wheel turns on its own translated origin. All four plates scrub in both directions. */
+.reel-landscape .g13-under{transform:translate(calc(-8px * var(--fold)),calc(-15px * var(--undertow) + 9px * var(--pass)))}
+.reel-landscape .g13-front{transform:translate(calc(-27px * var(--pass)),calc(23px * var(--undertow) - 15px * var(--pass)))}
+.reel-landscape .g13-turret{transform-origin:390px 171px;transform:rotate(calc(var(--fold) * -20deg))}
+.reel-landscape .g13-drive{transform:rotate(calc(90deg * var(--emerge) + 60deg * var(--pass)))}
+.reel-landscape .g13-turn-up{transform:rotate(calc(-198deg * var(--emerge) - 132deg * var(--pass)))}
+.reel-landscape .g13-turn-right{transform:rotate(calc(-165deg * var(--emerge) - 110deg * var(--pass)))}
+.reel-landscape .g13-cogtop{transform:translateY(calc(-56px * var(--undertow)))}
+.reel-landscape .g13-cogbottom{transform:translateY(calc(62px * var(--undertow)))}
+.reel-landscape .g13-cogright{transform:translateX(calc(75px * var(--undertow)))}
+.reel-landscape .g13-sight{transform-origin:390px 171px;transform:scale(calc(1 + var(--undertow)*1.3));opacity:calc(.4 + var(--emerge)*.6);filter:drop-shadow(0 0 4px #ff3c25)}
+.reel-landscape .g13-rain{transform:translate(calc(-21px * var(--pass)),calc(55px * var(--pass)))}
+.reel-landscape .g13-cyan{transform:translateX(calc(58px * var(--fold)));filter:drop-shadow(0 0 4px #0bcaff)}
+.reel-landscape .g13-rose{transform:translateX(calc(-66px * var(--fold)));filter:drop-shadow(0 0 4px #ff278d)}
+.reel-landscape .g13-parcel{--parcel:calc(.43 * var(--emerge) + .57 * var(--pass));transform:translate(calc(128px * var(--parcel)), calc(125px * var(--parcel))) rotate(calc(-8deg + 16deg * var(--parcel)));filter:drop-shadow(3px 9px 7px #0a0a2cba)}
+.reel-landscape .g13-dust{transform:translate(calc(18px * var(--pass)),calc(-32px * var(--fold)))}
+.reel-landscape .g13-steel{transform-origin:481px 239px;transform:rotate(calc(var(--undertow) * 2deg))}
+.reel-landscape .g13-hoist{transform-origin:381px 84px;transform:translateY(calc(10px * var(--undertow) - 32px * var(--pass))) rotate(calc(5deg * var(--undertow) - 4deg * var(--pass)))}
+.reel-landscape .g13-rays{transform-origin:400px 123px;transform:scaleX(calc(.7 + var(--emerge) * .3 + var(--pass)*.5));opacity:calc(.48 + .52 * var(--emerge))}
+.reel-landscape .g13-temple{transform:translateX(calc(-5px * var(--undertow) + 12px * var(--emerge) + 18px * var(--pass)))}
+.reel-landscape .g13-shard{transform-origin:400px 151px;transform:translateY(calc(20px * var(--undertow) - 16px * var(--pass))) rotate(calc(27deg * var(--undertow)));filter:drop-shadow(0 0 9px #f2dc8bc4)}
+.reel-landscape .g13-motes{transform:translate(calc(-12px * var(--pass)),calc(23px * var(--undertow) - 50px * var(--pass)))}
+
