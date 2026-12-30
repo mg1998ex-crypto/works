@@ -5,7 +5,7 @@
 <title>大海火焰 · 作品与探索</title>
 <meta name="description" content="从一艘书船出发，循着群岛与星图走进大海火焰的创作和学习。读小说、听歌、看实机录像，体验日语工具与文化书店。">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="sea/water.css">
-<script defer src="catalog9.js"></script><script defer src="sea/branches.js"></script><link rel="stylesheet" href="notes/notes.css"><script defer src="notes/notes.js"></script><script defer src="sea/wake.js"></script>
+<script defer src="catalog9.js"></script><script defer src="sea/branches.js"></script><link rel="stylesheet" href="notes/notes.css"><script defer src="notes/notes.js"></script><link rel="stylesheet" href="sea/voyage.css"><link rel="stylesheet" href="sea/map.css"><script defer src="sea/voyage.js"></script><script defer src="sea/outline.js"></script><script defer src="sea/map.js"></script><script defer src="sea/wake.js"></script>
 </head>
 <body class="day">
 <script>
@@ -19,7 +19,7 @@ document.addEventListener('error',function(e){const a=e.target;if(a.tagName==='I
 addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#islands a'))safeHarbour()});
 </script>
 <header id="mast"><a class="logo" href="#sail"><img width="38" height="38" src="mark.svg" alt=""><span>大海火焰</span></a>
-<nav aria-label="主导航"><a href="#map">世界海图</a><a href="#constellation">能力星图</a><a href="#chosen">代表作</a><a href="#works">成果库</a><a href="#ideas">灵感库</a><a href="#timeline">时间轴</a></nav>
+<nav aria-label="主导航"><a href="#map">世界海图</a><a href="#atlas">结构总图</a><a href="#constellation">能力星图</a><a href="#chosen">代表作</a><a href="#works">成果库</a><a href="#ideas">灵感库</a><a href="#timeline">时间轴</a></nav>
 <div class="tools"><a class="look" href="#find" aria-label="搜索项目"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.3"/><path d="M15.5 15.5L22 22"/></svg><span>搜索</span></a><a href="#menu" class="menub" aria-label="全站目录"><i></i></a></div></header>
 <main>
 <div id="ocean"><div id="theatre">
@@ -43,11 +43,11 @@ addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#isla
 </section>
 <section class="frame world" id="map" aria-label="世界海图" inert>
 <picture><source media="(max-width:760px)" srcset="sea/map-s.webp"><img class="photo" src="sea/map.webp" loading="lazy" alt=""></picture>
-<div id="islands"></div><div class="map-label"><small>世界海图</small><span>选择一座岛屿</span></div>
+<div id="islands"></div><a href="#atlas" class="map-label"><small>世界海图</small><span>结构总图　↗</span></a>
 </section>
 <canvas id="air" aria-hidden="true"></canvas>
 <div class="cross"><div id="steps"></div><button id="autoRide">▷ 自动航行</button></div>
-<footer id="waterline"><a href="#sail" id="prev">↑ 返回</a><a class="moving" href="#deck" id="next">下滑启航　↓</a><a class="fast" href="#all">全部项目　↗</a></footer>
+<footer id="waterline"><a href="#sail" id="prev">↑ 返回</a><a class="moving" href="#deck" id="next">下滑启航　↓</a><a class="fast" href="#atlas">结构总图　↗</a></footer>
 </div></div>
 <section id="chosen">
 <div class="chosen-heading"><div><small>大海火焰　 /　 作品选集</small><h2>走进作品</h2></div><a class="pill" href="#all">查全部项目　↗</a></div>
@@ -63,7 +63,7 @@ addEventListener('DOMContentLoaded',function(){if(!document.querySelector('#isla
 <a href="fashion/index.html" class="spot"><img loading="lazy" src="covers/fashion.jpg" alt=""><span>看搭配细节</span><strong>穿搭图鉴</strong></a>
 <a href="eq/index.html" class="spot"><img loading="lazy" src="covers/eq.jpg" alt=""><span>试一道题</span><strong>情商练习</strong></a>
 </div>
-<div class="harbour"><a href="about/index.html">关于大海火焰　↗</a><a href="archive/index.html">原作品档案　↗</a><a href="#sail">回到海面　↑</a></div>
+<div class="harbour"><a href="#atlas">结构总图　↗</a><a href="about/index.html">关于大海火焰　↗</a><a href="archive/index.html">原作品档案　↗</a><a href="#sail">回到海面　↑</a></div>
 </section>
 </main>
 <dialog id="drawer" aria-label="作品导航"><div id="hold"></div></dialog>

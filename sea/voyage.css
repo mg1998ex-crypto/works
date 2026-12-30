@@ -1,0 +1,38 @@
+/* The navigable document stays in the foreground. Its four original paintings
+   remain the complete fallback for slow images, still mode and canvas failure. */
+#theatre .voy-layer {position:absolute; inset:0; pointer-events:none; visibility:hidden; width:100%; height:100%; z-index:0; user-select:none}
+#theatre.in-voyage .voy-layer {visibility:visible}
+#theatre.in-voyage .frame {background:transparent;opacity:1!important}
+#theatre.in-voyage .frame .photo,#theatre.in-voyage #air {visibility:hidden;will-change:auto}
+#theatre.in-voyage .frame:before {opacity:var(--voyveil,1)}
+#theatre.in-voyage .sky {opacity:var(--voyveil,1)}
+#theatre.in-voyage .title {opacity:var(--voycopy,1)}
+#theatre.in-voyage .inscription {opacity:var(--voycopy,1);translate:0 var(--voyline,0px)}
+#theatre.in-voyage .birds {translate:calc(var(--d) * -12vw) calc(var(--d) * -14vh);opacity:calc(var(--voycopy,1)*.65)}
+#theatre.in-voyage .chart .intro {translate:0 var(--voyline,0px);opacity:var(--voycopy,1)}
+#theatre.in-voyage .signal {translate:var(--voyx,0px) var(--voyy,0px)}
+#theatre.in-voyage #stars path {stroke-dasharray:1;stroke-dashoffset:var(--voydash,0);opacity:var(--voylinks,1)}
+#theatre.in-voyage #stars .star {scale:var(--voyscale,1);transform-origin:0 0;opacity:var(--voyink,1)}
+#theatre.in-voyage #islands .area {translate:0 var(--voyline,0px);opacity:var(--voyink,1)}
+#theatre.in-voyage #islands svg {opacity:var(--voylinks,1)}
+#theatre.in-voyage .map-label {opacity:var(--voycopy,1)}
+#theatre.in-voyage .voy-sea {transform-origin:50% 45%}
+#theatre.in-voyage .voy-sky {z-index:0}
+#theatre.in-voyage .voy-wind {z-index:0}
+#theatre.in-voyage .frame[data-active=no] {visibility:hidden!important}
+#theatre.in-voyage .frame[data-active=yes] {visibility:visible!important}
+@media (prefers-reduced-motion: reduce){#theatre .voy-layer{display:none}}
+#theatre.in-voyage .frame[data-active=no] {opacity:0!important}
+#theatre.in-voyage .title:before {content:"";position:absolute;inset:-32% -36%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse,#e3f3ffff 5%,#e3f3ffcf 39%,transparent 71%);opacity:var(--voyhalo,0)}
+#theatre.in-voyage .title {isolation:isolate}
+#theatre.in-voyage .title p{text-shadow:0 1px 3px #fff}
+#theatre.in-voyage #deck .signal.lamp{max-width:none}
+#theatre.in-voyage #deck .signal.lamp span{transform:translateX(var(--voylabel,0px))}
+body:has(#theatre.in-voyage) #mast a{transition-property:border-color,background-color,box-shadow,opacity}
+@media (max-aspect-ratio:6/5) {
+ #theatre.in-voyage .frame.start .title {transform:translateY(calc(-50% - var(--d)*6vh))}
+ #theatre.in-voyage .frame.start .sky {background:linear-gradient(#9ad5fb 0%,#caeaff 23%,#b8dfff 26.2%,#b8dfff66 30%,transparent 41%)}
+}
+@media (max-width:650px) {
+ #theatre.in-voyage .frame.start .sky {background:linear-gradient(#82c8ff 0%,#d9f2ff 25%,#b6dfff 36.3%,#b9dffe45 40%,transparent 44%)}
+}

@@ -13,14 +13,47 @@ if(old)home.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&history.length>1){e.preventDe
  if(steps>=1&&steps<25){history.go(-steps);return}
  if(location.hash||history.length>=50){location.assign(start.url);return}
  history.back()}};
-const locate=btn(id?'项目路径':'查找项目',new URL('index.html#'+(id?'piece/'+id:'all'),base));
+const locate=btn(id?'项目分支':'结构总图',new URL('index.html#'+(id?'piece/'+id:'atlas'),base));
+locate.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||!window.HTMLDialogElement)return;
+ e.preventDefault();
+ const root=document.createElement('dialog'),frame=document.createElement('iframe');
+ root.id='atlasPortal';root.setAttribute('aria-label','当前位置与所属分支');
+ root.style.cssText='position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;border:0;background:#031627;box-sizing:border-box;z-index:99999';
+ frame.style.cssText='display:block;border:none;width:100%;height:100%;margin:0';frame.title='整站结构';frame.dataset.atlasFrame='true';
+ const url=new URL(locate.href);
+ if(old&&/^#leaf\/\d+$/.test(new URL(start.url).hash))url.hash=new URL(start.url).hash;
+ url.search='?embedded=1';
+ if(old&&start.via&&/^[0-9.]+$/.test(start.via))url.searchParams.set('via',start.via);
+ frame.src=url.href;
+ document.querySelectorAll('audio,video').forEach(m=>m.pause());
+ const finish=()=>{removeEventListener('message',relay);root.close();root.remove();locate.focus({preventScroll:true})};
+ const relay=t=>{
+  if(t.source!==frame.contentWindow||!t.data)return;
+  if(t.data.type==='wake:exit')finish();
+  if(t.data.type==='wake:work'&&typeof t.data.link==='string'){
+   let go;try{go=new URL(t.data.link)}catch{return}
+   if(go.protocol!==base.protocol||go.host!==base.host||!go.pathname.startsWith(base.pathname)||!go.pathname.endsWith('.html'))return;
+   finish();if(go.href!==location.href)location.assign(go.href)
+  }
+ };
+ addEventListener('message',relay);
+ root.oncancel=ev=>{ev.preventDefault();finish()};
+ root.append(frame);document.body.append(root);root.showModal();
+ root.style.setProperty('display','block','important');root.style.setProperty('overflow','hidden','important');
+ frame.style.cssText='position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;max-width:none!important;max-height:none!important;border:0!important;margin:0!important;padding:0!important;transform:none!important';
+ frame.focus()
+});
 if(id&&['campus','shelf','music'].includes(id)&&!['shop','book','listen'].some(t=>location.pathname.endsWith('/'+t+'/index.html'))){
  const link=({campus:['进书店','shop'],shelf:['翻书','book'],music:['听歌','listen']})[id];btn(link[0],new URL(link[1]+'/index.html',base));
 }
 const hide=btn('⌄','#');hide.setAttribute('aria-label','收起或展开海图导航');hide.onclick=e=>{e.preventDefault();const now=home.style.display==='none';for(let a of dock.children)if(a!==hide&&!a.classList.contains('my-view'))a.style.display=now?'inline-block':'none';hide.textContent=now?'⌄':'✦ 海图';hide.setAttribute('aria-expanded',String(now))}
 document.body.append(dock);
-if(innerWidth<=680){hide.click();document.body.style.paddingBottom='calc(65px + env(safe-area-inset-bottom))';if(old){home.style.display='inline-block';home.textContent='← 返回';hide.onclick=e=>{e.preventDefault();const now=locate.style.display==='none';for(let a of dock.children)if(a!==home&&a!==hide&&!a.classList.contains('my-view'))a.style.display=now?'inline-block':'none';hide.textContent=now?'⌄':'✦';hide.setAttribute('aria-expanded',String(now))};hide.textContent='✦'}}
-
+if(innerWidth<=680){
+ document.body.style.paddingBottom='calc(65px + env(safe-area-inset-bottom))';dock.style.right='8px';
+ home.textContent=old?'← 返回':'← 海图';
+ for(const t of dock.children){t.style.fontSize='12px';t.style.padding='7px 5px';t.style.letterSpacing='0'}
+}
 document.querySelectorAll('a[href="../#map"]').forEach(a=>{a.href=home.href;if(old)a.onclick=home.onclick});
 document.addEventListener('fullscreenchange',()=>{dock.style.visibility=document.fullscreenElement?'hidden':'visible'});
 })();
