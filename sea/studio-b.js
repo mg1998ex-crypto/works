@@ -400,8 +400,14 @@ function render({id,root,state,save}){
    const b=e.target.closest('button[data-run]');if(!b||!stage.contains(b))return;
    const n=+b.dataset.run; s={...s,...act[n]};save({...s});draw(n);
  };
+ const selectEntry=({detail:{index:n}})=>{
+   const entry={shelf:{i:n,j:0},oracle:{i:n,j:0,k:0},daughter:{i:0,j:n},yuanyuan:{i:Math.floor(n/2),j:n%2+1}}[id];
+   if(!entry)return;
+   s={...s,...entry};save({...s});draw()
+ };
+ root.addEventListener('tide-select-entry',selectEntry);
  draw();
- return ()=>{stage.onclick=null};
+ return ()=>{stage.onclick=null;root.removeEventListener('tide-select-entry',selectEntry)};
 }
 (window.TideStudios ||= []).push({ids:groups.flat(),render});
 })();

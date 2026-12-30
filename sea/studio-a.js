@@ -88,6 +88,34 @@ function render({id,x,root,state,save}){
    if(!el.isConnected&&root.isConnected) (q(`button[data-sa="${n}"]`)||q('[data-act]'))?.focus({preventScroll:true});
  };
  root.addEventListener('click',tap);
+ // Only the shared catalogues have a direct one-to-one correspondence.
+ // A selection is a request to browse, never a request to start a recording.
+ const musicEntries=id==='music'?(window.ArchiveData?.works||[]).filter(w=>w.orig==='music'):[];
+ const selectEntry=event=>{
+   const index=event.detail?.index;
+   if(dead||!Number.isInteger(index)||index<0)return;
+   if(id==='music'){
+     if(!musicEntries[index]||index===(s.i||0))return;
+     go({i:index,t:0,playing:false});
+   }else if(id==='film'||id==='souls'){
+     if(index>=(id==='film'?13:2)||index===(s.i||0))return;
+     // Keep the filter if this item is already part of the reel.
+     const item=(window.ArchiveData?.works||[]).filter(w=>w.orig==='film')[index];
+     const keep=[...root.querySelectorAll('.sa-reel img')].some(el=>el.getAttribute('src')===item?.img);
+     go({i:index,j:keep?s.j||0:0});
+   }else if(id==='games'){
+     if(index<3&&index!==(s.i||0))go({i:index,j:0,t:null});
+   }else if(id==='fashion'&&index<228){
+     // The browsed piece and the two pinned for comparison are independent.
+     const set=Math.floor(index/3);
+     const viewed=q('.a-hanger .sa-tag')?.textContent.match(/\d{3}/)?.[0];
+     const previous=viewed?Number(viewed)-1:s.set||0;
+     const pins=s.pins||(s.lock||[]).map(n=>previous*3+n);
+     const lock=pins.filter(v=>Math.floor(v/3)===set).map(v=>v%3);
+     go({set,j:index%3,occ:0,pins,lock,activeLook:index,zoom:false});
+   }
+ };
+ root.addEventListener('tide-select-entry',selectEntry);
  let start;
  const touch=e=>start=e.touches[0];
  root.addEventListener('touchstart',touch,{passive:true});
@@ -157,7 +185,7 @@ function render({id,x,root,state,save}){
    }
    if(id==='linggan'){
      const sets=[['船票','橡皮','昨天'],['大海','灯塔','风筝'],['玻璃','信封','回声']];
-     display(wrap('a-lamp',pic('media/linggan-scene.webp')+pic('media/linggan-mid.webp')+pic('media/linggan-near.webp'))+tag('联想实验　/　临时示例')+`<div class="sa-slip">${sets[i].map((t,z)=>`<b style="--r:${(z-1)*9}deg">${s.open?t:'？'}</b>`).join('')}</div>`+row(btn(s.open?'再抽一次':'抽三枚词签',()=>go({open:true,i:s.open?(i+1)%3:i})),...(s.open?[btn('暂存题面',()=>go({file:i}))]:[]),...(s.file!=null?[btn('找回题面',()=>go({open:true,i:s.file}))]:[]))+line(s.file!=null?'暂存 · '+sets[s.file].join(' ／ '):'抽一组词，给自己五分钟把它们连成一个故事。')+link('linggan/index.html','进入灵感 · 计时与写作'),'sa-rust');return;
+     display(wrap('a-lamp',pic('media/linggan-scene.webp')+pic('media/linggan-mid.webp')+pic('media/linggan-near.webp'))+tag('联想实验　/　临时示例')+`<div class="sa-slip">${sets[i].map((t,z)=>`<b style="--r:${(z-1)*9}deg">${s.open?t:'？'}</b>`).join('')}</div>`+row(btn(s.open?'再抽一次':'抽三枚词签',()=>go({open:true,i:s.open?(i+1)%3:i})),...(s.open?[btn('暂存题面',()=>go({file:i}))]:[]),...(s.file!=null?[btn('找回题面',()=>go({open:true,i:s.file}))]:[]))+line(s.file!=null?'暂存 · '+sets[s.file].join(' ／ ')+'。独立页不会自动带入，可在下方复制词签。':'抽一组词，给自己五分钟把它们连成一个故事。')+link('linggan/index.html','进入灵感 · 计时与写作'),'sa-rust');return;
    }
    if(id==='travel'||id==='portfolio'||id==='filmideas'){
      const [title,paths,opts,notes,bg]=({
@@ -181,13 +209,21 @@ return;
    const films=[["BV1fTUxzVEXd", "灵魂 · 录音棚演唱版", "04:10", "音乐视频", "从录音棚里的独唱切回雪地上的足迹，指间的白花在记忆中开成花冠。"], ["BV17gUWzeEJH", "灵魂 · 安娜斯塔夏", "04:18", "游戏剪辑", "把至冬女皇的故事剪进一首歌。歌声停下后，还留了八秒，陪她在树下坐一会儿。"], ["BV1bkCyzeEnP", "布衣浩荡 · 拉萨独行", "03:25", "动画 MV", "一本旅行书引出一段独行。穿过八廓街，沿着白墙登上山顶，终于看见地图上的那条河。"], ["BV1sSCyzfEXN", "特别的人", "04:23", "动画混剪", "以《你的名字。》中的错身与寻找回应歌里的提问。彼此看不见的时候，对方也在找我吗？"], ["BV1zgkezQE2X", "云开见阳", "04:40", "动画混剪", "把《天气之子》里的阴雨、光线和晴空重新编排，跟着旋律等待云开。"], ["BV1rAkazUEXb", "众生执", "04:07", "游戏剪辑", "九种人格，九种放不下。借《原神》人物的不同选择，试着从群像里读出各自的执念。"], ["BV1pv15zyErd", "布衣浩荡 · 平视古今帝王", "03:25", "动画 MV", "下夜班的女工在早班车上翻开秦汉图册。后来，她亲手磨出镜片，抬头望向古人头顶的星空。"], ["BV1Nh15zEEyX", "初めて", "04:03", "动画 MV", "婚宴上推开一扇门，林砚舟回到十七岁的夏天。故事取材参考《夏洛特烦恼》。"], ["BV19UySzZEwn", "孤独", "02:51", "动画 MV", "人鱼寻找旧城里的一点回声，云上的夸父追着太阳。海面把两个神话世界隔开。"], ["BV1n6yhzpEoL", "再见北京", "05:02", "音乐视频", "离开一座生活过的城市，也要给下一段路留出位置。一首写给北京的告别曲。"], ["BV1Gxsn6VEJN", "天赋异禀", "04:19", "音乐视频", "当身边的人都在问你飞得多高，还有谁会停下来，问你累不累？"], ["BV1ecsH6EEks", "歌曲", "04:34", "早期投稿", "保留最初投稿时的名字，回听这段早期音乐。"], ["BV1k1sn68Ey5", "消愁酒馆", "04:34", "早期投稿", "从《消愁酒馆》听起，回到这个账号最早的一批创作。"]];
    if(id==='music'){
      const tracks=[['buyi','布衣浩荡'],['hajimete','初めて'],['chaoshan','全景潮汕 · 第一声鼓']];
+     if(!tracks[i]){
+       const record=musicEntries[i];
+       if(!record){go({i:0,t:0,playing:false});return}
+       const cover=wrap('a14-cover',pic(safe(record.img),safe(record.n)+' · 曲目档案')+marker('曲目 '+pad(i+1)+' / '+musicEntries.length));
+       const info=tag(safe(record.l))+big(safe(record.n))+line('这首歌未提供本站试听。下方三首可听片段。')+link('music/index.html?track='+i,'查看本曲档案');
+       display(tag('累计创作 117 首　/　本站试听 3 首')+wrap('sa-pair',cover+wrap('a-info',info))+chooseTracks(),'sa-radio');
+       return;
+     }
      const [src,title]=tracks[i];
      const asTime=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
-     display(`${tag('累计创作 117 首　/　本站试听 3 首')}<div class="sa-pair"><div class="sa-deck">${wrap("a-sleeve",pic("listen/"+src+".svg","封套图"))}<div class="sa-disc">${pic('listen/'+src+'.svg','唱片标签')}</div><div class="sa-arm"></div>${[0,1,2,3,4].map(z=>`<i style="--n:${z}">${z%2?'♪':'♫'}</i>`).join('')}</div><div>${marker("试 听　/　"+pad(i+1))}${big(title)}<div class="sa-time" aria-live="off">片段载入中</div><audio preload="metadata" controls playsinline src="media/${src}.mp3"></audio>${row(btn('试听片段',()=>{},true,'sa-play'),btn('换一首 →',()=>go({i:(i+1)%3,t:0})))}</div></div>${chooseTracks()}`,'sa-radio');
-     function chooseTracks(){return row(...tracks.map((t,z)=>btn(t[1],()=>go({i:z,t:0}),i===z)))}
+     display(`${tag('累计创作 117 首　/　本站试听 3 首')}<div class="sa-pair"><div class="sa-deck">${wrap("a-sleeve",pic("listen/"+src+".svg","封套图"))}<div class="sa-disc">${pic('listen/'+src+'.svg','唱片标签')}</div><div class="sa-arm"></div>${[0,1,2,3,4].map(z=>`<i style="--n:${z}">${z%2?'♪':'♫'}</i>`).join('')}</div><div>${marker("试 听　/　"+pad(i+1))}${big(title)}<div class="sa-time" aria-live="off">片段载入中</div><audio preload="metadata" controls playsinline src="media/${src}.mp3"></audio>${row(btn('试听片段',()=>{},true,'sa-play'),btn('换一首 →',()=>go({i:(i+1)%3,t:0,playing:false})))}</div></div>${chooseTracks()}`,'sa-radio');
+     function chooseTracks(){return row(...tracks.map((t,z)=>btn(t[1],()=>go({i:z,t:0,playing:false}),i===z)))}
      const audio=q('audio'),deck=q('.sa-deck'),toggle=q('.sa-play'),time=q('.sa-time');
      toggle.removeAttribute('aria-pressed');
-     const sync=()=>{deck.classList.toggle('turning',!audio.paused&&!audio.ended);toggle.textContent=audio.paused?'试听片段':'暂停试听'};
+     const sync=()=>{deck.classList.toggle('turning',!audio.paused&&!audio.ended);toggle.textContent=audio.paused?'试听片段':'暂停试听';if(!dead&&audio.isConnected&&s.playing!==!audio.paused)remember({playing:!audio.paused})};
      events[toggle.dataset.sa]=()=>{audio.paused?audio.play().catch(()=>time.textContent='请使用下方播放器重试'):(audio.pause(), sync())};
      const progress=()=>{if(!Number.isFinite(audio.duration)||!audio.duration)return;time.textContent=asTime(audio.currentTime)+' / '+asTime(audio.duration);deck.style.setProperty('--tick',audio.currentTime/audio.duration);deck.style.setProperty('--clock',audio.currentTime+'s');if(Math.floor(s.t||0)!==Math.floor(audio.currentTime))remember({t:Math.floor(audio.currentTime)})};
      audio.onloadedmetadata=()=>{if(s.t&&s.t<audio.duration)audio.currentTime=s.t;progress()};audio.ontimeupdate=progress;audio.onplaying=audio.onpause=audio.onended=sync;
@@ -245,7 +281,21 @@ return;
      v.addEventListener('loadeddata',show,{once:true});
      v.addEventListener('playing',show,{once:true});
      v.onloadedmetadata=()=>{if(pos<v.duration)v.currentTime=pos};
-     v.ontimeupdate=()=>{if(!dead&&v.isConnected&&Math.floor(v.currentTime)!==Math.floor(s.t??at))remember({t:Number(v.currentTime.toFixed(1))})};
+     v.ontimeupdate=()=>{
+       if(dead||!v.isConnected)return;
+       const t=v.currentTime;
+       let index=0;
+       if(code==='town-story')index=3;
+       else for(let n=1;n<Math.min(3,cues.length);n++)if(t>=cues[n][0]-.01)index=n;
+       if(index!==(s.j||0)){
+         const [sec,title,caption]=cues[index];
+         root.querySelectorAll('.sa-slots button').forEach((button,n)=>n===index?button.setAttribute('aria-pressed','true'):button.removeAttribute('aria-pressed'));
+         root.querySelectorAll('.a-timebar .a-track i').forEach((el,n)=>el.classList.toggle('hit',n<=index));
+         q('.a-timebar .sa-tag').textContent=cueArt[index]+'　/　'+pad(index+1)+' · '+pad(cues.length);
+         q('.sa-note').textContent='◷ '+sec+' 秒　·　'+title+'　/　'+caption;
+       }
+       if(index!==(s.j||0)||Math.floor(t)!==Math.floor(s.t??at))remember({t:Number(t.toFixed(2)),j:index});
+     };
      v.onerror=()=>{monitor.classList.add('a-broken');if(v.isConnected)v.replaceWith(Object.assign(document.createElement('div'),{className:'sa-lost',textContent:'录像未载入，仍可点击各帧阅读片段说明。'}))};return;
    }
    if(id==='mechanic'){
@@ -298,9 +348,21 @@ return;
      const groups=Array.from({length:76},(_,n)=>n).filter(n=>!filter||!exists||data.slice(n*3,n*3+3).some(a=>a[5]?.includes(labels[filter])));
      const group=groups.includes(set)?set:groups[0]||0;
      const pos=groups.indexOf(group);
-     const shift=d=>go({set:groups[(pos+d+groups.length)%groups.length],lock:[],i:0});
-     const toggle=z=>go({lock:on.includes(z)?on.filter(x=>x!==z):[...on,z].slice(-2),j:z});
+     const shift=d=>{
+       const set=groups[(pos+d+groups.length)%groups.length];
+       const lock=pins.filter(v=>Math.floor(v/3)===set).map(v=>v%3);
+       const j=lock.at(-1)??0;
+       go({set,lock,j,i:0,pins,zoom:false,activeLook:set*3+j});
+     };
+     const pins=s.pins||on.map(z=>group*3+z);
+     const toggle=z=>{
+       const current=group*3+z;
+       const next=pins.includes(current)?pins.filter(n=>n!==current):[...pins,current].slice(-2);
+       go({lock:next.filter(n=>Math.floor(n/3)===group).map(n=>n%3),j:z,pins:next,activeLook:current});
+     };
      const selected=s.zoom&&on.length===2;
+     const activeIndex=Number.isInteger(s.activeLook)&&Math.floor(s.activeLook/3)===group?s.activeLook:group*3+(on.at(-1)??0);
+     const activeSlot=activeIndex%3;
      // The contact sheets have different row heights. Crop against their own
      // separators rather than reusing the thumbnails, which sometimes omit shoes.
      const cuts=[
@@ -321,8 +383,8 @@ return;
        [971,1619,323,646,335,673,1006,1332],
        [1440,790,482,956]
      ];
-     function fitting(z,name){
-       const n=Math.floor(group/5),r=group%5;
+     function fitting(z,name,groupIndex=group){
+       const n=Math.floor(groupIndex/5),r=groupIndex%5;
        const [w,h,u,v,...levels]=cuts[n];
        const xx=n===5?(r===4?[0,373,722,w]:r%2?[722,917,1108,w]:[0,245,483,722]):[0,u,v,w];
        const yy=n===5?[0,439,875,h]:[0,...levels,h];
@@ -334,16 +396,21 @@ return;
        const number=idFor(group)+'ABC'[z],sample=data[group*3+z];
        const name=sample?.[1]||number;
        const caption=`${fitting(z,name)}${tag(number+' · '+(on.includes(z)?'已锁定':'选入'))}<b>${safe(name)}</b>`;
-       return btn(caption,()=>toggle(z),on.includes(z));
+       return btn(caption,()=>toggle(z),on.includes(z),z===activeSlot?'a14-viewed':'');
      }).join('');
-     const have=on.length?on:[j];
+     const have=selected?on:[activeSlot,...on.filter(n=>n!==activeSlot)];
      const details=have.map(z=>{
        const sample=data[group*3+z];return sample?idFor(group)+'ABC'[z]+'　'+sample[2]+' · '+sample[3]:idFor(group)+'ABC'[z]+'　图录正在载入';
      });
-     const select=tag('穿搭图录　/　'+idFor(group)+'　·　76 组 / 228 套')+row(btn('← 上组',()=>shift(-1)),btn('下组 →',()=>shift(1)),btn(selected?'查看三套':'比较两套',()=>go({lock:on.length===2?on:[0,1],zoom:!selected})));
-     const filters=exists?row(...labels.map((t,n)=>btn(t,()=>go({occ:n,set:0,lock:[],zoom:false,i:0}),filter===n))):'';
-     display(wrap('a-hanger',select)+wrap('a-drawer',filters+choose(size))+`<div class="sa-sets sa-cut${i}">${suits}</div>`+line(on.length===1?'已锁定一套，再点另一套可进行对比。':'点选任意两套锁定。局部按相同比例放大，缺失部位请参照搭配文字。')+wrap('a-fitNotes',details.map((v,n)=>tag(safe(v))).join('')),'sa-paper');
-     if(!exists){const el=q('.sa-box');wardrobe().then(data=>{if(dead||!el.isConnected)return;if(data)paint();else el.querySelector('.a-fitNotes').textContent='图录索引暂时不可用，仍可按款号换组和比较。'})}
+     const select=tag('穿搭图录　/　'+idFor(group)+'　·　76 组 / 228 套')+row(btn('← 上组',()=>shift(-1)),btn('下组 →',()=>shift(1)),btn(selected?'查看三套':'比较两套',()=>go({lock:on.length===2?on:[0,1],pins:on.length===2?pins:[group*3,group*3+1],zoom:!selected,activeLook:group*3+(on.length===2?on.at(-1):1)})));
+     const filters=exists?row(...labels.map((t,n)=>btn(t,()=>go({occ:n,set:0,lock:[],pins:[],zoom:false,i:0,j:0,activeLook:null}),filter===n))):'';
+     display(wrap('a-hanger',select)+wrap('a-drawer',filters+choose(size))+`<div class="sa-sets sa-cut${i}">${suits}</div>`+line(on.length===1?'换组后仍可点另一套，在下方对照两组穿搭。':'点选任意两套锁定。局部按相同比例放大，缺失部位请参照搭配文字。')+wrap('a-fitNotes',details.map((v,n)=>tag(safe(v))).join('')),'sa-paper');
+     q('.sa-box').dataset.look=activeIndex;
+     q('.sa-box').a14Looks=()=>pins.map(n=>{
+       const code=idFor(Math.floor(n/3))+'ABC'[n%3],sample=data[n];
+       return {name:code+'　'+(sample?.[1]||''),desc:sample?.[3]||'',markup:fitting(n%3,code,Math.floor(n/3))};
+     });
+     if(!exists){const el=q('.sa-box');wardrobe().then(data=>{if(dead||!el.isConnected)return;if(data){paint();if(pins.length)remember({wardrobeReady:true})}else el.querySelector('.a-fitNotes').textContent='图录索引暂时不可用，仍可按款号换组和比较。'})}
      return;
    }
    if(id==='logo'){
@@ -448,7 +515,7 @@ return;
    throw Error('缺少互动设计 '+id);
  }
  paint();
- return ()=>{dead=true;release();root.removeEventListener('click',tap);root.removeEventListener('touchstart',touch);root.removeEventListener('touchend',endTouch)};
+ return ()=>{dead=true;release();root.removeEventListener('tide-select-entry',selectEntry);root.removeEventListener('click',tap);root.removeEventListener('touchstart',touch);root.removeEventListener('touchend',endTouch)};
 }
 (window.TideStudios ||= []).push({ids,render});
 })();

@@ -226,6 +226,10 @@ function open(t,focus,from){
  stop();history.replaceState(snap(focus),'',location.href);
  const s={...treeUI?.carry(t),depth:drawer.open?depth+1:1};
  if(t.startsWith('piece/')&&browse.isType(hash)){s.atlas.medium=browse.norm(hash).split('/')[0];s.atlas.via=undefined}
+ if(t.startsWith('piece/')&&hash.startsWith('piece/')){
+    const sibling=Array.from(hold.querySelectorAll('.jrSeed[data-from]')).find(el=>el.hash==='#'+t);
+    if(sibling){s.atlas.medium=sibling.dataset.from;s.atlas.via=undefined}
+ }
  if(framed){frameHistory.push({t:hash,s:history.state});history.replaceState(s,'','#'+t)}
  else history.pushState(s,'','#'+t);showPage(t,s);illuminate(t,from)
 }

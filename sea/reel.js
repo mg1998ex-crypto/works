@@ -384,7 +384,7 @@ function carousel(a,mode,id,entries,storage){
   select.onchange=()=>choose(Number(select.value));
  }
  const result=add(a,'div','folioDest');
- function choose(v,initial=false){
+ function choose(v,initial=false,following=false){
   index=(v+entries.length)%entries.length;
   if(!initial)storage('folio/'+id,{index});
   const entry=entries[index];
@@ -404,9 +404,11 @@ function carousel(a,mode,id,entries,storage){
   });
   if(['cinema','screening','doors','crate'].includes(mode))back.style.backgroundImage='url("'+entry.src+'")';
   rack.replaceChildren(frag);rack.dispatchEvent(new Event('mountPlate'));
+  a.dataset.entry=String(index);
   if(!initial)a.classList.add('curated');
+  if(!initial&&!following)a.dispatchEvent(new CustomEvent('tide-gallery',{detail:{index,title:entry.title}}));
  }
- a.followEntry=v=>{if(index!==v)choose(v)};
+ a.followEntry=v=>{if(index!==v)choose(v,false,true)};
  choose(index,true);
 }
 function enlarge(section,visual,heading){
@@ -467,19 +469,35 @@ function mount({drawer,stage,top,x,cat,storage,real,body,summary,aim}){
  if(real)link(copy,real,(altActions[mode]||'打开原项目')+'　↗');
  const hideZoom=enlarge(section,visual,x.n);
  // Follow the originating exhibit. Browsing further down never restarts playback.
+ const connect=new Set(['music','film','souls','fashion','games','oracle','yuanyuan','daughter','shelf']);
  const indexFromStage=()=>{
    const rec=storage(x.id);
-   if(x.id==='music'||x.id==='film'||x.id==='souls')return Number(rec.i||0);
+   if(x.id==='music'||x.id==='film'||x.id==='souls'||x.id==='games')return Number(rec.i||0);
    if(x.id==='fashion'){
+     if(Number.isInteger(rec.activeLook))return rec.activeLook;
      const code=stage.querySelector('.sa-sets button')?.innerText.match(/(\d{3})[ABC]/);
      return code?(Number(code[1])-1)*3+(rec.lock?.at(-1)??0):0;
    }
    return null;
  };
  let oldIndex=indexFromStage();
+ if(oldIndex!==null)visual.followEntry?.(oldIndex);
+ if(connect.has(x.id)){
+   visual.addEventListener('tide-gallery',({detail})=>{
+     const ctrl=document.activeElement;
+     stage.dispatchEvent(new CustomEvent('tide-select-entry',{detail}));
+     if(ctrl?.isConnected&&visual.contains(ctrl)&&document.activeElement!==ctrl)ctrl.focus({preventScroll:true});
+   });
+ }else if(x.id==='campus'){
+   visual.addEventListener('tide-gallery',()=>{
+     // Viewing a location photo doesn't constitute a decision in the story.
+     const label=visual.querySelector('.folioLabel');
+     label.textContent='空间预览 · '+label.textContent;
+   });
+ }
  const follow=()=>{
    const next=indexFromStage();
-   if(next==null||oldIndex===next||!entries[next])return;
+   if(next==null||!entries[next]||(oldIndex===next&&+visual.dataset.entry===next))return;
    oldIndex=next;visual.followEntry?.(next)
  };
  const selWatch=oldIndex===null?null:new MutationObserver(follow);
@@ -490,6 +508,29 @@ function mount({drawer,stage,top,x,cat,storage,real,body,summary,aim}){
  peek.className='peekNext';
  const progress=add(next,'div','folioProgress');add(progress,'i');progress.setAttribute('aria-hidden','true');
  first.after(section);
+ // The record is owned by the original view. Every second scene is a projection of that record.
+ const layer= ['novels','books','learning','research'].includes(cat)?'B':['ventures','systems'].includes(cat)?'C':'A';
+ const drawFocus=window['Tide14'+layer];
+ let animation=0,pending=false,previousKey=null;
+ const drawRecord=(initial=false)=>{
+   if(!section.isConnected||!drawFocus)return;
+   const state=storage(x.id)||{},view=JSON.stringify(state);
+   if(!initial&&previousKey===view)return;
+   previousKey=view;
+   try{
+     drawFocus({id:x.id,x,state,stage,visual,copy,section,mode,go:i=>{if(entries.length&&Number.isInteger(i)&&i>=0&&i<entries.length)visual.followEntry?.(i)},first:initial});
+     section.dataset.linked=layer;
+   }catch(e){console.error('Projection',x.id,e)}
+ };
+ const changed=()=>{
+   if(pending)return;pending=true;
+   animation=requestAnimationFrame(()=>{pending=false;drawRecord(false)})
+ };
+ stage.addEventListener('exhibit-change',changed);
+ drawRecord(true);
+ const detach=()=>{stage.removeEventListener('exhibit-change',changed);cancelAnimationFrame(animation)};
+
+
  // Only the repeated image and précis move here. Keep source navigation, notes and every standalone link.
  if(body){
    for(const child of [...body.children]){
@@ -518,7 +559,7 @@ function mount({drawer,stage,top,x,cat,storage,real,body,summary,aim}){
  drawer.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);mq.addEventListener('change',schedule);
  if('ResizeObserver'in window){observer=new ResizeObserver(schedule);observer.observe(stage);observer.observe(section)}
  schedule();
- return ()=>{active=false;selWatch?.disconnect();hideZoom();cancelAnimationFrame(rid);drawer.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);mq.removeEventListener('change',schedule);observer?.disconnect()}
+ return ()=>{detach();active=false;selWatch?.disconnect();hideZoom();cancelAnimationFrame(rid);drawer.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);mq.removeEventListener('change',schedule);observer?.disconnect()}
 }
 window.reelV13={mount};
 })();

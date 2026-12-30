@@ -90,7 +90,7 @@ function mount(t){
  hold.querySelector('.topline a').insertAdjacentHTML('beforebegin','<a class="atlas-title" href="#atlas">结构总图</a>');
  const a=hold.querySelector('.branching');
  if(!a)return;
- layout();if(window.ResizeObserver){watcher=new ResizeObserver(layout);watcher.observe(a);watcher.observe(a.querySelector('.east'))}
+ window.TideJourney?.branch(a,t,{byId,book,path,label});layout();if(window.ResizeObserver){watcher=new ResizeObserver(layout);watcher.observe(a);watcher.observe(a.querySelector('.east'))}
 }
 return {front,mount,path,isType,norm,label};
 };

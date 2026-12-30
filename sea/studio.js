@@ -112,7 +112,7 @@ window.stageWorks={
   chain.forEach(([k,n])=>trail.append(link('',n,'#'+k)));
   trail.append(node('span','',x.stage||x.s||x.kind));
   title.append(trail,node('h1','',browse.label(id)));
-  const real=displayLinks[id]||x.link;
+  const real=displayLinks[id]||x.link;top.dataset.item=id;
   const ctrl=node('div','tideControls');
   if(real)ctrl.append(link('tideOpen',(lookups[id]||'查看原项目')+'　↗',real));
   const path=()=>aim($(summary,'.typepath')||$(summary,'.realm'));
@@ -121,7 +121,7 @@ window.stageWorks={
   const stage=node('div','studioStage');stage.setAttribute('role','region');stage.setAttribute('aria-label',browse.label(id)+' · 互动展示');
   top.append(header,stage);summary.prepend(top);drawer.classList.add('hasStudio');
   try{
-   dispose=studio.render({id,x,root:stage,state:storage(id),save:data=>storage(id,data)});
+   dispose=studio.render({id,x,root:stage,state:storage(id),save:data=>{storage(id,data);stage.dispatchEvent(new Event("exhibit-change"))}});
    if(!stage.childElementCount)throw Error('空白项目 '+id);
    stage.dataset.live=id;
   }catch(e){console.error(e);top.remove();drawer.classList.remove('hasStudio');return}
@@ -138,7 +138,7 @@ window.stageWorks={
     if(arc)ctrl.append(btn('','学习位置　✦',()=>aim(arc)));
   }
   const jumpTop=btn('tideUp','↑　回到互动',()=>aim(top));
-  $(hold,'.graphbar').insertBefore(jumpTop,$(hold,'[data-exit]'));
+  $(hold,'.graphbar').insertBefore(jumpTop,$(hold,'[data-exit]'));window.TideJourney?.detail({id,top,summary,x,cat,drawer,stage,chain,aim,hold,storage});
   if(!s.restore&& !matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('still')){
     stage.animate?.([{opacity:.5,transform:'translateY(14px) scale(.985)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.16,.74,.28,1)'});
   }
